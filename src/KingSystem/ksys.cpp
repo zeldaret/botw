@@ -10,6 +10,18 @@
 
 namespace ksys {
 
+namespace {
+bool sIsUnloadStageForGameOver;
+}
+
+bool isUnloadStageForGameOver() {
+    return sIsUnloadStageForGameOver;
+}
+
+void setIsUnloadStageForGameOver(bool is_unload_stage_for_game_over) {
+    sIsUnloadStageForGameOver = is_unload_stage_for_game_over;
+}
+
 void initBaseProcMgr(sead::Heap* heap) {
     sead::ScopedCurrentHeapSetter setter(heap);
 
