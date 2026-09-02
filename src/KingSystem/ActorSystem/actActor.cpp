@@ -4,6 +4,8 @@
 #include "KingSystem/Framework/frmBaseProcLink.h"
 #include "KingSystem/Framework/frmBaseProcMgr.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
+#include "KingSystem/Physics/System/physStaticCompoundMgr.h"
+#include "KingSystem/Physics/System/physSystem.h"
 
 namespace ksys::act {
 
@@ -27,6 +29,20 @@ Actor::Actor(const CreateArg& arg) : frm::BaseProc(arg) {
 
 Actor::~Actor() {
     // FIXME
+}
+
+void Actor::setMatrix(const sead::Matrix34f& mtx, const sead::Vector3f* scale) {
+    mMtx = mtx;
+
+    if (mFieldBodyGroup) {
+        mHomeMtx = phys::System::instance()->getStaticCompoundMgr()->getInvTransformedMatrix(
+            mFieldBodyGroup, mtx);
+    } else {
+        mHomeMtx = mtx;
+    }
+
+    if (scale)
+        mScale = *scale;
 }
 
 void Actor::clearFlag(Actor::ActorFlag flag) {

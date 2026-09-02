@@ -1,6 +1,7 @@
 #include "KingSystem/Game/Util/GameUtil.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Physics/System/physRayCast.h"
 
 namespace ksys::game {
 
@@ -19,6 +20,26 @@ bool printDebugMsg(act::Actor* actor, const sead::SafeString& msg, const char* c
 
     map::makeProjectMapMuuntPath(sead::FixedSafeString<0x200>(), o);
     return true;
+}
+
+void enableRayCastGroundAndTreeLayers(phys::RayCast* ray_cast) {
+    ray_cast->enableLayer(phys::ContactLayer::EntityGround);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundRough);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundSmooth);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundObject);
+    ray_cast->enableLayer(phys::ContactLayer::EntityTree);
+}
+
+void enableRayCastGroundTreeObjectRopeAndNPCLayers(phys::RayCast* ray_cast) {
+    ray_cast->enableLayer(phys::ContactLayer::EntityNPC);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGround);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundRough);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundSmooth);
+    ray_cast->enableLayer(phys::ContactLayer::EntityGroundObject);
+    ray_cast->enableLayer(phys::ContactLayer::EntityTree);
+    ray_cast->enableLayer(phys::ContactLayer::EntityObject);
+    ray_cast->enableLayer(phys::ContactLayer::EntitySmallObject);
+    ray_cast->enableLayer(phys::ContactLayer::EntityRope);
 }
 
 }  // namespace ksys::game

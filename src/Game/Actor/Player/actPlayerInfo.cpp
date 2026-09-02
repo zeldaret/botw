@@ -130,4 +130,19 @@ sead::Vector3f& PlayerInfo::getPlayerPosForPostCalc() {
     return mPlayerPosForPostCalc;
 }
 
+bool PlayerInfo::getPlayer(ksys::act::ActorLinkConstDataAccess* accessor) {
+    auto* player_info = PlayerInfo::instance();
+    if (!player_info)
+        return false;
+    ksys::act::acquireActor(&player_info->getPlayerLink(), accessor);
+    return accessor->hasProc();
+}
+
+bool hasPlayerProc() {
+    auto* player_info = PlayerInfo::instance();
+    if (!player_info)
+        return false;
+    return player_info->getPlayerLink().hasProc();
+}
+
 }  // namespace uking::act

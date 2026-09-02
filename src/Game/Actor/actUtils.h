@@ -1,12 +1,17 @@
 #pragma once
 
 #include <math/seadMatrix.h>
+#include <math/seadVector.h>
 #include <prim/seadSafeString.h>
 #include "Game/gameItemUtils.h"
 
 namespace sead {
 class Heap;
 }
+
+namespace ksys::act {
+class Actor;
+}  // namespace ksys::act
 
 namespace ksys::frm {
 class ActorInstParamPack;
@@ -41,5 +46,13 @@ void spawnDroppedInventoryItem(const char* name, sead::Heap* heap, int life,
                                const WeaponModifierInfo* weapon_modifiers,
                                SpawnViaCarryBox spawn_via_carry_box, float rotate_y,
                                float rotate_z);
+
+// Applies actor's DropFromPorchRot, then raycasts down to rest it on the ground, falling back
+// to a spot near the player if the resting spot is obstructed.
+void dropActorFromPorchCalculateMtx(sead::Matrix34f* mtx, ksys::act::Actor* actor);
+
+// Settles `pos` onto the ground below it, then pulls the result 25% back towards the player.
+// Returns false if the player can't see the settled spot.
+bool calcValidDropPosition(sead::Vector3f* out_pos, const sead::Vector3f& pos);
 
 }  // namespace uking::act
