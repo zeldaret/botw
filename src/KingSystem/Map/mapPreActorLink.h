@@ -96,8 +96,8 @@ public:
     void release(PreActor* obj, bool a1);
     bool allocLinksToSelf(s32 num_links, sead::Heap* heap);
 
-    bool sub_7100D4EC40(PreActor* src, PreActorLink* link, PreActor* dest);
-    void sub_7100D4FB78(PreActor* obj);
+    bool addTargetLinkAndReadParams(PreActor* src, PreActorLink* link, PreActor* dest);
+    void spawnGenGroupActors(PreActor* obj);
     bool checkCreateLinkRevival() const;
     bool checkDeleteLinkRevival() const;
 

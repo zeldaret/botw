@@ -109,7 +109,7 @@ public:
     u32 getNumStaticPreActors() const;
     PreActor* getStaticPreActor_2(s32 idx) const;
     bool sub_7100D524B4() const;
-    void x_9();
+    void processHandedBackPreActors();
     PreActor* resetGroup(int group_idx);
     int getNumPreActors(int group_idx) const;
     PreActor* getPreActor(int group_idx, int object_idx);

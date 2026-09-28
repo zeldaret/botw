@@ -106,7 +106,7 @@ void PlacementMgr::x() {
     if (mFlags.isOn(MgrFlag::_2))
         return;
 
-    mPreActorMgr->x_9();
+    mPreActorMgr->processHandedBackPreActors();
     mIntTime++;
 
     f32 last_time = mTime;
