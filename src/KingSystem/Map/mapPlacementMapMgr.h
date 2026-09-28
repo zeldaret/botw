@@ -16,7 +16,7 @@ namespace ksys::map {
 
 class MapProperties;
 class Placement18;
-class PlacementActors;
+class PreActorMgr;
 
 class PlacementMap;
 
@@ -30,7 +30,7 @@ class PlacementMapMgr {
 
         sead::PtrArray<PlacementMap> mMaps;
         sead::PtrArray<PlacementMap> mPtrs;
-        PlacementActors* mPa;
+        PreActorMgr* mPa;
         s64 _28;
         res::Handle mRes;
         Placement18* mP18;

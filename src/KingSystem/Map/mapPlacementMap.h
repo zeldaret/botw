@@ -7,8 +7,8 @@
 #include <heap/seadHeap.h>
 #include <math/seadMatrix.h>
 #include <prim/seadSafeString.h>
-#include "KingSystem/Map/mapPlacementActors.h"
 #include "KingSystem/Map/mapPlacementMapMgr.h"
+#include "KingSystem/Map/mapPreActorMgr.h"
 #include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Resource/resResource.h"
 #include "KingSystem/System/Patrol.h"
@@ -21,9 +21,9 @@ class StaticCompoundRigidBodyGroup;
 
 namespace ksys::map {
 
-class Object;
+class PreActor;
 class PlacementMapMgr;
-class PlacementActors;
+class PreActorMgr;
 
 class PlacementMap {
     struct HkscRes {
@@ -84,20 +84,20 @@ private:
     void unloadStaticMubin();
     bool x_6();
     void x_5();
-    int traverseStuff(sead::Vector3f* vec, PlacementActors* pa, int id);
+    int traverseStuff(sead::Vector3f* vec, PreActorMgr* pa, int id);
 
     phys::StaticCompoundRigidBodyGroup* getFieldBodyGroup(int field_group_idx);
     void cleanupPhysics();
     bool loadStaticCompound(int hksc_idx, bool is_auto_gen_mu, bool req_arg_8);
     MapObjStatus x_2(int hksc_idx);
-    void updateObjectCollisionAndId(int id, Object* obj);
+    void updateObjectCollisionAndId(int id, PreActor* obj);
     void unloadHksc(int hksc_idx);
     bool clearStaticCompoundActorId(int id);
     int x_1(int id);
     bool staticCompoundStuff(int sc_id, bool cleanup);
     int doSomethingStaticCompound(int hksc_idx);
     bool isDynamicLoaded(const sead::Vector3f& pos);
-    void setStaticCompoundInstanceEnabled(Object* obj, bool enabled);
+    void setStaticCompoundInstanceEnabled(PreActor* obj, bool enabled);
     void x_9();
 
     void x_7(int idx, int unknown, s8 column, s8 row, const sead::SafeString& mubin_path,
@@ -105,7 +105,7 @@ private:
 
     int getStaticCompoundIdFromPosition(const sead::Vector3f& pos) const;
     int getStaticCompoundIdFromPosition(float x, float z) const;
-    int getStaticCompoundIdFromPosition(const Object& object) const;
+    int getStaticCompoundIdFromPosition(const PreActor& object) const;
 
     u8 _0;
     u8 mSkipLoadStaticMap;
@@ -130,7 +130,7 @@ private:
     int mDistanceToCurrentMapUnit;
     u32 _388;  // 388 check x_7() called ....
     u32 _38c;  // 38c ... from MapMgr::ctor (a8)
-    PlacementActors* mPa;
+    PreActorMgr* mPa;
     PlacementMapMgr* mMgr;
     void* mP18;
     sead::Buffer<void*> mRoutes;

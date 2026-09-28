@@ -1,8 +1,8 @@
-#include "KingSystem/Map/mapObjectLink.h"
+#include "KingSystem/Map/mapPreActorLink.h"
 #include <container/seadBuffer.h>
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
-#include "KingSystem/Map/mapObject.h"
 #include "KingSystem/Map/mapObjectGenGroup.h"
+#include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Map/mapRail.h"
 
 namespace ksys::map {
@@ -58,11 +58,11 @@ static constexpr sead::SafeArray<MapLinkDefinition, sNumTypes> sMapLinkDefinitio
     {"VelocityControl", "速度制御シグナル", MapLinkDefType::VelocityControl},
 }};
 
-const char* ObjectLink::getDescription() const {
+const char* PreActorLink::getDescription() const {
     return getDescriptionForType(type);
 }
 
-const char* ObjectLink::getDescriptionForType(MapLinkDefType t) {
+const char* PreActorLink::getDescriptionForType(MapLinkDefType t) {
     const char* desc = "不定";  // invalid
 
     for (int i = 0; i < sMapLinkDefinitions.size(); ++i) {
@@ -75,7 +75,7 @@ const char* ObjectLink::getDescriptionForType(MapLinkDefType t) {
     return desc;
 }
 
-MapLinkDefType ObjectLink::getTypeForName(const sead::SafeString& name) {
+MapLinkDefType PreActorLink::getTypeForName(const sead::SafeString& name) {
     sead::Buffer<const MapLinkDefinition> buf{sMapLinkDefinitions.size(),
                                               sMapLinkDefinitions.getBufferPtr()};
 
@@ -87,7 +87,7 @@ MapLinkDefType ObjectLink::getTypeForName(const sead::SafeString& name) {
     return buf[idx].type;
 }
 
-bool ObjectLink::sub_7100D4E310(MapLinkDefType t) {
+bool PreActorLink::isSignalDrivenLinkTypeMaybe(MapLinkDefType t) {
     switch (t) {
     case MapLinkDefType::Create:
     case MapLinkDefType::Delete:
@@ -118,27 +118,27 @@ bool ObjectLink::sub_7100D4E310(MapLinkDefType t) {
     return false;
 }
 
-bool ObjectLink::isPlacementLODOrForSaleLink(MapLinkDefType t) {
+bool PreActorLink::isPlacementLODOrForSaleLink(MapLinkDefType t) {
     return t == MapLinkDefType::PlacementLOD || t == MapLinkDefType::ForSale;
 }
 
-act::Actor* ObjectLink::getObjectActor() const {
+act::Actor* PreActorLink::getLinkedActor() const {
     if (other_obj == nullptr)
         return nullptr;
 
     return other_obj->tryGetActor(false);
 }
 
-bool ObjectLink::getObjectProcWithAccessor(act::BaseProcAccessor& accessor) const {
+bool PreActorLink::getLinkedActorWithAccessor(act::BaseProcAccessor& accessor) const {
     if (other_obj == nullptr)
         return accessor.acquire(nullptr);
     else
         return other_obj->getActorWithAccessor(accessor);
 }
 
-ObjectLinkData::ObjectLinkData() = default;
+PreActorLinkData::PreActorLinkData() = default;
 
-void ObjectLinkData::deleteArrays() {
+void PreActorLinkData::deleteArrays() {
     if (mRails) {
         delete[] mRails;
         mRails = nullptr;
@@ -150,7 +150,7 @@ void ObjectLinkData::deleteArrays() {
     mLinksToSelf.links.freeBuffer();
 }
 
-bool ObjectLinkData::allocLinksToSelf(s32 num_links, sead::Heap* heap) {
+bool PreActorLinkData::allocLinksToSelf(s32 num_links, sead::Heap* heap) {
     if (num_links >= 1) {
         mLinksToSelf.links.tryAllocBuffer(num_links, heap);
         if (!mLinksToSelf.links.isBufferReady())
@@ -159,11 +159,11 @@ bool ObjectLinkData::allocLinksToSelf(s32 num_links, sead::Heap* heap) {
     return true;
 }
 
-ObjectLink* ObjectLinkData::findLinkWithType(MapLinkDefType t) {
+PreActorLink* PreActorLinkData::findLinkWithType(MapLinkDefType t) {
     return findLinkWithType_0(t);
 }
 
-ObjectLink* ObjectLinkData::findLinkWithType_0(MapLinkDefType t) {
+PreActorLink* PreActorLinkData::findLinkWithType_0(MapLinkDefType t) {
     switch (t) {
     case MapLinkDefType::FixedCs:
     case MapLinkDefType::HingeCs:
@@ -180,15 +180,15 @@ ObjectLink* ObjectLinkData::findLinkWithType_0(MapLinkDefType t) {
     }
 }
 
-void ObjectLinkData::setGenGroup(GenGroup* group) {
+void PreActorLinkData::setGenGroup(GenGroup* group) {
     if (mGenGroup == nullptr)
         mGenGroup = group;
 }
 
 // NON_MATCHING
-bool ObjectLinkArray::checkLink(MapLinkDefType t, bool b) {
+bool PreActorLinkArray::checkLink(MapLinkDefType t, bool b) {
     bool x_exists;
-    ObjectLink* link = nullptr;
+    PreActorLink* link = nullptr;
 
     if (t != MapLinkDefType::BasicSig) {
         x_exists = false;
@@ -217,11 +217,11 @@ done:
     return acc.checkLinkTagActivated(b, x_exists);
 }
 
-ObjectLink* ObjectLinkArray::findLinkWithType(MapLinkDefType type) {
+PreActorLink* PreActorLinkArray::findLinkWithType(MapLinkDefType type) {
     return findLinkWithType_0(type);
 }
 
-ObjectLink* ObjectLinkArray::findLinkWithType_0(MapLinkDefType type) {
+PreActorLink* PreActorLinkArray::findLinkWithType_0(MapLinkDefType type) {
     for (auto it = links.begin(), end = links.end(); it != end; ++it) {
         if (it->type == type)
             return &*it;

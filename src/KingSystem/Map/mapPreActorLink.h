@@ -13,7 +13,7 @@ class BaseProcAccessor;
 namespace ksys::map {
 
 class GenGroup;
-class Object;
+class PreActor;
 class Rail;
 
 enum class MapLinkDefType {
@@ -62,61 +62,61 @@ enum class MapLinkDefType {
     Invalid = 42,
 };
 
-struct ObjectLink {
-    ~ObjectLink() {}
-    act::Actor* getObjectActor() const;
-    bool getObjectProcWithAccessor(act::BaseProcAccessor& accessor) const;
+struct PreActorLink {
+    ~PreActorLink() {}
+    act::Actor* getLinkedActor() const;
+    bool getLinkedActorWithAccessor(act::BaseProcAccessor& accessor) const;
     const char* getDescription() const;
     static const char* getDescriptionForType(MapLinkDefType t);
     static MapLinkDefType getTypeForName(const sead::SafeString& name);
-    static bool sub_7100D4E310(MapLinkDefType t);
+    static bool isSignalDrivenLinkTypeMaybe(MapLinkDefType t);
     static bool isPlacementLODOrForSaleLink(MapLinkDefType t);
 
-    Object* other_obj = nullptr;
+    PreActor* other_obj = nullptr;
     MapLinkDefType type = MapLinkDefType::Invalid;
     MubinIter iter{};
 };
-KSYS_CHECK_SIZE_NX150(ObjectLink, 0x20);
+KSYS_CHECK_SIZE_NX150(PreActorLink, 0x20);
 
-struct ObjectLinkArray {
+struct PreActorLinkArray {
     bool checkLink(MapLinkDefType t, bool b);
 
-    ObjectLink* findLinkWithType(MapLinkDefType type);
-    ObjectLink* findLinkWithType_0(MapLinkDefType type);
+    PreActorLink* findLinkWithType(MapLinkDefType type);
+    PreActorLink* findLinkWithType_0(MapLinkDefType type);
 
-    sead::Buffer<ObjectLink> links;
+    sead::Buffer<PreActorLink> links;
 };
-KSYS_CHECK_SIZE_NX150(ObjectLinkArray, 0x10);
+KSYS_CHECK_SIZE_NX150(PreActorLinkArray, 0x10);
 
-class ObjectLinkData {
+class PreActorLinkData {
 public:
-    ObjectLinkData();
+    PreActorLinkData();
 
     void deleteArrays();
-    void release(Object* obj, bool a1);
+    void release(PreActor* obj, bool a1);
     bool allocLinksToSelf(s32 num_links, sead::Heap* heap);
 
-    bool sub_7100D4EC40(Object* src, ObjectLink* link, Object* dest);
-    void sub_7100D4FB78(Object* obj);
-    bool checkCreateLinkObjRevival() const;
-    bool checkDeleteLinkObjRevival() const;
+    bool sub_7100D4EC40(PreActor* src, PreActorLink* link, PreActor* dest);
+    void sub_7100D4FB78(PreActor* obj);
+    bool checkCreateLinkRevival() const;
+    bool checkDeleteLinkRevival() const;
 
-    ObjectLink* findLinkWithType(MapLinkDefType t);
-    ObjectLink* findLinkWithType_0(MapLinkDefType t);
+    PreActorLink* findLinkWithType(MapLinkDefType t);
+    PreActorLink* findLinkWithType_0(MapLinkDefType t);
 
     void setGenGroup(GenGroup* group);
 
-    bool checkCreateOrDeleteLinkObjRevival() const {
-        return checkDeleteLinkObjRevival() || checkCreateLinkObjRevival();
+    bool checkCreateOrDeleteLinkRevival() const {
+        return checkDeleteLinkRevival() || checkCreateLinkRevival();
     }
 
-    Object* mCreateLinksSrcObj = nullptr;
-    Object* mDeleteLinksSrcObj = nullptr;
+    PreActor* mCreateLinkSrcPreActor = nullptr;
+    PreActor* mDeleteLinkSrcPreActor = nullptr;
 
-    sead::Buffer<Object*> mObjects;
-    ObjectLinkArray mLinksOther{};
-    ObjectLinkArray mLinksCs{};
-    ObjectLinkArray mLinksToSelf{};
+    sead::Buffer<PreActor*> mObjects;
+    PreActorLinkArray mLinksOther{};
+    PreActorLinkArray mLinksCs{};
+    PreActorLinkArray mLinksToSelf{};
 
     u32 field_50 = 0;
     bool field_54 = false;
@@ -127,6 +127,6 @@ public:
     GenGroup* mGenGroup = nullptr;
     Rail* mRails = nullptr;
 };
-KSYS_CHECK_SIZE_NX150(ObjectLinkData, 0x68);
+KSYS_CHECK_SIZE_NX150(PreActorLinkData, 0x68);
 
 }  // namespace ksys::map

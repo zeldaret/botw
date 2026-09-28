@@ -6,14 +6,8 @@ target_sources(uking PRIVATE
   mapLazyTraverseList.h
   mapMubinIter.cpp
   mapMubinIter.h
-  mapObject.cpp
-  mapObject.h
   mapObjectGenGroup.cpp
   mapObjectGenGroup.h
-  mapObjectLink.cpp
-  mapObjectLink.h
-  mapPlacementActors.cpp
-  mapPlacementActors.h
   mapPlacementAreaMgr.cpp
   mapPlacementAreaMgr.h
   mapPlacementMap.cpp
@@ -24,6 +18,12 @@ target_sources(uking PRIVATE
   mapPlacementMgr.h
   mapPlacementTree.cpp
   mapPlacementTree.h
+  mapPreActor.cpp
+  mapPreActor.h
+  mapPreActorLink.cpp
+  mapPreActorLink.h
+  mapPreActorMgr.cpp
+  mapPreActorMgr.h
   mapRail.cpp
   mapRail.h
 )

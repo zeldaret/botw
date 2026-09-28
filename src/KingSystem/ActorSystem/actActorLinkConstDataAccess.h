@@ -14,8 +14,8 @@ struct MesTransceiverId;
 }  // namespace ksys
 
 namespace ksys::map {
-class Object;
-class ObjectLinkData;
+class PreActor;
+class PreActorLinkData;
 }  // namespace ksys::map
 
 namespace ksys::res {
@@ -102,8 +102,8 @@ public:
     s32 getAttackPower() const;
 
     bool checkLinkTagActivated(bool a, bool b);
-    map::ObjectLinkData* getMapObjectLinkData() const;
-    map::Object* getMapObject() const;
+    map::PreActorLinkData* getPreActorLinkData() const;
+    map::PreActor* getMapObject() const;
 
     s32 getEnemyRank() const;
 
