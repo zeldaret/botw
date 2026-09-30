@@ -28,7 +28,7 @@ void LevelSensor::init(sead::Heap* heap) {
 
 bool LevelSensor::isScalingAllowed(const sead::Vector3f& position) const {
     const auto* world_mgr = world::Manager::instance();
-    if (world_mgr->getStageType() == StageType::OpenWorld &&
+    if (world_mgr->getStageType() == game::StageType::OpenWorld &&
         world_mgr->getFieldType() == world::FieldType::AocField &&
         world_mgr->getScalingMode() == world::ScalingMode::Disabled) {
         return false;
