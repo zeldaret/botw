@@ -1,14 +1,14 @@
-#include "KingSystem/Game/Ecosystem/ecoLevelSensor.h"
+#include "KingSystem/Game/Ecosystem/LevelSensor.h"
 
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
-#include "KingSystem/Game/Ecosystem/ecoSystem.h"
+#include "KingSystem/Game/Ecosystem/Ecosystem.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Resource/resLoadRequest.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 #include "KingSystem/World/worldManager.h"
 
-namespace ksys::eco {
+namespace ksys::game {
 
 LevelSensor::LevelSensor() = default;
 
@@ -28,7 +28,7 @@ void LevelSensor::init(sead::Heap* heap) {
 
 bool LevelSensor::isScalingAllowed(const sead::Vector3f& position) const {
     const auto* world_mgr = world::Manager::instance();
-    if (world_mgr->getStageType() == game::StageType::OpenWorld &&
+    if (world_mgr->getStageType() == StageType::OpenWorld &&
         world_mgr->getFieldType() == world::FieldType::AocField &&
         world_mgr->getScalingMode() == world::ScalingMode::Disabled) {
         return false;
@@ -305,4 +305,4 @@ void LevelSensor::calculatePoints() {
     }
 }
 
-}  // namespace ksys::eco
+}  // namespace ksys::game
