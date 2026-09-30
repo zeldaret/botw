@@ -1,6 +1,4 @@
 target_sources(uking PRIVATE
-  actionAnimalMoveGuidedBase.cpp
-  actionAnimalMoveGuidedBase.h
   actionGetOffFromHorseAction.cpp
   actionGetOffFromHorseAction.h
   actionHorseEatAction.cpp
@@ -15,6 +13,8 @@ target_sources(uking PRIVATE
   actionHorseManeGrabbedAction.h
   actionHorseMoveToTargetAction.cpp
   actionHorseMoveToTargetAction.h
+  actionHorseNavMeshMoveBase.cpp
+  actionHorseNavMeshMoveBase.h
   actionHorseRandomMoveAction.cpp
   actionHorseRandomMoveAction.h
   actionHorseReinsBindAction.cpp

@@ -1,12 +1,12 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
-#include "KingSystem/Game/Horse/Action/actionAnimalMoveGuidedBase.h"
+#include "KingSystem/Game/Horse/Action/actionHorseNavMeshMoveBase.h"
 
 namespace uking::action {
 
-class HorseRandomMoveAction : public AnimalMoveGuidedBase {
-    SEAD_RTTI_OVERRIDE(HorseRandomMoveAction, AnimalMoveGuidedBase)
+class HorseRandomMoveAction : public HorseNavMeshMoveBase {
+    SEAD_RTTI_OVERRIDE(HorseRandomMoveAction, HorseNavMeshMoveBase)
 public:
     explicit HorseRandomMoveAction(const InitArg& arg);
 

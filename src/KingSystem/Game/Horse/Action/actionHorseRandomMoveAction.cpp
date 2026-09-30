@@ -2,14 +2,14 @@
 
 namespace uking::action {
 
-HorseRandomMoveAction::HorseRandomMoveAction(const InitArg& arg) : AnimalMoveGuidedBase(arg) {}
+HorseRandomMoveAction::HorseRandomMoveAction(const InitArg& arg) : HorseNavMeshMoveBase(arg) {}
 
 void HorseRandomMoveAction::enter_(ksys::act::ai::InlineParamPack* params) {
-    AnimalMoveGuidedBase::enter_(params);
+    HorseNavMeshMoveBase::enter_(params);
 }
 
 void HorseRandomMoveAction::loadParams_() {
-    AnimalMoveGuidedBase::loadParams_();
+    HorseNavMeshMoveBase::loadParams_();
     getStaticParam(&mRadiusLimit_s, "RadiusLimit");
     getStaticParam(&mForwardDirDistCoefficient_s, "ForwardDirDistCoefficient");
     getStaticParam(&mDirRandomValue_s, "DirRandomValue");

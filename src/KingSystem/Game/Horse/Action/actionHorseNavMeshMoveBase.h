@@ -4,10 +4,10 @@
 
 namespace uking::action {
 
-class AnimalMoveGuidedBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(AnimalMoveGuidedBase, ksys::act::ai::Action)
+class HorseNavMeshMoveBase : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(HorseNavMeshMoveBase, ksys::act::ai::Action)
 public:
-    explicit AnimalMoveGuidedBase(const InitArg& arg);
+    explicit HorseNavMeshMoveBase(const InitArg& arg);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

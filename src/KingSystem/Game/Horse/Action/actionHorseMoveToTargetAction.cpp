@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-HorseMoveToTargetAction::HorseMoveToTargetAction(const InitArg& arg) : AnimalMoveGuidedBase(arg) {}
+HorseMoveToTargetAction::HorseMoveToTargetAction(const InitArg& arg) : HorseNavMeshMoveBase(arg) {}
 
 bool HorseMoveToTargetAction::init_(sead::Heap* heap) {
-    return AnimalMoveGuidedBase::init_(heap);
+    return HorseNavMeshMoveBase::init_(heap);
 }
 
 void HorseMoveToTargetAction::enter_(ksys::act::ai::InlineParamPack* params) {
-    AnimalMoveGuidedBase::enter_(params);
+    HorseNavMeshMoveBase::enter_(params);
 }
 
 void HorseMoveToTargetAction::leave_() {
-    AnimalMoveGuidedBase::leave_();
+    HorseNavMeshMoveBase::leave_();
 }
 
 void HorseMoveToTargetAction::loadParams_() {
-    AnimalMoveGuidedBase::loadParams_();
+    HorseNavMeshMoveBase::loadParams_();
     getStaticParam(&mIsCancelRequestedPathFirst_s, "IsCancelRequestedPathFirst");
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
 void HorseMoveToTargetAction::calc_() {
-    AnimalMoveGuidedBase::calc_();
+    HorseNavMeshMoveBase::calc_();
 }
 
 }  // namespace uking::action

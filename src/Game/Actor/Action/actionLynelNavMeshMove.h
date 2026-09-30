@@ -1,12 +1,12 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
-#include "KingSystem/Game/Horse/Action/actionAnimalMoveGuidedBase.h"
+#include "KingSystem/Game/Horse/Action/actionHorseNavMeshMoveBase.h"
 
 namespace uking::action {
 
-class LynelNavMeshMove : public AnimalMoveGuidedBase {
-    SEAD_RTTI_OVERRIDE(LynelNavMeshMove, AnimalMoveGuidedBase)
+class LynelNavMeshMove : public HorseNavMeshMoveBase {
+    SEAD_RTTI_OVERRIDE(LynelNavMeshMove, HorseNavMeshMoveBase)
 public:
     explicit LynelNavMeshMove(const InitArg& arg);
     ~LynelNavMeshMove() override;

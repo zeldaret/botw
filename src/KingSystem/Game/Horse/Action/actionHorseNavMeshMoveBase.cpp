@@ -1,22 +1,22 @@
-#include "KingSystem/Game/Horse/Action/actionAnimalMoveGuidedBase.h"
+#include "KingSystem/Game/Horse/Action/actionHorseNavMeshMoveBase.h"
 
 namespace uking::action {
 
-AnimalMoveGuidedBase::AnimalMoveGuidedBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+HorseNavMeshMoveBase::HorseNavMeshMoveBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-bool AnimalMoveGuidedBase::init_(sead::Heap* heap) {
+bool HorseNavMeshMoveBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
-void AnimalMoveGuidedBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void HorseNavMeshMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }
 
-void AnimalMoveGuidedBase::leave_() {
+void HorseNavMeshMoveBase::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-void AnimalMoveGuidedBase::loadParams_() {
+void HorseNavMeshMoveBase::loadParams_() {
     getStaticParam(&mMinUseGear_s, "MinUseGear");
     getStaticParam(&mMaxUseGear_s, "MaxUseGear");
     getStaticParam(&mUseGearType_s, "UseGearType");
@@ -29,7 +29,7 @@ void AnimalMoveGuidedBase::loadParams_() {
     getStaticParam(&mWaitUntilPathSucceeded_s, "WaitUntilPathSucceeded");
 }
 
-void AnimalMoveGuidedBase::calc_() {
+void HorseNavMeshMoveBase::calc_() {
     ksys::act::ai::Action::calc_();
 }
 
