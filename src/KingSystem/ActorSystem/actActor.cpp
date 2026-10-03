@@ -16,10 +16,10 @@ BaseProcLink& getDummyBaseProcLink() {
 }
 
 Actor::Actor(const CreateArg& arg) : BaseProc(arg) {
-    mJobHandlers[BaseProcMgr::getConstant0()] = &mJob0;
-    mJobHandlers[BaseProcMgr::getConstant1()] = &mJob1;
-    mJobHandlers[BaseProcMgr::getConstant2()] = &mJob2;
-    mJobHandlers[BaseProcMgr::getConstant4()] = &mJob4;
+    mJobHandlers[BaseProcMgr::getPreCalcJobType()] = &mPreCalcJob;
+    mJobHandlers[BaseProcMgr::getPostBgJobType()] = &mPostBgJob;
+    mJobHandlers[BaseProcMgr::getPostSensorJobType()] = &mPostSensorJob;
+    mJobHandlers[BaseProcMgr::getFrameEndJobType()] = &mFrameEndJob;
 
     mUnk1.actor = this;
     mUnk1._4 = 0;

@@ -319,14 +319,13 @@ protected:
         s16 _2 = -1;
     };
 
-    // FIXME: rename
-    void job0_1();
-    void job0_2();
-    void job1_1();
-    void job1_2();
-    void job2_1();
-    void job2_2();
-    void job4();
+    void preCalcJob();
+    void preCalcPausedJob();
+    void postBgJob();
+    void postBgPausedJob();
+    void postSensorJob();
+    void postSensorPausedJob();
+    void frameEndJob();
 
     /* 0x190 */ sead::Atomic<phys::RigidBody*> mMainBody = nullptr;
     /* 0x198 */ sead::Atomic<phys::RigidBody*> mTgtBody = nullptr;
@@ -335,10 +334,13 @@ protected:
     /* 0x1b0 */ Unk1 mUnk1;
     /* 0x1c0 */ u32 _1c0 = 3;
 
-    /* 0x1c8 */ BaseProcJobHandlerDualT<Actor> mJob0{this, &Actor::job0_1, &Actor::job0_2};
-    /* 0x238 */ BaseProcJobHandlerDualT<Actor> mJob1{this, &Actor::job1_1, &Actor::job1_2};
-    /* 0x2a8 */ BaseProcJobHandlerDualT<Actor> mJob2{this, &Actor::job2_1, &Actor::job2_2};
-    /* 0x318 */ BaseProcJobHandlerT<Actor> mJob4{this, &Actor::job4};
+    /* 0x1c8 */ BaseProcJobHandlerDualT<Actor> mPreCalcJob{this, &Actor::preCalcJob,
+                                                           &Actor::preCalcPausedJob};
+    /* 0x238 */ BaseProcJobHandlerDualT<Actor> mPostBgJob{this, &Actor::postBgJob,
+                                                          &Actor::postBgPausedJob};
+    /* 0x2a8 */ BaseProcJobHandlerDualT<Actor> mPostSensorJob{this, &Actor::postSensorJob,
+                                                              &Actor::postSensorPausedJob};
+    /* 0x318 */ BaseProcJobHandlerT<Actor> mFrameEndJob{this, &Actor::frameEndJob};
 
     /* 0x368 */ sead::ListNode mActiveActorListNode;
     /* 0x378 */ sead::ListNode mActorsThatLostPreActorListNode;
