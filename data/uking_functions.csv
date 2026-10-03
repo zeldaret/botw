@@ -93,7 +93,7 @@ Address,Quality,Size,Name
 0x0000007100000ad4,U,000008,uking::act::DynamicActor::getIceBreakDamageRatio
 0x0000007100000adc,U,000008,uking::act::DynamicActor::isIceBreakableByAtk
 0x0000007100000ae4,U,000008,uking::act::DynamicActor::isElecCancelableByAtk
-0x0000007100000aec,U,000008,uking::act::DynamicActor::getElementState
+0x0000007100000aec,U,000008,uking::act::DynamicActor::getDamageStatus
 0x0000007100000af4,U,000004,uking::act::DynamicActor::updateMtxFromControllerMaybe
 0x0000007100000af8,U,000008,uking::act::DynamicActor::isForceSmallRagdoll
 0x0000007100000b00,U,000068,_ZThn384_N5uking3act11ActorOptionD1Ev
@@ -394,7 +394,7 @@ Address,Quality,Size,Name
 0x000000710000a8c8,U,000036,uking::act::CookResult::dtorDelete
 0x000000710000a8ec,U,000132,uking::act::CookResult::checkDerivedRuntimeTypeInfo
 0x000000710000a970,U,000092,uking::act::CookResult::getRuntimeTypeInfo
-0x000000710000a9cc,U,000008,uking::act::Item::getElementState
+0x000000710000a9cc,U,000008,uking::act::Item::getDamageStatus
 0x000000710000a9d4,U,000008,uking::act::CookResult::dtor_thunk180
 0x000000710000a9dc,U,000040,uking::act::CookResult::dtorDelete_thunk180
 0x000000710000aa04,U,000008,uking::act::CookResult::dtor_thunk188
@@ -486,7 +486,7 @@ Address,Quality,Size,Name
 0x0000007100011e30,U,000008,uking::act::Enemy::getNoticeUIState
 0x0000007100011e38,U,000012,uking::act::Enemy::getPartsActorList
 0x0000007100011e44,U,000008,uking::act::Enemy::getRideInfo
-0x0000007100011e4c,U,000008,uking::act::Enemy::getElementState
+0x0000007100011e4c,U,000008,uking::act::Enemy::getDamageStatus
 0x0000007100011e54,U,000012,uking::act::Enemy::isForceSmallRagdoll
 0x0000007100011e60,U,000012,uking::act::Enemy::usesHorseRiderParams
 0x0000007100011e6c,U,000004,uking::act::Enemy::modifyDamageReactionInfoMaybe
@@ -519,7 +519,7 @@ Address,Quality,Size,Name
 0x0000007100013420,U,001736,uking::act::Enemy::prepareInit_
 0x0000007100013ae8,U,000104,uking::act::Enemy::createNavCostModifier
 0x0000007100013b50,U,000208,uking::act::Enemy::createDamageStatus
-0x0000007100013c20,U,000160,uking::act::Enemy::deleteAndCreateDropAndEmit
+0x0000007100013c20,U,000160,uking::act::Enemy::killWithDropsAndEffects
 0x0000007100013cc0,U,001608,uking::act::Enemy::calcDamage
 0x0000007100014308,U,000164,uking::act::Enemy::onPreDeleteStart_
 0x00000071000143ac,U,000732,uking::act::Enemy::freePrepareInit_
@@ -581,7 +581,7 @@ Address,Quality,Size,Name
 0x000000710001a2b0,U,000636,uking::act::isSegmentAwayFromEnemyThreats
 0x000000710001a52c,U,000064,uking::act::Enemy::getParentActor
 0x000000710001a56c,U,000008,uking::act::Enemy::getIkController
-0x000000710001a574,U,000136,uking::act::Enemy::getMaxHp
+0x000000710001a574,U,000136,uking::act::Enemy::getMaxLife
 0x000000710001a5fc,U,000160,uking::act::Enemy::shouldUnload
 0x000000710001a69c,U,000256,_ZN5uking3act5Enemy19testEnemyFlagsMaybeERKN4ksys3act24ActorLinkConstDataAccessEi
 0x000000710001a79c,U,000260,_ZN5uking3act5Enemy21isEnemyTargetAccMaybeERKN4ksys3act24ActorLinkConstDataAccessEPNS3_16BaseProcAccessorE
@@ -716,7 +716,7 @@ Address,Quality,Size,Name
 0x0000007100020e78,U,000204,uking::act::NPC::hasEquippedWeaponWithPodActorPostBgPending
 0x0000007100020f44,U,000564,
 0x0000007100021178,U,000380,uking::act::NPC::isAnyEquippedWeaponFading
-0x00000071000212f4,U,000644,uking::act::NPC::areAllEquippedWeaponsSpecialJobType
+0x00000071000212f4,U,000644,uking::act::NPC::areAllEquippedWeaponsPostBgRun
 0x0000007100021578,U,000276,uking::act::NPC::setEquippedWeaponsJobsPaused
 0x000000710002168c,U,000364,uking::act::NPC::syncEquippedWeaponsPhysicsFromMtx
 0x00000071000217f8,U,000180,uking::act::NPC::applyModelOpacityToMii
@@ -887,7 +887,7 @@ Address,Quality,Size,Name
 0x000000710002ad04,U,000192,uking::act::GiantEnemy::dtorDelete
 0x000000710002adc4,U,000008,uking::act::GiantEnemy::dtorDelete_thunk180
 0x000000710002adcc,U,000008,uking::act::GiantEnemy::dtorDelete_thunk188
-0x000000710002add4,U,000036,uking::act::GiantEnemy::deleteAndCreateDropAndEmit
+0x000000710002add4,U,000036,uking::act::GiantEnemy::killWithDropsAndEffects
 0x000000710002adf8,U,000080,uking::act::GiantEnemy::setNecklaceFlag
 0x000000710002ae48,U,000944,uking::act::GiantEnemy::init_
 0x000000710002b1f8,U,000140,uking::act::GiantEnemy::prepareInit_
@@ -19416,7 +19416,7 @@ Address,Quality,Size,Name
 0x00000071002cd9e0,U,000076,uking::act::Sandworm::getBodyCenterPos
 0x00000071002cda2c,U,000184,uking::act::Sandworm::onEnterCalcInit
 0x00000071002cdae4,U,000048,uking::act::Sandworm::setSubObjectActiveMaybe
-0x00000071002cdb14,U,000052,uking::act::Sandworm::deleteAndCreateDropAndEmit
+0x00000071002cdb14,U,000052,uking::act::Sandworm::killWithDropsAndEffects
 0x00000071002cdb48,U,000672,uking::act::Sandworm::setForceDropPos
 0x00000071002cdde8,U,000332,uking::act::Sandworm::updateLastGroundedPos
 0x00000071002cdf34,U,000148,uking::act::Sandworm::handleActorMessage
@@ -19469,7 +19469,7 @@ Address,Quality,Size,Name
 0x00000071002d0108,U,000004,uking::act::SiteBoss::preCalcBegin
 0x00000071002d010c,U,000072,uking::act::SiteBoss::postSensorCalc
 0x00000071002d0154,U,000160,uking::act::SiteBoss::createDamageStatus
-0x00000071002d01f4,U,000184,uking::act::SiteBoss::getMaxHp
+0x00000071002d01f4,U,000184,uking::act::SiteBoss::getMaxLife
 0x00000071002d02ac,U,000100,uking::act::getNumberOfDeadBlights
 0x00000071002d0310,U,000100,uking::act::getNumberOfClearedRemains
 0x00000071002d0374,U,000076,uking::act::SiteBoss::isGuard
@@ -19806,7 +19806,7 @@ Address,Quality,Size,Name
 0x00000071002e5bb4,U,000148,uking::act::Weapon::updateNoStrikeLightningFromParent
 0x00000071002e5c48,U,000212,uking::act::Weapon::frameEndCalc
 0x00000071002e5d1c,U,000112,uking::act::Weapon::removePhysicsBodyIfBroken
-0x00000071002e5d8c,U,000080,uking::act::Weapon::getMaxHp
+0x00000071002e5d8c,U,000080,uking::act::Weapon::getMaxLife
 0x00000071002e5ddc,U,000260,uking::act::getActorBodyTipInLocal
 0x00000071002e5ee0,U,000008,uking::act::Weapon::getDropData
 0x00000071002e5ee8,U,000084,uking::act::Weapon::requestEquip
@@ -19860,7 +19860,7 @@ Address,Quality,Size,Name
 0x00000071002ea244,U,000040,uking::act::Weapon::getBowBaseAttackPowerRatio
 0x00000071002ea26c,U,000080,uking::act::Weapon::isOnGround
 0x00000071002ea2bc,U,000008,uking::act::Weapon::isBgGroundHit
-0x00000071002ea2c4,U,000012,uking::act::Weapon::isPlayerControlled
+0x00000071002ea2c4,U,000012,uking::act::Weapon::isPauseMenuActor
 0x00000071002ea2d0,U,000092,uking::act::Weapon::isWeaponType0Or1Or2
 0x00000071002ea32c,U,000016,uking::act::Weapon::isSmallSword
 0x00000071002ea33c,U,000016,uking::act::Weapon::isLargeSword
@@ -20095,7 +20095,7 @@ Address,Quality,Size,Name
 0x00000071002f5ab8,U,000084,uking::act::WolfLink::dtorDelete
 0x00000071002f5b0c,U,000216,uking::act::WolfLink::checkDerivedRuntimeTypeInfo
 0x00000071002f5be4,U,000092,uking::act::WolfLink::getRuntimeTypeInfo
-0x00000071002f5c40,U,000008,uking::act::WolfLink::getMaxHp
+0x00000071002f5c40,U,000008,uking::act::WolfLink::getMaxLife
 0x00000071002f5c48,U,000060,uking::act::WolfLink::dtor_thunk180
 0x00000071002f5c84,U,000088,uking::act::WolfLink::dtorDelete_thunk180
 0x00000071002f5cdc,U,000060,uking::act::WolfLink::dtor_thunk188
@@ -30518,7 +30518,7 @@ Address,Quality,Size,Name
 0x00000071004ec950,O,000108,_ZN5uking2ai22OctarockHideEscapeBase11loadParams_Ev
 0x00000071004ec9bc,U,000120,uking::ai::OctarockHideEscapeBase::enableEntityContactLayers
 0x00000071004eca34,U,000208,uking::ai::OctarockHideEscapeBase::changeToMove
-0x00000071004ecb04,U,000176,uking::ai::OctarockHideEscapeBase::sleepCalcChildAndShowModel
+0x00000071004ecb04,U,000176,uking::ai::OctarockHideEscapeBase::sleepCalcChildAndHideModel
 0x00000071004ecbb4,U,000236,uking::ai::isGroundRayFromBoneToAboveActorClear
 0x00000071004ecca0,O,000288,_ZNK5uking2ai22OctarockHideEscapeBase27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071004ecdc0,O,000092,_ZNK5uking2ai22OctarockHideEscapeBase18getRuntimeTypeInfoEv
@@ -36092,7 +36092,7 @@ Address,Quality,Size,Name
 0x00000071005d6b94,O,000288,_ZNK5uking2ai25UrbosasFuryDamageSelector27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071005d6cb4,O,000092,_ZNK5uking2ai25UrbosasFuryDamageSelector18getRuntimeTypeInfoEv
 0x00000071005d6d10,U,000020,uking::ai::isActorSpawnBlocked
-0x00000071005d6d24,U,000036,uking::ai::callDeleteAndCreateDropAndEmit
+0x00000071005d6d24,U,000036,uking::ai::callKillWithDropsAndEffects
 0x00000071005d6d48,U,000224,uking::ai::deleteActorAndDropForGetMaybe
 0x00000071005d6e28,U,000492,uking::ai::shouldChangeToReactionMaybe
 0x00000071005d7014,U,000180,uking::ai::notifyLinkedPlayerOfEnemyDownMaybe
@@ -40387,7 +40387,7 @@ Address,Quality,Size,Name
 0x0000007100673064,U,000216,uking::act::setRegisteredEnemyState
 0x000000710067313c,U,000400,uking::act::countRegisteredEnemiesInBattleNearPlayerMaybe
 0x00000071006732cc,U,000368,uking::act::countRegisteredEnemiesWithFlags2BitNearPlayer
-0x000000710067343c,U,000008,uking::act::countRegisteredEnemiesWithFlags2Bit25NearPlayer
+0x000000710067343c,U,000008,uking::act::countWithNoticeFlagNearPlayer
 0x0000007100673444,U,000492,uking::act::hasForceNoticeEnemyCountNearPos
 0x0000007100673630,U,000184,uking::act::isPosOutsideReservedAppearSpheres
 0x00000071006736e8,U,000268,uking::act::tryReserveAppearSphere
@@ -47006,8 +47006,8 @@ Address,Quality,Size,Name
 0x000000710073db94,U,000148,uking::act::requestCreateActorOrCheckReady
 0x000000710073dc28,U,000140,uking::act::getSpeedTerrorEmitter
 0x000000710073dcb4,U,000340,uking::act::setDeadWithInitialDamageStatus
-0x000000710073de08,U,000060,uking::act::clearActorStasisFlags10And4
-0x000000710073de44,U,000060,uking::act::setActorStasisFlags10And4
+0x000000710073de08,U,000060,uking::act::disableStopTimer
+0x000000710073de44,U,000060,uking::act::enableStopTimer
 0x000000710073de80,U,000744,uking::act::getFallbackBokoWeaponName
 0x000000710073e168,U,000392,sinit_actUtilMaybe
 0x000000710073e2f0,U,000204,uking::act::constructPartsVacuumHelper
@@ -47118,8 +47118,8 @@ Address,Quality,Size,Name
 0x00000071007447cc,U,000244,uking::act::slerpCRBOffsetMtxRotationTowardsVFR
 0x00000071007448c0,U,000404,uking::act::slerpCRBOffsetMtxTowardsVFR
 0x0000007100744a54,U,000356,uking::act::approachCRBOffsetMtxTranslationClampedVFR
-0x0000007100744bb8,U,000192,uking::ai::IsActorWithFlags2Bit40Filter::isMatch
-0x0000007100744c78,U,000036,uking::ai::IsActorWithFlags2Bit40Filter::dtorDelete
+0x0000007100744bb8,U,000192,uking::ai::IsActorStasisFlagSetFilter::isMatch
+0x0000007100744c78,U,000036,uking::ai::IsActorStasisFlagSetFilter::dtorDelete
 0x0000007100744c9c,U,000332,uking::ai::IsPlacedItemEatSearchTargetFilter::isMatch
 0x0000007100744de8,U,000036,uking::ai::IsPlacedItemEatSearchTargetFilter::dtorDelete
 0x0000007100744e0c,U,000440,uking::ai::CanIgniteWeaponSearchTargetFilter::isMatch
@@ -52645,7 +52645,7 @@ Address,Quality,Size,Name
 0x0000007100876b44,U,000148,uking::act::isThroughCheckForceBlowAttack
 0x0000007100876bd8,U,000216,uking::act::Player::checkDerivedRuntimeTypeInfo
 0x0000007100876cb0,U,000092,uking::act::Player::getRuntimeTypeInfo
-0x0000007100876d0c,U,000008,uking::act::Player::getMaxHp
+0x0000007100876d0c,U,000008,uking::act::Player::getMaxLife
 0x0000007100876d14,U,000008,uking::act::Player::shouldUnload
 0x0000007100876d1c,U,000036,uking::act::Player::shouldUpdateCharacterController
 0x0000007100876d40,U,000012,uking::act::Player::getArmors
@@ -52653,7 +52653,7 @@ Address,Quality,Size,Name
 0x0000007100876d54,U,000008,uking::act::Player::getIPlayer
 0x0000007100876d5c,U,000012,uking::act::Player::getRideInfo
 0x0000007100876d68,U,000008,uking::act::Player::getFallHighestPosY
-0x0000007100876d70,U,000012,uking::act::Player::getElementState
+0x0000007100876d70,U,000012,uking::act::Player::getDamageStatus
 0x0000007100876d7c,U,000012,uking::act::Player::isGuard
 0x0000007100876d88,U,000004,uking::act::Player::isReloadingOrChargingOrShootingBow
 0x0000007100876d8c,U,000412,uking::act::Player::isPlayingWeaponThrowChargeOrThrowAS
@@ -73321,7 +73321,7 @@ Address,Quality,Size,Name
 0x0000007100d0ed8c,O,000240,_ZNK4ksys3act24ActorLinkConstDataAccess13setPropertiesERKN4sead8Matrix34IfEERKNS2_7Vector3IfEESA_SA_bii
 0x0000007100d0ee7c,O,000148,_ZNK4ksys3act24ActorLinkConstDataAccess12isStateSleepEv
 0x0000007100d0ef10,O,000148,_ZNK4ksys3act24ActorLinkConstDataAccess11isStateCalcEv
-0x0000007100d0efa4,U,000164,ksys::act::ActorLinkConstDataAccess::isSpecialJobType
+0x0000007100d0efa4,U,000164,ksys::act::ActorLinkConstDataAccess::hasJobTypeRun
 0x0000007100d0f048,U,000148,
 0x0000007100d0f0dc,O,000164,_ZNK4ksys3act24ActorLinkConstDataAccess19isDeletedOrDeletingEv
 0x0000007100d0f180,U,000148,_ZNK4ksys3act24ActorLinkConstDataAccess20hasFadeoutDeleteTypeEv
@@ -73424,7 +73424,7 @@ Address,Quality,Size,Name
 0x0000007100d13e9c,U,000156,
 0x0000007100d13f38,U,000152,
 0x0000007100d13fd0,U,000168,ksys::act::ActorLinkConstDataAccess::actorGetLife
-0x0000007100d14078,U,000156,ksys::act::ActorLinkConstDataAccess::actorGetMaxHp
+0x0000007100d14078,U,000156,ksys::act::ActorLinkConstDataAccess::actorGetMaxLife
 0x0000007100d14114,U,000156,ksys::act::ActorLinkConstDataAccess::getMass
 0x0000007100d141b0,U,000160,ksys::act::ActorLinkConstDataAccess::getMainRigidBodyVolume
 0x0000007100d14250,U,000144,ksys::act::ActorLinkConstDataAccess::hasDoNotDeleteFlag
@@ -76056,7 +76056,7 @@ Address,Quality,Size,Name
 0x0000007100db28c4,U,000076,_ZNK4ksys3evt7Manager14getActiveEventEv
 0x0000007100db2910,U,000396,ksys::evt::Manager::isActiveEventNameEqualTo
 0x0000007100db2a9c,U,000128,ksys::evt::Manager::isActiveEventMetadata
-0x0000007100db2b1c,U,002484,ksys::evt::Manager::someWeirdHardcodedCheck_KorokOrGanonOrBowling
+0x0000007100db2b1c,U,002484,ksys::evt::Manager::shouldFreezeActorDuringEvent
 0x0000007100db34d0,U,000640,ksys::evt::Manager::loadSceneChangeEventFlow
 0x0000007100db3750,U,000112,ksys::evt::Manager::unloadSceneChangeEventFlows
 0x0000007100db37c0,U,000128,ksys::evt::Manager::setActorBeingDeletedOnContexts
@@ -76088,7 +76088,7 @@ Address,Quality,Size,Name
 0x0000007100db58b8,U,002140,ksys::evt::Event::ctor
 0x0000007100db6114,U,000360,_ZN4sead9SafeArrayINS_15FixedSafeStringILi64EEELi8EEC2Ev
 0x0000007100db627c,U,000012,ksys::evt::Event::getBaseProcLink
-0x0000007100db6288,U,000012,ksys::evt::Event::byte3FlagIsSet
+0x0000007100db6288,U,000012,ksys::evt::Event::isStopActorsEvent
 0x0000007100db6294,U,000964,ksys::evt::Event::initNoPauseActors
 0x0000007100db6658,U,000324,ksys::evt::Event::dtor
 0x0000007100db679c,U,000036,ksys::evt::Event::dtorDelete
@@ -80717,7 +80717,7 @@ Address,Quality,Size,Name
 0x0000007100edd0a8,U,000004,ksys::act::NearestActorSearch::dtorDelete
 0x0000007100edd0ac,U,000264,ksys::act::IsActorAwarenessSourceFilter::isMatch
 0x0000007100edd1b4,U,000036,ksys::act::IsActorAwarenessSourceFilter::dtorDelete
-0x0000007100edd1d8,U,000064,ksys::act::Actor::getMaxHp_
+0x0000007100edd1d8,U,000064,ksys::act::Actor::getMaxLife_
 0x0000007100edd218,U,000064,ksys::act::getActorLiftableThrownMass
 0x0000007100edd258,U,000020,ksys::act::getActorGrabSlotNodeName_0
 0x0000007100edd26c,U,000156,ksys::act::getActorGrabSlotPodNodeName
@@ -81500,7 +81500,7 @@ Address,Quality,Size,Name
 0x0000007100efba88,U,000004,ksys::game::WeaponBase::setThrowVelocity
 0x0000007100efba8c,U,000008,ksys::game::WeaponBase::isOnGround
 0x0000007100efba94,U,000008,ksys::game::WeaponBase::isBgGroundHit
-0x0000007100efba9c,U,000008,ksys::game::WeaponBase::isPlayerControlled
+0x0000007100efba9c,U,000008,ksys::game::WeaponBase::isPauseMenuActor
 0x0000007100efbaa4,U,000008,ksys::game::WeaponBase::hasChemicalEnergyForUse
 0x0000007100efbaac,U,000004,ksys::game::WeaponBase::requestPhysicsSyncToParentMtx
 0x0000007100efbab0,U,000008,ksys::game::WeaponBase::isShieldDrawnOnPlayer
@@ -92555,11 +92555,11 @@ Address,Quality,Size,Name
 0x00000071011c7128,U,000592,ksys::act::Actor::initAttentionBoneIndices
 0x00000071011c7378,U,000204,ksys::act::Actor::setMatrix
 0x00000071011c7444,U,000092,ksys::act::Actor::setVelocity
-0x00000071011c74a0,U,000308,ksys::act::Actor::becomePreActor_
+0x00000071011c74a0,U,000308,ksys::act::Actor::syncAnimFrameWithPlacementModel
 0x00000071011c75d4,U,000100,
 0x00000071011c7638,U,000440,ksys::act::Actor::updateAnimationAndPhysicsPose
 0x00000071011c77f0,U,000344,ksys::act::Actor::updateAlwaysXlinkEffect
-0x00000071011c7948,U,000072,ksys::act::Actor::initEventStruct3A
+0x00000071011c7948,U,000072,ksys::act::Actor::initEventFlowActorSlot
 0x00000071011c7990,U,000016,ksys::act::Actor::isNotStable
 0x00000071011c79a0,U,000152,ksys::act::Actor::updateStableSignal
 0x00000071011c7a38,O,000096,_ZN4ksys3act5Actor7setFlagENS1_9ActorFlagEb
@@ -92603,7 +92603,7 @@ Address,Quality,Size,Name
 0x00000071011c9fbc,U,000044,ksys::act::Actor::isASFinished
 0x00000071011c9fe8,U,000036,ksys::act::Actor::getModelMtx
 0x00000071011ca00c,U,000024,ksys::act::Actor::getUMiiEyeType
-0x00000071011ca024,U,002944,ksys::act::Actor::job_common_calcAI_andMore
+0x00000071011ca024,U,002944,ksys::act::Actor::calcAiAndAnimation
 0x00000071011caba4,U,001048,ksys::act::Actor::setSupportBoneGroupEnabled
 0x00000071011cafbc,U,000980,ksys::act::Actor::setClothEnabledByName
 0x00000071011cb390,U,000240,ksys::act::Actor::syncPhysicsFromActorMtx
@@ -92618,9 +92618,9 @@ Address,Quality,Size,Name
 0x00000071011cbf04,U,000208,ksys::act::Actor::fadeoutDeleteOrDelete
 0x00000071011cbfd4,U,000612,ksys::act::Actor::updatePreActorDistanceFlags
 0x00000071011cc238,U,000156,ksys::act::Actor::deleteIfDeleteType2
-0x00000071011cc2d4,U,000392,ksys::act::Actor::handleFadeoutDelete
+0x00000071011cc2d4,U,000392,ksys::act::Actor::finishFadeoutDelete
 0x00000071011cc45c,U,000176,ksys::act::Actor::emitSignalsOrDisappearEffectForDelete
-0x00000071011cc50c,U,001380,ksys::act::Actor::handleModelFadeInOutAndFadeDelete
+0x00000071011cc50c,U,001380,ksys::act::Actor::updateFade
 0x00000071011cca70,U,000012,ksys::act::Actor::sendMessage
 0x00000071011cca7c,U,000020,ksys::act::Actor::getCameraAlphaHideShallow
 0x00000071011cca90,U,000024,ksys::act::Actor::getCameraAlphaHideShallowInstant
@@ -92633,12 +92633,12 @@ Address,Quality,Size,Name
 0x00000071011ccbd0,U,000152,ksys::act::Actor::applyModelOpacityIfDirty_0
 0x00000071011ccc68,U,000432,ksys::act::Actor::tryDeleteByPreActorLink
 0x00000071011cce18,U,000216,ksys::act::Actor::emitSignalsOnDeleteForAreaOrTag
-0x00000071011ccef0,U,001200,ksys::act::Actor::checkDeleteDistanceAndDeleteIfNeeded
+0x00000071011ccef0,U,001200,ksys::act::Actor::unloadIfNeeded
 0x00000071011cd3a0,U,001804,ksys::act::Actor::shouldUnloadBecauseOfDistance
 0x00000071011cdaac,U,000512,ksys::act::Actor::handleAttentionChange
 0x00000071011cdcac,U,000036,ksys::act::Actor::checkSignal
 0x00000071011cdcd0,U,000232,ksys::act::Actor::calcAttention
-0x00000071011cddb8,U,000020,ksys::act::Actor::decrementSkipJobPushTimer
+0x00000071011cddb8,U,000020,ksys::act::Actor::decrementForceJobPushTimer
 0x00000071011cddcc,U,000056,ksys::act::Actor::canLodSkip
 0x00000071011cde04,U,000196,ksys::act::Actor::shouldSkipJobPush_
 0x00000071011cdec8,U,000268,ksys::act::Actor::onJobPush2_
@@ -92700,7 +92700,7 @@ Address,Quality,Size,Name
 0x00000071011d6c50,U,000108,ksys::act::Actor::emitDeadUpLifeZeroAndSetRevival
 0x00000071011d6cbc,U,000460,ksys::act::Actor::emitDisappearEffect
 0x00000071011d6e88,U,000560,ksys::act::Actor::emitChemicalTransformOrBurnedOut
-0x00000071011d70b8,U,000132,ksys::act::Actor::deleteAndCreateDropAndEmit
+0x00000071011d70b8,U,000132,ksys::act::Actor::killWithDropsAndEffects
 0x00000071011d713c,U,000020,ksys::act::Actor::isWaitRevivalForUsed
 0x00000071011d7150,U,000024,ksys::act::Actor::setRevivalFlagForUsed
 0x00000071011d7168,U,000020,ksys::act::Actor::isWaitRevivalForDrop
@@ -92773,7 +92773,7 @@ Address,Quality,Size,Name
 0x00000071011daf00,U,000040,ksys::act::Actor::isStruckByLightning
 0x00000071011daf28,U,000012,ksys::act::Actor::sendMessageOnProcessingThread
 0x00000071011daf34,U,000012,ksys::act::Actor::sendMessage3
-0x00000071011daf40,U,000004,ksys::act::Actor::getMaxHp
+0x00000071011daf40,U,000004,ksys::act::Actor::getMaxLife
 0x00000071011daf44,U,000056,ksys::act::Actor::setInWaterFlag
 0x00000071011daf7c,U,000056,ksys::act::Actor::setWaterContactFlag
 0x00000071011dafb4,U,000012,ksys::act::Actor::setWaterMaterial
@@ -92789,7 +92789,7 @@ Address,Quality,Size,Name
 0x00000071011db2d0,U,000024,ksys::act::Actor::getRagdollInstance
 0x00000071011db2e8,U,000036,ksys::act::Actor::getParentActor
 0x00000071011db30c,U,000028,ksys::act::Actor::has_598Flag8
-0x00000071011db328,U,000060,ksys::act::Actor::setModelDrawEnabled
+0x00000071011db328,U,000060,ksys::act::Actor::setModelDrawDisabled
 0x00000071011db364,U,000084,ksys::act::Actor::setMainBody
 0x00000071011db3b8,U,000084,ksys::act::Actor::setTgtBody
 0x00000071011db40c,U,000004,_ZN4ksys3act5Actor12nullsub_4649Ev
