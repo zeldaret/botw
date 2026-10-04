@@ -146,7 +146,7 @@ float Manager::getClimateTransitionProgress() const {
     return mClimateTransitionProgress;
 }
 
-WeatherType Manager::calcWeatherTypeForClimate(Climate climate) {
+WeatherType Manager::calcWeatherTypeForClimate(Climate climate) const {
     if (mStageType == game::StageType::OpenWorld && mFieldType == FieldType::AocField &&
         mScalingMode == ScalingMode::Disabled) {
         if (mTempExtreme > TemperatureExtreme::None)
