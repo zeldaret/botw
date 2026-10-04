@@ -221,8 +221,7 @@ public:
     }
     bool worldInfoIsLoaded() const { return mWorldInfoLoadStatus == WorldInfoLoadStatus::Loaded; }
 
-    u8 getWeatherTypeAtPos(const sead::Vector3f& pos);  // TODO implement this : 0x71010F337C -
-                                                        // maybe has a different parameter type
+    u8 getWeatherTypeAtPos(const sead::Vector3f& pos);
 
 private:
     enum class WorldInfoLoadStatus : u8 {

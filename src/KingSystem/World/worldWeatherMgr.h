@@ -28,6 +28,13 @@ public:
     void loadInfo();
     WeatherType rollNewWeather(Climate climate);
     bool saveClimateWeathersToGameData();
+    WeatherType getClimateWeatherSlot5(Climate climate) const;
+    WeatherType getClimateWeatherSlot0(Climate climate) const;
+    WeatherType getClimateWeatherSlot1(Climate climate) const;
+    WeatherType getClimateWeatherSlot2(Climate climate) const;
+    WeatherType getClimateWeatherSlot3(Climate climate) const;
+    WeatherType getClimateWeatherSlot4(Climate climate) const;
+    bool isGetPlayerStole2() const;
 
     WeatherType getWeather() const;
     WeatherType getWeather2() const { return mWeather2; }
@@ -46,7 +53,9 @@ public:
     u8 _284[0x318 - 0x284];
     float mTimeBlock;  // 0x318
     u32 mWeekDay;      // 0x31c
-    u8 _31c[0x398 - 0x320];
+    u8 _31c[0x393 - 0x320];
+    u8 mBlueskyRain;
+    u8 _394[0x398 - 0x394];
 };
 KSYS_CHECK_SIZE_NX150(WeatherMgr, 0x398);
 
