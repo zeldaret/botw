@@ -138,7 +138,7 @@ bool Manager::isNightLockBlueSky(Climate climate) const {
 
 bool Manager::isRaining(const sead::Vector3f& pos) const {
     const Climate climate = getClimate(pos);
-    switch (getWeatherType(climate)) {
+    switch (calcWeatherTypeForClimate(climate)) {
     case WeatherType::Rain:
     case WeatherType::HeavyRain:
     case WeatherType::ThunderRain:

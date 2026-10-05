@@ -17,7 +17,7 @@ static struct {
     int unk = 4;
 } sHours;
 
-static sead::Vector3f sStarProperty{};
+static sead::Vector3f sTargetPos{};
 
 ShootingStarMgr::ShootingStarMgr() = default;
 

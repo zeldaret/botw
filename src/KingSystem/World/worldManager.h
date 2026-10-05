@@ -231,7 +231,7 @@ private:
         Unloaded,
     };
 
-    WeatherType getWeatherType(Climate climate) const;
+    WeatherType calcWeatherTypeForClimate(Climate climate) const;
 
     void overrideWindSpeed(float* wind_speed) const;
 

@@ -83,12 +83,12 @@ public:
 
     virtual s32 isDamageSourceObjectMaybe() { return 0; }
 
-    // FIXME: Incomplete. Call isSlowTimeMaybe
+    // FIXME: Incomplete. Call isSlowTimeOrPlayerSlowStartInterval
     virtual bool isSlowTime();
 
     virtual s32 getAttackDirType() { return 0; }
     virtual s32 getAttackInfoFlagFC() { return 0; }
-    virtual s32 isDamageItemFlagCheckDisabled() { return 0; }
+    virtual s32 isReactionEffectDisabled() { return 0; }
     virtual void applyAttackInfoStateChangeDamage() {}
     virtual bool canTakeDamage();
     virtual void applyRequestedDamage() {}

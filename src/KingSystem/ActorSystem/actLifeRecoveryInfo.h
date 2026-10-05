@@ -16,7 +16,7 @@ public:
     bool onApplyDamage(s32& damage);
 
     // Update flags and counter
-    void onApplyDamage_0();
+    void resetRecoverTimer();
 
     void printLifeRecoverInfo(u32 life, sead::FormatFixedSafeString<128>** Output);
 

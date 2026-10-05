@@ -102,7 +102,7 @@ void DamageManagerBase::tryApplyDamageRecovery(s32& damage) {
     ksys::act::LifeRecoverInfo* life_recovery_info = mActor->getLifeRecoverInfo();
     if (life_recovery_info->onApplyDamage(damage)) {
         // Update flags and counter.
-        life_recovery_info->onApplyDamage_0();
+        life_recovery_info->resetRecoverTimer();
     }
 }
 

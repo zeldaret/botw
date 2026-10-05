@@ -136,8 +136,8 @@ public:
     void setFlag2000Or5000(s32 type);
     void resetFlag20000();
 
-    void copyLoadRequest(ILoadRequest* request, const sead::SafeString& path,
-                         const ILoadRequest& source_request);
+    void copyLoadRequest(LoadRequest* request, const sead::SafeString& path,
+                         const ILoadRequest* source_request);
 
     EntryFactoryBase* getFactoryForPath(const sead::SafeString& path) const;
 
