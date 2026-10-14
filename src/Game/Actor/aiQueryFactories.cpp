@@ -161,12 +161,12 @@
 #include "Game/Actor/Query/queryWhatDayOfTheWeek.h"
 #include "Game/Actor/Query/queryWhatDungeonType.h"
 #include "Game/Actor/Query/queryWhatMoonName.h"
+#include "KingSystem/ActorSystem/Query/queryCheckEventCancel.h"
+#include "KingSystem/ActorSystem/Query/queryCheckJustBeforeEventCancel.h"
+#include "KingSystem/ActorSystem/Query/queryDummyQuery.h"
+#include "KingSystem/ActorSystem/Query/queryIsWaitRevival.h"
 #include "KingSystem/ActorSystem/actAiQueries.h"
 #include "KingSystem/ActorSystem/actAiQuery.h"
-#include "KingSystem/ActorSystem/queryCheckEventCancel.h"
-#include "KingSystem/ActorSystem/queryCheckJustBeforeEventCancel.h"
-#include "KingSystem/ActorSystem/queryDummyQuery.h"
-#include "KingSystem/ActorSystem/queryIsWaitRevival.h"
 
 namespace uking {
 

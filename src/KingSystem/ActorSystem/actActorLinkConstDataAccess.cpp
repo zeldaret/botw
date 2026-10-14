@@ -1,10 +1,10 @@
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/ActorSystem/AI/aiRootAi.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
-#include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"

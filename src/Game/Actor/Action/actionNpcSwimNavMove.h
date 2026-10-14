@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRandomMoveAction.h"
+#include "KingSystem/ActorSystem/Action/actionRandomMoveAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class NpcSwimNavMove : public RandomMoveAction {
-    SEAD_RTTI_OVERRIDE(NpcSwimNavMove, RandomMoveAction)
+class NpcSwimNavMove : public ksys::act::ai::RandomMoveAction {
+    SEAD_RTTI_OVERRIDE(NpcSwimNavMove, ksys::act::ai::RandomMoveAction)
 public:
     explicit NpcSwimNavMove(const InitArg& arg);
     ~NpcSwimNavMove() override;

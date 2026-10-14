@@ -1,0 +1,20 @@
+target_sources(uking PRIVATE
+  aiDemoRootAI.cpp
+  aiDemoRootAI.h
+  aiDummyAi.cpp
+  aiDummyAi.h
+  aiFork2AI.cpp
+  aiFork2AI.h
+  aiFork3AI.cpp
+  aiFork3AI.h
+  aiFork4AI.cpp
+  aiFork4AI.h
+  aiFork5AI.cpp
+  aiFork5AI.h
+  aiFork6AI.cpp
+  aiFork6AI.h
+  aiForkAI.cpp
+  aiForkAI.h
+  aiRootAi.cpp
+  aiRootAi.h
+)

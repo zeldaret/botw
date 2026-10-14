@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRandomMoveAction.h"
+#include "KingSystem/ActorSystem/Action/actionRandomMoveAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class EnemyRushAttack : public RandomMoveAction {
-    SEAD_RTTI_OVERRIDE(EnemyRushAttack, RandomMoveAction)
+class EnemyRushAttack : public ksys::act::ai::RandomMoveAction {
+    SEAD_RTTI_OVERRIDE(EnemyRushAttack, ksys::act::ai::RandomMoveAction)
 public:
     explicit EnemyRushAttack(const InitArg& arg);
     ~EnemyRushAttack() override;
