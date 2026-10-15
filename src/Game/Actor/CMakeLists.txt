@@ -24,6 +24,7 @@ target_sources(uking PRIVATE
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp
   actPlayerCreateTrace.h
+  actTemporaryCharacterStateChanger.h
   actUtils.cpp
   actUtils.h
   actWeapon.cpp
