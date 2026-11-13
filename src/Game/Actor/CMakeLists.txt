@@ -18,8 +18,6 @@ target_sources(uking PRIVATE
   actDamageMgr.h
   actDragon.cpp
   actDragon.h
-  actPlayerCreateMgr.cpp
-  actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp
   actPlayerCreateTrace.h
   actQueryFactories.cpp
