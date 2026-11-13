@@ -40196,10 +40196,10 @@ Address,Quality,Size,Name
 0x0000007100667974,U,000016,
 0x0000007100667984,U,000752,uking::CreatePlayerTrashActorMgr::trashItem
 0x0000007100667c74,U,000324,
-0x0000007100667db8,U,000040,uking::act::DamageReactionTable::ctor
+0x0000007100667db8,U,000040,uking::DamageReactionTable::ctor
 0x0000007100667de0,U,000004,j__ZN4ksys3res6HandleD1Ev
-0x0000007100667de4,U,000960,uking::act::DamageReactionTable::load
-0x00000071006681a4,U,000048,uking::act::DamageReactionTable::freeBuffer
+0x0000007100667de4,U,000960,uking::DamageReactionTable::load
+0x00000071006681a4,U,000048,uking::DamageReactionTable::freeBuffer
 0x00000071006681d4,U,000004,nullsub_6126
 0x00000071006681d8,U,000008,
 0x00000071006681e0,U,000004,nullsub_6131
