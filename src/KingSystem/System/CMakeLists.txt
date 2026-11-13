@@ -8,8 +8,6 @@ target_sources(uking PRIVATE
     AutoDim.h
     CameraEditor.cpp
     CameraEditor.h
-    CoordinatorDeferredRequest.h
-    CoordinatorForOverlayArena.h
     CoreInfo.h
     CurrentResNameMgr.cpp
     CurrentResNameMgr.h
@@ -27,8 +25,6 @@ target_sources(uking PRIVATE
     MessageCapture.h
     OverlayArena.cpp
     OverlayArena.h
-    OverlayArenaSystem.cpp
-    OverlayArenaSystem.h
     Patrol.cpp
     Patrol.h
     Profiler.cpp
