@@ -4,11 +4,11 @@
 
 namespace uking::ai {
 
-class CircleMoveInFluid : public ksys::act::ai::Ai {
-    SEAD_RTTI_OVERRIDE(CircleMoveInFluid, ksys::act::ai::Ai)
+class CircleMoveChangeHeight : public ksys::act::ai::Ai {
+    SEAD_RTTI_OVERRIDE(CircleMoveChangeHeight, ksys::act::ai::Ai)
 public:
-    explicit CircleMoveInFluid(const InitArg& arg);
-    ~CircleMoveInFluid() override;
+    explicit CircleMoveChangeHeight(const InitArg& arg);
+    ~CircleMoveChangeHeight() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

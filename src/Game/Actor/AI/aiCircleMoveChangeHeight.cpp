@@ -1,24 +1,24 @@
-#include "Game/Actor/AI/aiCircleMoveInFluid.h"
+#include "Game/Actor/AI/aiCircleMoveChangeHeight.h"
 
 namespace uking::ai {
 
-CircleMoveInFluid::CircleMoveInFluid(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
+CircleMoveChangeHeight::CircleMoveChangeHeight(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 
-CircleMoveInFluid::~CircleMoveInFluid() = default;
+CircleMoveChangeHeight::~CircleMoveChangeHeight() = default;
 
-bool CircleMoveInFluid::init_(sead::Heap* heap) {
+bool CircleMoveChangeHeight::init_(sead::Heap* heap) {
     return ksys::act::ai::Ai::init_(heap);
 }
 
-void CircleMoveInFluid::enter_(ksys::act::ai::InlineParamPack* params) {
+void CircleMoveChangeHeight::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Ai::enter_(params);
 }
 
-void CircleMoveInFluid::leave_() {
+void CircleMoveChangeHeight::leave_() {
     ksys::act::ai::Ai::leave_();
 }
 
-void CircleMoveInFluid::loadParams_() {
+void CircleMoveChangeHeight::loadParams_() {
     getStaticParam(&mSpeed_s, "Speed");
     getStaticParam(&mRadiusX_s, "RadiusX");
     getStaticParam(&mRadiusZ_s, "RadiusZ");

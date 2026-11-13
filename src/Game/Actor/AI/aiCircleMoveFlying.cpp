@@ -2,24 +2,24 @@
 
 namespace uking::ai {
 
-CircleMoveFlying::CircleMoveFlying(const InitArg& arg) : CircleMoveInFluid(arg) {}
+CircleMoveFlying::CircleMoveFlying(const InitArg& arg) : CircleMoveChangeHeight(arg) {}
 
 CircleMoveFlying::~CircleMoveFlying() = default;
 
 bool CircleMoveFlying::init_(sead::Heap* heap) {
-    return CircleMoveInFluid::init_(heap);
+    return CircleMoveChangeHeight::init_(heap);
 }
 
 void CircleMoveFlying::enter_(ksys::act::ai::InlineParamPack* params) {
-    CircleMoveInFluid::enter_(params);
+    CircleMoveChangeHeight::enter_(params);
 }
 
 void CircleMoveFlying::leave_() {
-    CircleMoveInFluid::leave_();
+    CircleMoveChangeHeight::leave_();
 }
 
 void CircleMoveFlying::loadParams_() {
-    CircleMoveInFluid::loadParams_();
+    CircleMoveChangeHeight::loadParams_();
     getStaticParam(&mIsCheckSafetyAreaRadius_s, "IsCheckSafetyAreaRadius");
     getStaticParam(&mIsUseHomePos_s, "IsUseHomePos");
 }
