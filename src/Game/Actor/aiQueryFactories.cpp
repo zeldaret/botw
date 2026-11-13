@@ -165,8 +165,8 @@
 #include "KingSystem/ActorSystem/Query/queryCheckJustBeforeEventCancel.h"
 #include "KingSystem/ActorSystem/Query/queryDummyQuery.h"
 #include "KingSystem/ActorSystem/Query/queryIsWaitRevival.h"
-#include "KingSystem/ActorSystem/actAiQueries.h"
 #include "KingSystem/ActorSystem/actAiQuery.h"
+#include "KingSystem/ActorSystem/actAiQuerys.h"
 
 namespace uking {
 
@@ -341,7 +341,7 @@ static ksys::act::ai::QueryFactory sQueryFactories[] = {
 };
 
 void initQueryFactories() {
-    ksys::act::ai::Queries::setFactories(std::size(sQueryFactories), sQueryFactories);
+    ksys::act::ai::Querys::setFactories(std::size(sQueryFactories), sQueryFactories);
 }
 
 }  // namespace uking
