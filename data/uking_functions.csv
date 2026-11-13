@@ -54416,11 +54416,11 @@ Address,Quality,Size,Name
 0x0000007100901758,U,000420,uking::frm::System::MotionSensor::validateMotionMtxOrReset
 0x00000071009018fc,U,000060,uking::frm::System::MotionSensor::getGyroAngularSpeedMaybe
 0x0000007100901938,U,000004,j__ZdlPv_409
-0x000000710090193c,U,000096,_ZN5uking3frm11CaptureGateD1Ev
-0x000000710090199c,U,000104,uking::frm::CaptureGate::dtorDelete
-0x0000007100901a04,U,000136,uking::frm::CaptureGate::createInstance
-0x0000007100901a8c,U,000004,uking::frm::CaptureGate::init
-0x0000007100901a90,U,000068,uking::frm::CaptureGate::setEnabled
+0x000000710090193c,U,000096,_ZN5uking13HomeButtonMgr18SingletonDisposer_D1Ev
+0x000000710090199c,U,000104,uking::HomeButtonMgr::SingletonDisposer_::dtorDelete
+0x0000007100901a04,U,000136,uking::HomeButtonMgr::createInstance
+0x0000007100901a8c,U,000004,uking::HomeButtonMgr::init
+0x0000007100901a90,U,000068,uking::HomeButtonMgr::setEnabled
 0x0000007100901ad4,U,000100,uking::nxargs::SingletonDisposer_::dtor
 0x0000007100901b38,U,000108,uking::nxargs::SingletonDisposer_::dtorDelete
 0x0000007100901ba4,O,000164,_ZN5uking6nxargs14createInstanceEPN4sead4HeapE
