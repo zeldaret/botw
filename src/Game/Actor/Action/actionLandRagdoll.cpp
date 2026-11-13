@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-LandRagdoll::LandRagdoll(const InitArg& arg) : Ragdoll(arg) {}
+LandRagdoll::LandRagdoll(const InitArg& arg) : RagdollWithAS(arg) {}
 
 LandRagdoll::~LandRagdoll() = default;
 
 bool LandRagdoll::init_(sead::Heap* heap) {
-    return Ragdoll::init_(heap);
+    return RagdollWithAS::init_(heap);
 }
 
 void LandRagdoll::enter_(ksys::act::ai::InlineParamPack* params) {
-    Ragdoll::enter_(params);
+    RagdollWithAS::enter_(params);
 }
 
 void LandRagdoll::leave_() {
-    Ragdoll::leave_();
+    RagdollWithAS::leave_();
 }
 
 void LandRagdoll::loadParams_() {
-    Ragdoll::loadParams_();
+    RagdollWithAS::loadParams_();
 }
 
 void LandRagdoll::calc_() {
-    Ragdoll::calc_();
+    RagdollWithAS::calc_();
 }
 
 }  // namespace uking::action

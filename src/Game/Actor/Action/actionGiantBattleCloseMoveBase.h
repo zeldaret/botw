@@ -1,15 +1,15 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBattleCloseMoveAction.h"
+#include "Game/Actor/Action/actionBattleCloseMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class GiantBattleCloseAction : public BattleCloseMoveAction {
-    SEAD_RTTI_OVERRIDE(GiantBattleCloseAction, BattleCloseMoveAction)
+class GiantBattleCloseMoveBase : public BattleCloseMoveBase {
+    SEAD_RTTI_OVERRIDE(GiantBattleCloseMoveBase, BattleCloseMoveBase)
 public:
-    explicit GiantBattleCloseAction(const InitArg& arg);
-    ~GiantBattleCloseAction() override;
+    explicit GiantBattleCloseMoveBase(const InitArg& arg);
+    ~GiantBattleCloseMoveBase() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

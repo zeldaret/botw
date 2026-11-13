@@ -4,10 +4,10 @@
 
 namespace uking::action {
 
-class GetItem : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(GetItem, ksys::act::ai::Action)
+class GetItemBase : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(GetItemBase, ksys::act::ai::Action)
 public:
-    explicit GetItem(const InitArg& arg);
+    explicit GetItemBase(const InitArg& arg);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

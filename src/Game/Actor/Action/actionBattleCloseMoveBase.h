@@ -5,10 +5,10 @@
 
 namespace uking::action {
 
-class BattleCloseMoveAction : public AvoidingCloseMoveActionBase {
-    SEAD_RTTI_OVERRIDE(BattleCloseMoveAction, AvoidingCloseMoveActionBase)
+class BattleCloseMoveBase : public AvoidingCloseMoveActionBase {
+    SEAD_RTTI_OVERRIDE(BattleCloseMoveBase, AvoidingCloseMoveActionBase)
 public:
-    explicit BattleCloseMoveAction(const InitArg& arg);
+    explicit BattleCloseMoveBase(const InitArg& arg);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

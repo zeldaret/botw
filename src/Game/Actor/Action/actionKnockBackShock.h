@@ -1,15 +1,15 @@
 #pragma once
 
-#include "Game/Actor/Action/actionKnockBackHitImpactForce.h"
+#include "Game/Actor/Action/actionSimpleKnockBackShock.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class SmallDamageBackwardBase : public KnockBackHitImpactForce {
-    SEAD_RTTI_OVERRIDE(SmallDamageBackwardBase, KnockBackHitImpactForce)
+class KnockBackShock : public SimpleKnockBackShock {
+    SEAD_RTTI_OVERRIDE(KnockBackShock, SimpleKnockBackShock)
 public:
-    explicit SmallDamageBackwardBase(const InitArg& arg);
-    ~SmallDamageBackwardBase() override;
+    explicit KnockBackShock(const InitArg& arg);
+    ~KnockBackShock() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
@@ -18,6 +18,9 @@ public:
 
 protected:
     void calc_() override;
+
+    // static_param at offset 0x38
+    sead::SafeString mASName_s{};
 };
 
 }  // namespace uking::action

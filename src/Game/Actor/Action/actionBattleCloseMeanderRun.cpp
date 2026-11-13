@@ -2,12 +2,12 @@
 
 namespace uking::action {
 
-BattleCloseMeanderRun::BattleCloseMeanderRun(const InitArg& arg) : BattleCloseMoveAction(arg) {}
+BattleCloseMeanderRun::BattleCloseMeanderRun(const InitArg& arg) : BattleCloseMoveBase(arg) {}
 
 BattleCloseMeanderRun::~BattleCloseMeanderRun() = default;
 
 void BattleCloseMeanderRun::enter_(ksys::act::ai::InlineParamPack* params) {
-    BattleCloseMoveAction::enter_(params);
+    BattleCloseMoveBase::enter_(params);
 }
 
 void BattleCloseMeanderRun::loadParams_() {
@@ -18,7 +18,7 @@ void BattleCloseMeanderRun::loadParams_() {
 }
 
 void BattleCloseMeanderRun::calc_() {
-    BattleCloseMoveAction::calc_();
+    BattleCloseMoveBase::calc_();
 }
 
 }  // namespace uking::action

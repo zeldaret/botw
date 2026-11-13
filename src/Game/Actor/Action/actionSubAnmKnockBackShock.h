@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionAnmKnockBackShock.h"
+#include "Game/Actor/Action/actionKnockBackShock.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class SubAnmKnockBackShock : public AnmKnockBackShock {
-    SEAD_RTTI_OVERRIDE(SubAnmKnockBackShock, AnmKnockBackShock)
+class SubAnmKnockBackShock : public KnockBackShock {
+    SEAD_RTTI_OVERRIDE(SubAnmKnockBackShock, KnockBackShock)
 public:
     explicit SubAnmKnockBackShock(const InitArg& arg);
     ~SubAnmKnockBackShock() override;

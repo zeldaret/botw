@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBattleCloseMoveAction.h"
+#include "Game/Actor/Action/actionBattleCloseMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class BattleCloseGuardWalk : public BattleCloseMoveAction {
-    SEAD_RTTI_OVERRIDE(BattleCloseGuardWalk, BattleCloseMoveAction)
+class BattleCloseGuardWalk : public BattleCloseMoveBase {
+    SEAD_RTTI_OVERRIDE(BattleCloseGuardWalk, BattleCloseMoveBase)
 public:
     explicit BattleCloseGuardWalk(const InitArg& arg);
 

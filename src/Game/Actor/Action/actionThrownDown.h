@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRagdoll.h"
+#include "Game/Actor/Action/actionRagdollWithAS.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class ThrownDown : public Ragdoll {
-    SEAD_RTTI_OVERRIDE(ThrownDown, Ragdoll)
+class ThrownDown : public RagdollWithAS {
+    SEAD_RTTI_OVERRIDE(ThrownDown, RagdollWithAS)
 public:
     explicit ThrownDown(const InitArg& arg);
     ~ThrownDown() override;
