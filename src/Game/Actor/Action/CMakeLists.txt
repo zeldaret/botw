@@ -3101,8 +3101,6 @@ target_sources(uking PRIVATE
   actionWolfLinkAmiiboRegister.h
   actionWolfLinkAmiiboWarp.cpp
   actionWolfLinkAmiiboWarp.h
-  actionWolfLinkEvent.cpp
-  actionWolfLinkEvent.h
   actionXLinkEventEnable.cpp
   actionXLinkEventEnable.h
   actionZoraHeroRescuePlayer.cpp
@@ -3111,4 +3109,6 @@ target_sources(uking PRIVATE
   actionZoraHeroWaterFallJump.h
   actionZoraSurfing.cpp
   actionZoraSurfing.h
+  actionWolfLinkEvent.cpp
+  actionWolfLinkEvent.h
 )
