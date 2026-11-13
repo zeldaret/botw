@@ -1,14 +1,32 @@
 #include "KingSystem/Resource/resCache.h"
 #include <prim/seadScopedLock.h>
-#include "KingSystem/Resource/resCacheCriticalSection.h"
 #include "KingSystem/Resource/resControlTask.h"
 #include "KingSystem/Resource/resResourceMgrTask.h"
 #include "KingSystem/Resource/resSystem.h"
 #include "KingSystem/Utils/Debug.h"
+#include "KingSystem/Utils/InitTimeInfo.h"
 
 namespace ksys::res {
 
+namespace detail::cache {
+struct ForEachContextData {
+    ForEachContextData() = default;
+    virtual ~ForEachContextData() = default;
+    virtual void invoke(const util::StrTreeMapKey&, ResourceUnit*& value);
+
+    void (Cache::*fn0)(ResourceUnit* unit);
+    void (Cache::*fn)(ResourceUnit* unit);
+};
+KSYS_CHECK_SIZE_NX150(ForEachContextData, 0x28);
+
+void ForEachContextData::invoke(const util::StrTreeMapKey&, ResourceUnit*& value) {
+    (value->getCache()->*fn)(value);
+}
+}  // namespace detail::cache
+
 Cache::Cache() = default;
+
+Cache::~Cache() = default;
 
 void Cache::init() {}
 
@@ -154,18 +172,6 @@ void Cache::removeUnitAndClearCache_(ResourceUnit* unit) {
 }
 
 namespace detail::cache {
-struct ForEachContextData {
-    ForEachContextData() = default;
-    virtual ~ForEachContextData() = default;
-    virtual void invoke(const util::StrTreeMapKey&, ResourceUnit*& value) {
-        (value->getCache()->*fn)(value);
-    }
-
-    void (Cache::*fn0)(ResourceUnit* unit);
-    void (Cache::*fn)(ResourceUnit* unit);
-};
-KSYS_CHECK_SIZE_NX150(ForEachContextData, 0x28);
-
 struct ForEachContext {
     void deleteUnit(util::StrTreeMapNode* node_) {
         auto* node = static_cast<ResourceUnitMapNode*>(node_);
@@ -175,6 +181,13 @@ struct ForEachContext {
     ForEachContextData* data;
 };
 KSYS_CHECK_SIZE_NX150(ForEachContext, 0x8);
+
+template <typename Map>
+void forEach(const Map& map, ForEachContextData& data) {
+    ForEachContext context{&data};
+    map.forEach(sead::Delegate1<ForEachContext, util::StrTreeMapNode*>{
+        &context, &ForEachContext::deleteUnit});
+}
 }  // namespace detail::cache
 
 void Cache::eraseUnits() {
@@ -182,10 +195,18 @@ void Cache::eraseUnits() {
     ForEachContextData data{};
     data.fn = &Cache::removeUnitAndClearCache_;
     auto lock = sead::makeScopedLock(gCacheCriticalSection);
-    ForEachContext context{&data};
-    sead::Delegate1<ForEachContext, util::StrTreeMapNode*> delegate{&context,
-                                                                    &ForEachContext::deleteUnit};
-    mMap.forEach(delegate);
+    forEach(mMap, data);
+}
+
+[[maybe_unused]] static util::InitTimeInfo sInitTimeInfo;
+sead::CriticalSection gCacheCriticalSection;
+
+void lockCacheCriticalSection() {
+    gCacheCriticalSection.lock();
+}
+
+void unlockCacheCriticalSection() {
+    gCacheCriticalSection.unlock();
 }
 
 }  // namespace ksys::res
