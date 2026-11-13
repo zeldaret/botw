@@ -28,6 +28,14 @@ namespace as {
 class ASList;
 }  // namespace as
 
+namespace att {
+class AttClientList;
+}  // namespace att
+
+namespace awn {
+class Awareness;
+}  // namespace awn
+
 namespace map {
 class PreActor;
 }  // namespace map
@@ -63,8 +71,6 @@ class LifeRecoverInfo;
 class Actor;
 class ActorCreator;
 class ActorParam;
-class AttClientList;
-class Awareness;
 class BaseProcLink;
 class BoneControl;
 class Chemical;
@@ -399,7 +405,7 @@ protected:
     /* 0x540 */ sead::Atomic<bool> _540 = false;
 
     /* 0x548 */ void* _548 = nullptr;
-    /* 0x550 */ Awareness* mAwareness = nullptr;
+    /* 0x550 */ awn::Awareness* mAwareness = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;
     /* 0x568 */ xlink::XLink* mXLink = nullptr;
@@ -414,7 +420,7 @@ protected:
     /* 0x5c0 */ sead::Heap* mDualHeap2 = nullptr;  // TODO: rename
     /* 0x5c8 */ sead::Heap* mHeap = nullptr;       // TODO: rename
     /* 0x5d0 */ ActorUniqueName* mUniqueName = nullptr;
-    /* 0x5d8 */ AttClientList* mAttClientList = nullptr;
+    /* 0x5d8 */ att::AttClientList* mAttClientList = nullptr;
     /* 0x5e0 */ ActorMessageTransceiver mMsgTransceiver{*this, this};
     /* 0x638 */ Schedule* mSchedule = nullptr;
 
