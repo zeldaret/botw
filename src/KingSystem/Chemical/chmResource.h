@@ -11,10 +11,10 @@
 
 namespace ksys::chm {
 
-class SystemConfig : public agl::utl::IParameterIO, public sead::hostio::Node {
-    SEAD_SINGLETON_DISPOSER(SystemConfig)
-    SystemConfig() : agl::utl::IParameterIO("chmres", 0) {}
-    ~SystemConfig() override;
+class Resource : public agl::utl::IParameterIO, public sead::hostio::Node {
+    SEAD_SINGLETON_DISPOSER(Resource)
+    Resource() : agl::utl::IParameterIO("chmres", 0) {}
+    ~Resource() override;
 
 public:
     struct Element : agl::utl::IParameterObj, sead::hostio::Node {
