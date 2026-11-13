@@ -6,7 +6,7 @@
 #include <math/seadMatrix.h>
 #include <prim/seadRuntimeTypeInfo.h>
 
-#include "Game/Actor/Damage/actDamageInfoMgr.h"
+#include "Game/DamageInfoMgr.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actIDamageManager.h"
 #include "KingSystem/Utils/Types.h"
