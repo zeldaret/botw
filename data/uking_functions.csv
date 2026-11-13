@@ -55520,13 +55520,13 @@ Address,Quality,Size,Name
 0x0000007100936a28,U,000084,uking::ui::PageScrollPart::setPage
 0x0000007100936a7c,U,000092,uking::ui::setAnimFrameFromClampedIndexMaybe
 0x0000007100936ad8,U,000024,
-0x0000007100936af0,U,000032,uking::ui::GuideStatePart::ctor
+0x0000007100936af0,U,000032,uking::ui::RstickGuideParts::ctor
 0x0000007100936b10,U,000004,nullsub_2728
 0x0000007100936b14,U,000004,j__ZdlPv_432
-0x0000007100936b18,U,000100,uking::ui::GuideStatePart::init
-0x0000007100936b7c,U,000080,uking::ui::GuideStatePart::setPrevNextState
-0x0000007100936bcc,U,000008,uking::ui::GuideStatePart::setArrowLayouts
-0x0000007100936bd4,U,000272,uking::ui::GuideStatePart::updateFromLayouts
+0x0000007100936b18,U,000100,uking::ui::RstickGuideParts::init
+0x0000007100936b7c,U,000080,uking::ui::RstickGuideParts::setPrevNextState
+0x0000007100936bcc,U,000008,uking::ui::RstickGuideParts::setArrowLayouts
+0x0000007100936bd4,U,000272,uking::ui::RstickGuideParts::updateFromLayouts
 0x0000007100936ce4,U,000068,uking::ui::ShortCutListItem::ctor
 0x0000007100936d28,U,000068,uking::ui::ShortCutListItem::dtor
 0x0000007100936d6c,U,000076,uking::ui::ShortCutListItem::dtorDelete
@@ -55542,7 +55542,7 @@ Address,Quality,Size,Name
 0x000000710093724c,U,000056,uking::ui::ShortCutList::dtor
 0x0000007100937284,U,000064,uking::ui::ShortCutList::dtorDelete
 0x00000071009372c4,U,000028,
-0x00000071009372e0,U,000008,uking::ui::ShortCutList::initGuideStatePart
+0x00000071009372e0,U,000008,uking::ui::ShortCutList::initRstickGuideParts
 0x00000071009372e8,U,000128,uking::ui::ShortCutList::openAtIndex
 0x0000007100937368,U,000188,uking::ui::ShortCutList::activateSelectedItem
 0x0000007100937424,U,000300,uking::ui::ShortCutList::findNeighbourBombLoopAnimFrameMaybe
