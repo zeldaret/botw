@@ -16,7 +16,6 @@ namespace ksys {
 class ParamIO;
 
 namespace res {
-class Chemical;
 class EventFlow;
 }  // namespace res
 
@@ -30,6 +29,7 @@ class ASListResource;
 class AttClientListResource;
 class AwarenessResource;
 class BoneControl;
+class Chemical;
 class DamageParam;
 class Drop;
 class GParamList;
@@ -91,7 +91,7 @@ public:
             AIProgram* mAIProgram;
             GParamList* mGParamList;
             PhysicsResource* mPhysics;
-            res::Chemical* mChemical;
+            Chemical* mChemical;
             AttClientListResource* mAttClientList;
             AISchedule* mAISchedule;
             res::EventFlow* mEventFlow;

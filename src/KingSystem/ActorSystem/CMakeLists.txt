@@ -154,6 +154,8 @@ target_sources(uking PRIVATE
     actAwarenessResource.h
     actBoneControl.cpp
     actBoneControl.h
+    actChemical.cpp
+    actChemical.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
     actDamageParam.cpp
