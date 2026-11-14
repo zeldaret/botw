@@ -4,10 +4,10 @@
 
 namespace ksys::game {
 
-class HorseRiddenByNPCBase : public ksys::act::ai::Ai {
-    SEAD_RTTI_OVERRIDE(HorseRiddenByNPCBase, ksys::act::ai::Ai)
+class DefNormalAI : public ksys::act::ai::Ai {
+    SEAD_RTTI_OVERRIDE(DefNormalAI, ksys::act::ai::Ai)
 public:
-    explicit HorseRiddenByNPCBase(const InitArg& arg);
+    explicit DefNormalAI(const InitArg& arg);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
