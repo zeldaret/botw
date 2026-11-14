@@ -1,7 +1,7 @@
 #include "KingSystem/Resource/Actor/resResourceASResource.h"
 #include <limits>
 #include <prim/seadSafeString.h>
-#include "KingSystem/Resource/Actor/resResourceAS.h"
+#include "KingSystem/ActorSystem/actAS.h"
 
 namespace ksys::as {
 class Element;

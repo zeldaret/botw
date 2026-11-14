@@ -7,12 +7,12 @@
 #include "KingSystem/Resource/resResource.h"
 #include "KingSystem/Utils/ParamIO.h"
 
-namespace ksys::res {
+namespace ksys::act {
 
 class AS;
 
-class ASList : public ParamIO, public Resource {
-    SEAD_RTTI_OVERRIDE(ASList, Resource)
+class ASListResource : public ParamIO, public res::Resource {
+    SEAD_RTTI_OVERRIDE(ASListResource, res::Resource)
 public:
     struct ASDefine {
         const char* getFileName() const { return file_name.ref().cstr(); }
@@ -66,8 +66,8 @@ public:
     };
     KSYS_CHECK_SIZE_NX150(Common, 0x50);
 
-    ASList();
-    ~ASList() override;
+    ASListResource();
+    ~ASListResource() override;
 
     void doCreate_(u8* buffer, u32 buffer_size, sead::Heap* heap) override;
     bool needsParse() const override { return true; }
@@ -103,6 +103,6 @@ private:
     agl::utl::ParameterList mAddResesList;
     Common mCommon;
 };
-KSYS_CHECK_SIZE_NX150(ASList, 0x410);
+KSYS_CHECK_SIZE_NX150(ASListResource, 0x410);
 
-}  // namespace ksys::res
+}  // namespace ksys::act

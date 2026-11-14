@@ -30,7 +30,7 @@ match sys.argv[1]:
             "^ksys::game::WeaponBase", # empty class right now
             "^ksys::act::PlayerBase",  # empty class right now
             "^ksys::phys::RigidBodyDynamicInstanceParam", # remove if same thing
-            "^ksys::res::AIProgram::.*Def$",
+            "^ksys::act::AIProgram::.*Def$",
             "^uking::PlayReport", # todo: remove if same thing
             "MubinIter",
             "CFExcept$",

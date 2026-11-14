@@ -1,15 +1,15 @@
-#include "KingSystem/Resource/Actor/resResourceASList.h"
-#include "KingSystem/Resource/Actor/resResourceAS.h"
+#include "KingSystem/ActorSystem/actASListResource.h"
+#include "KingSystem/ActorSystem/actAS.h"
 
-namespace ksys::res {
+namespace ksys::act {
 
 namespace {
 [[maybe_unused]] sead::SafeArray<sead::FixedSafeString<128>, 3> sStrings;
 }
 
-ASList::ASList() : ParamIO("aslist", 0), mCommon() {}
+ASListResource::ASListResource() : ParamIO("aslist", 0), mCommon() {}
 
-ASList::~ASList() {
+ASListResource::~ASListResource() {
     mASDefines.freeBuffer();
     for (auto& cf : mCFDefines) {
         cf.posts.freeBuffer();
@@ -19,9 +19,9 @@ ASList::~ASList() {
     mAddReses.freeBuffer();
 }
 
-void ASList::doCreate_(u8* buffer, u32 buffer_size, sead::Heap* heap) {}
+void ASListResource::doCreate_(u8* buffer, u32 buffer_size, sead::Heap* heap) {}
 
-bool ASList::parse_(u8* data, size_t size, sead::Heap* heap) {
+bool ASListResource::parse_(u8* data, size_t size, sead::Heap* heap) {
     if (!data)
         return false;
 
@@ -139,11 +139,11 @@ bool ASList::parse_(u8* data, size_t size, sead::Heap* heap) {
     return true;
 }
 
-bool ASList::finishParsing_() {
+bool ASListResource::finishParsing_() {
     return true;
 }
 
-bool ASList::m7_() {
+bool ASListResource::m7_() {
     for (auto& as : mASDefines)
         as.as = nullptr;
 
@@ -154,7 +154,7 @@ bool ASList::m7_() {
     return true;
 }
 
-void ASList::addAS_(s32 index, AS* as) {
+void ASListResource::addAS_(s32 index, AS* as) {
     mASDefines[index].as = as;
 
     _2b0 = _2b0 > as->_3b8 ? _2b0 : as->_3b8;
@@ -187,37 +187,39 @@ void ASList::addAS_(s32 index, AS* as) {
     _2b2 |= as->_3ba;
 }
 
-const char* ASList::getASFileName(const sead::SafeString& name) const {
+const char* ASListResource::getASFileName(const sead::SafeString& name) const {
     const int idx = findASDefine(name);
     if (idx == -1)
         return nullptr;
     return mASDefines[idx].getFileName();
 }
 
-int ASList::findASDefine(const sead::SafeString& name) const {
+int ASListResource::findASDefine(const sead::SafeString& name) const {
     return mASDefines.binarySearch(
         name, +[](const ASDefine& define, const sead::SafeString& key) {
             return define.name->compare(key);
         });
 }
 
-int ASList::findCFDefine(const sead::SafeString& name) const {
+int ASListResource::findCFDefine(const sead::SafeString& name) const {
     return mCFDefines.binarySearch(
         name, +[](const CFDefine& define, const sead::SafeString& key) {
             return define.name->compare(key);
         });
 }
 
-int ASList::CFExcept::compare(const ASList::CFExcept& o, const sead::SafeString& n) {
+int ASListResource::CFExcept::compare(const ASListResource::CFExcept& o,
+                                      const sead::SafeString& n) {
     return o.name->compare(n);
 }
 
-int ASList::CFPost::compare(const ASList::CFPost& o, const sead::SafeString& n) {
+int ASListResource::CFPost::compare(const ASListResource::CFPost& o, const sead::SafeString& n) {
     return o.name->compare(n);
 }
 
-bool ASList::getCFDefineInfo(float* frame, float* start_frame_value, const sead::SafeString& name,
-                             const sead::SafeString& post_name, bool* is_default) const {
+bool ASListResource::getCFDefineInfo(float* frame, float* start_frame_value,
+                                     const sead::SafeString& name,
+                                     const sead::SafeString& post_name, bool* is_default) const {
     const int idx = findCFDefine(name);
     *is_default = false;
     if (idx == -1)
@@ -248,4 +250,4 @@ bool ASList::getCFDefineInfo(float* frame, float* start_frame_value, const sead:
     return true;
 }
 
-}  // namespace ksys::res
+}  // namespace ksys::act

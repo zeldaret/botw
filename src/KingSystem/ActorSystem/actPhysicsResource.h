@@ -4,12 +4,12 @@
 #include "KingSystem/Resource/resResource.h"
 #include "KingSystem/Utils/ParamIO.h"
 
-namespace ksys::res {
+namespace ksys::act {
 
-class Physics : public ParamIO, public Resource {
-    SEAD_RTTI_OVERRIDE(Physics, Resource)
+class PhysicsResource : public ParamIO, public res::Resource {
+    SEAD_RTTI_OVERRIDE(PhysicsResource, res::Resource)
 public:
-    Physics() : ParamIO("physics", 0) {}
+    PhysicsResource() : ParamIO("physics", 0) {}
 
     phys::ParamSet& getParamSet() { return mParamSet; }
 
@@ -21,4 +21,4 @@ private:
     phys::ParamSet mParamSet;
 };
 
-}  // namespace ksys::res
+}  // namespace ksys::act
