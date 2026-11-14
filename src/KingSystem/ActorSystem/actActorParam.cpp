@@ -5,9 +5,9 @@
 #include "KingSystem/ActorSystem/actASListResource.h"
 #include "KingSystem/ActorSystem/actActorParamMgr.h"
 #include "KingSystem/ActorSystem/actActorTemplate.h"
-#include "KingSystem/Resource/Actor/resResourceAttClient.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfig.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfigList.h"
+#include "KingSystem/ActorSystem/actAttClientResource.h"
+#include "KingSystem/ActorSystem/actRagdollConfigList.h"
+#include "KingSystem/ActorSystem/actRagdollConfigResource.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 #include "KingSystem/Utils/ParamIO.h"
 
