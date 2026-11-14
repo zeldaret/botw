@@ -15,12 +15,15 @@ class Manager;
 }
 
 namespace ksys::map {
+class MubinIter;
+}  // namespace ksys::map
+
+namespace ksys::act {
 
 class LazyTraverseList;
-class MubinIter;
 class PreActor;
 
-class PlacementAreaMgr {
+class AreaCullingMgr {
     // not "Axis" and probably not in this class but I dunno what it does
     // contains + and - of each x, y, z as a vector
     class Axis {
@@ -47,7 +50,7 @@ class PlacementAreaMgr {
         sead::Vector3f data[6]{};
     };
 
-    struct Unknown1 {  // only params appears in PlacementAreaMgr's ctor
+    struct Unknown1 {  // only params appears in AreaCullingMgr's ctor
         // unsure about these culling enums and the params bitfield
         enum class CullingOption : s32 { _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _A, _B, _C };
 
@@ -169,11 +172,11 @@ public:
                                                            bool* played_demo_145);
 
     // d1c8c0
-    PlacementAreaMgr();
-    ~PlacementAreaMgr();
+    AreaCullingMgr();
+    ~AreaCullingMgr();
 
     // d1cecc
-    bool parseAreas(const sead::SafeString& unit_config_name, const MubinIter& obj_iter);
+    bool parseAreas(const sead::SafeString& unit_config_name, const map::MubinIter& obj_iter);
     // d1e578
     void x();
     void addLinkPair(const int& idx, const int& sub_idx);
@@ -191,7 +194,7 @@ public:
     bool shouldSkipSpawn(const PreActor& obj, bool a3);
     bool insideInnerHideBase(const sead::Vector3f& pos, const float& dist_from_face,
                              const int& idx);
-    bool isPlayerInsideNpc(const sead::Vector3f& pos);
+    bool isPlayerInsideNpcButNotPos(const sead::Vector3f& pos);
     // d21ddc
     void boundsChecking();
     bool insideInnerHideCalc(const sead::Vector3f& pos, const float& dist_from_face,
@@ -240,6 +243,6 @@ public:
     f32 _2d5c4;     // distance?
     u8 _2d5c8 = 0;  // enum potentially
 };
-KSYS_CHECK_SIZE_NX150(PlacementAreaMgr, 0x2D5D0);
+KSYS_CHECK_SIZE_NX150(AreaCullingMgr, 0x2D5D0);
 
-}  // namespace ksys::map
+}  // namespace ksys::act

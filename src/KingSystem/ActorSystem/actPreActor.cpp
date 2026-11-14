@@ -1,16 +1,16 @@
-#include "KingSystem/Map/mapPreActor.h"
+#include "KingSystem/ActorSystem/actPreActor.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
+#include "KingSystem/ActorSystem/actPreActorLink.h"
 #include "KingSystem/Framework/frmBaseProcMgr.h"
 #include "KingSystem/Game/StagePreActorCache.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Graphics/gfxForestRenderer.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
-#include "KingSystem/Map/mapPreActorLink.h"
 #include "KingSystem/Terrain/teraSystem.h"
 #include "KingSystem/Utils/Debug.h"
 
-namespace ksys::map {
+namespace ksys::act {
 
 // NON_MATCHING
 PreActor::PreActor() {
@@ -51,7 +51,7 @@ void PreActor::free() {
 }
 
 // NON_MATCHING
-void PreActor::initData(MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data) {
+void PreActor::initData(map::MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data) {
     mPreActorInfoIdx = 0xFFFF;
     mFlags0.makeAllZero();
     mRevivalGameDataFlagHash = gdt::InvalidHandle;
@@ -171,7 +171,7 @@ bool PreActor::isActiveOrNotMapPassive() const {
     if (mActorFlags8.isOn(ActorFlag8::EnemyOrNpcOrActiveOrAreaOrAirWall))
         return true;
 
-    auto pa = PlacementMgr::instance()->mPreActorMgr;
+    auto pa = map::PlacementMgr::instance()->mPreActorMgr;
     if (pa == nullptr)
         return false;
 
@@ -183,7 +183,7 @@ bool PreActor::isMapConstPassive() const {
     if (isNoWorkOrAnchor())
         return true;
 
-    auto pa = PlacementMgr::instance()->mPreActorMgr;
+    auto pa = map::PlacementMgr::instance()->mPreActorMgr;
     if (pa == nullptr)
         return false;
 
@@ -236,7 +236,7 @@ f32 PreActor::getDispDistance(const PreActorMgr* pa, bool get_diameter, bool ign
 }
 
 f32 PreActor::getDispDistance(bool get_diameter, bool ignore_radius) const {
-    auto pa = PlacementMgr::instance()->mPreActorMgr;
+    auto pa = map::PlacementMgr::instance()->mPreActorMgr;
     return getDispDistance(pa, get_diameter, ignore_radius);
 }
 
@@ -269,7 +269,7 @@ f32 PreActor::getDispDistance(bool get_diameter, bool ignore_radius) const {
 
 f32 PreActor::getTraverseDistForLOD() const {
     using DFlag = PreActorInfo::Flag;
-    auto* data = &PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
+    auto* data = &map::PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
     f32 dist = 0.0;
 
     if (data->mFlags.isOnBit(PreActorInfo::Flag::TraverseDistReset))
@@ -301,7 +301,7 @@ sead::Vector3f PreActor::getScale() const {
 }
 
 const char* PreActor::getUnitConfigName() const {
-    auto* mgr = PlacementMgr::instance();
+    auto* mgr = map::PlacementMgr::instance();
 
     if (mgr != nullptr && mgr->mPreActorMgr != nullptr)
         return mgr->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx].mActorName.cstr();
@@ -363,7 +363,7 @@ void PreActor::unlinkProc(bool force) {
 
     if (force || mFlags0.isOn(Flag0::ActorCreated))
         set = true;
-    else if (checkPreActorInfoFlag(PlacementMgr::instance()->mPreActorMgr,
+    else if (checkPreActorInfoFlag(map::PlacementMgr::instance()->mPreActorMgr,
                                    PreActorInfo::Flag::RevivalEnable))
         set = isRevivalGameDataFlagOn();
 
@@ -409,8 +409,9 @@ bool PreActor::x_18() const {
     const char* s;
     auto* id = act::InfoData::instance();
 
-    if (PlacementMgr::instance() != nullptr && PlacementMgr::instance()->mPreActorMgr != nullptr)
-        s = PlacementMgr::instance()
+    if (map::PlacementMgr::instance() != nullptr &&
+        map::PlacementMgr::instance()->mPreActorMgr != nullptr)
+        s = map::PlacementMgr::instance()
                 ->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx]
                 .mActorName.cstr();
     else
@@ -522,16 +523,17 @@ void PreActor::incrementLinkNum() {
     if (sead::SafeString(getUnitConfigName()) == "LinkTagNone") {
         // More than 255 actors are specified in one generation group.
         // If it is not a test, consult the programmer.
-        printDebugMsg(this,
-                      "一つの生成グループに 255 以上のアクタが指定されています。"
-                      "テストで無ければプログラマに相談",
-                      nullptr);
+        map::printDebugMsg(this,
+                           "一つの生成グループに 255 以上のアクタが指定されています。"
+                           "テストで無ければプログラマに相談",
+                           nullptr);
         return;
     }
 
     // We have exceeded the expected number of links.
     // If it's not a test, talk to your programmer.
-    printDebugMsg(this, "リンクの想定数を越えました。テストで無ければプログラマに相談", nullptr);
+    map::printDebugMsg(this, "リンクの想定数を越えました。テストで無ければプログラマに相談",
+                       nullptr);
 }
 
 void PreActor::decrementLinkNum() {
@@ -563,4 +565,4 @@ void PreActor::setTranslate(const sead::Vector3f& translate) {
     mTranslate = translate;
 }
 
-}  // namespace ksys::map
+}  // namespace ksys::act

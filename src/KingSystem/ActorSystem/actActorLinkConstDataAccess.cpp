@@ -10,8 +10,8 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actGParamList.h"
+#include "KingSystem/ActorSystem/actPreActor.h"
 #include "KingSystem/Framework/frmBaseProc.h"
-#include "KingSystem/Map/mapPreActor.h"
 
 namespace ksys::act {
 
@@ -279,7 +279,7 @@ s32 ActorLinkConstDataAccess::getAttackPower() const {
     return actor->getParam()->getRes().mGParamList->getAttack()->mPower.ref();
 }
 
-map::PreActorLinkData* ActorLinkConstDataAccess::getPreActorLinkData() const {
+PreActorLinkData* ActorLinkConstDataAccess::getPreActorLinkData() const {
     auto* actor = getActor();
     if (!actor)
         return nullptr;
@@ -291,7 +291,7 @@ map::PreActorLinkData* ActorLinkConstDataAccess::getPreActorLinkData() const {
     return object->getLinkData();
 }
 
-map::PreActor* ActorLinkConstDataAccess::getMapObject() const {
+PreActor* ActorLinkConstDataAccess::getMapObject() const {
     auto* actor = getActor();
     if (!actor)
         return nullptr;
