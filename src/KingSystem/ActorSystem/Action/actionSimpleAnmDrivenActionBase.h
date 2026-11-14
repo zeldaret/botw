@@ -4,11 +4,11 @@
 
 namespace ksys::act::ai {
 
-class TurnToActorBase : public Action {
-    SEAD_RTTI_OVERRIDE(TurnToActorBase, Action)
+class SimpleAnmDrivenActionBase : public Action {
+    SEAD_RTTI_OVERRIDE(SimpleAnmDrivenActionBase, Action)
 public:
-    explicit TurnToActorBase(const InitArg& arg);
-    ~TurnToActorBase() override;
+    explicit SimpleAnmDrivenActionBase(const InitArg& arg);
+    ~SimpleAnmDrivenActionBase() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(InlineParamPack* params) override;

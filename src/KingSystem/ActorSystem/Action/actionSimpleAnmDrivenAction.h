@@ -1,15 +1,15 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/Action/actionTurnToActorBase.h"
+#include "KingSystem/ActorSystem/Action/actionSimpleAnmDrivenActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace ksys::act::ai {
 
-class TurnToActor : public TurnToActorBase {
-    SEAD_RTTI_OVERRIDE(TurnToActor, TurnToActorBase)
+class SimpleAnmDrivenAction : public SimpleAnmDrivenActionBase {
+    SEAD_RTTI_OVERRIDE(SimpleAnmDrivenAction, SimpleAnmDrivenActionBase)
 public:
-    explicit TurnToActor(const InitArg& arg);
-    ~TurnToActor() override;
+    explicit SimpleAnmDrivenAction(const InitArg& arg);
+    ~SimpleAnmDrivenAction() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(InlineParamPack* params) override;
