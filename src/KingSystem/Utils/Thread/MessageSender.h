@@ -7,7 +7,7 @@ namespace ksys {
 
 class Message;
 
-class MessageTransceiverTxOnly final : public MessageTransceiverBase {
+class MessageSender final : public MessageTransceiverBase {
 public:
     class IHandler {
     public:
@@ -15,8 +15,8 @@ public:
         virtual void handleAck(const MessageAck& ack) = 0;
     };
 
-    explicit MessageTransceiverTxOnly(IHandler& handler);
-    ~MessageTransceiverTxOnly() override;
+    explicit MessageSender(IHandler& handler);
+    ~MessageSender() override;
     bool sendMessage(const MesTransceiverId& dest, const MessageType& type, void* user_data,
                      bool ack) override;
     bool sendMessageOnProcessingThread(const MesTransceiverId& dest, const MessageType& type,
