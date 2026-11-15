@@ -16,11 +16,11 @@
 #include <resource/seadResource.h>
 #include "KingSystem/Physics/Ragdoll/physRagdollInstanceMgr.h"
 #include "KingSystem/Physics/Ragdoll/physRagdollRigidBody.h"
-#include "KingSystem/Physics/Rig/physModelBoneAccessor.h"
-#include "KingSystem/Physics/Rig/physSkeletonMapper.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/System/physEntityGroupFilter.h"
 #include "KingSystem/Physics/System/physGroupFilter.h"
+#include "KingSystem/Physics/System/physSkeletonMapper.h"
+#include "KingSystem/Physics/System/physSkeletonModelBoneAccessor.h"
 #include "KingSystem/Physics/System/physSystem.h"
 #include "KingSystem/Physics/physConversions.h"
 #include "KingSystem/Utils/Debug.h"
@@ -84,8 +84,8 @@ bool RagdollInstance::doInit(const RagdollParam* param, sead::DirectResource* re
             return false;
         }
     } else {
-        mModelBoneAccessor = new (heap) ModelBoneAccessor;
-        if (!mModelBoneAccessor->init(skeleton, model, heap)) {
+        mSkeletonModelBoneAccessor = new (heap) SkeletonModelBoneAccessor;
+        if (!mSkeletonModelBoneAccessor->init(skeleton, model, heap)) {
             return false;
         }
     }
@@ -192,8 +192,8 @@ void RagdollInstance::finalize() {
     if (mSkeletonMapper)
         util::safeDelete(mSkeletonMapper);
 
-    if (mModelBoneAccessor)
-        util::safeDelete(mModelBoneAccessor);
+    if (mSkeletonModelBoneAccessor)
+        util::safeDelete(mSkeletonModelBoneAccessor);
 
     if (mRagdollData) {
         hkNativePackfileUtils::unloadInPlace(mRagdollData, static_cast<int>(mRagdollDataSize));
@@ -271,7 +271,7 @@ void RagdollInstance::setTransform(const hkQsTransformf& transform) {
         mSkeletonMapper->mapPoseA();
 
     mRagdollInstance->setPoseModelSpace(
-        getBoneAccessor()->getPose()->getSyncedPoseModelSpace().data(), transform);
+        getSkeletonPose()->getPose()->getSyncedPoseModelSpace().data(), transform);
 
     if (mExtraRigidBody) {
         sead::Matrix34f old_transform;
@@ -329,7 +329,7 @@ void RagdollInstance::setScale(float scale) {
     }
 
     if (mSkeletonMapper)
-        mSkeletonMapper->getBoneAccessor().setScale(scale);
+        mSkeletonMapper->getSkeletonPose().setScale(scale);
 }
 
 void RagdollInstance::setFixedAndPreserveImpulse(Fixed fixed,
@@ -363,11 +363,11 @@ void RagdollInstance::setFixed(Fixed fixed, PreserveVelocities preserve_velociti
         body->setFixed(fixed, preserve_velocities);
 }
 
-ModelBoneAccessor* RagdollInstance::getModelBoneAccessor() const {
+SkeletonModelBoneAccessor* RagdollInstance::getSkeletonModelBoneAccessor() const {
     if (mSkeletonMapper)
-        return &mSkeletonMapper->getModelBoneAccessor();
+        return &mSkeletonMapper->getSkeletonModelBoneAccessor();
 
-    return mModelBoneAccessor;
+    return mSkeletonModelBoneAccessor;
 }
 
 void RagdollInstance::m3() {}
@@ -427,8 +427,8 @@ void RagdollInstance::changeWorldState(RagdollInstance::WorldState state) {
 
     if (state == WorldState::AddedToWorld) {
         if (mModel) {
-            if (auto* accessor = getModelBoneAccessor())
-                accessor->copyModelPoseToHavok(ModelBoneAccessor::EnableScale::No);
+            if (auto* accessor = getSkeletonModelBoneAccessor())
+                accessor->copyModelPoseToHavok(SkeletonModelBoneAccessor::EnableScale::No);
 
             setTransform(mModel->getMatrix());
         }
@@ -494,9 +494,9 @@ RagdollRigidBody* RagdollInstance::getBoneRigidBodyByName(const sead::SafeString
 }
 
 int RagdollInstance::getBoneIndexByModelKey(const gsys::BoneAccessKey& key) const {
-    const int model_bone_index = getModelBoneAccessor()->findBoneIndex(key);
+    const int model_bone_index = getSkeletonModelBoneAccessor()->findBoneIndex(key);
 
-    const char* bone_name = getModelBoneAccessor()->getBoneName(model_bone_index);
+    const char* bone_name = getSkeletonModelBoneAccessor()->getBoneName(model_bone_index);
     if (bone_name == nullptr)
         return -1;
 
@@ -743,11 +743,11 @@ RagdollInstance::ScopedPhysicsLock::~ScopedPhysicsLock() {
         body.get()->unlock(RigidBody::AlsoLockWorld::No);
 }
 
-BoneAccessor* RagdollInstance::getBoneAccessor() const {
+SkeletonPose* RagdollInstance::getSkeletonPose() const {
     if (mSkeletonMapper)
-        return &mSkeletonMapper->getBoneAccessor();
+        return &mSkeletonMapper->getSkeletonPose();
 
-    return mModelBoneAccessor;
+    return mSkeletonModelBoneAccessor;
 }
 
 }  // namespace ksys::phys

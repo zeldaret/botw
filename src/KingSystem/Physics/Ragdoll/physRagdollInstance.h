@@ -25,12 +25,12 @@ class DirectResource;
 
 namespace ksys::phys {
 
-class BoneAccessor;
-class ModelBoneAccessor;
 class RagdollParam;
 class RagdollRigidBody;
 class RigidBody;
 class SkeletonMapper;
+class SkeletonModelBoneAccessor;
+class SkeletonPose;
 class SystemGroupHandler;
 class UserTag;
 
@@ -74,7 +74,7 @@ public:
     void setEntityMotionFlag200(bool set);
     void setFixed(Fixed fixed, PreserveVelocities preserve_velocities);
 
-    ModelBoneAccessor* getModelBoneAccessor() const;
+    SkeletonModelBoneAccessor* getSkeletonModelBoneAccessor() const;
 
     // TODO: rename
     virtual void m3();
@@ -175,10 +175,10 @@ private:
 
     void updateGravityFactorOverride();
 
-    BoneAccessor* getBoneAccessor() const;
+    SkeletonPose* getSkeletonPose() const;
 
     SkeletonMapper* mSkeletonMapper = nullptr;
-    ModelBoneAccessor* mModelBoneAccessor = nullptr;
+    SkeletonModelBoneAccessor* mSkeletonModelBoneAccessor = nullptr;
     hkaRagdollInstance* mRagdollInstance = nullptr;
     SystemGroupHandler* mGroupHandler = nullptr;
     /// The rigid bodies of bones.

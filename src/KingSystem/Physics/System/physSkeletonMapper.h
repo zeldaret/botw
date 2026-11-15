@@ -1,8 +1,8 @@
 #pragma once
 
 #include <hostio/seadHostIONode.h>
-#include "KingSystem/Physics/Rig/physBoneAccessor.h"
-#include "KingSystem/Physics/Rig/physModelBoneAccessor.h"
+#include "KingSystem/Physics/System/physSkeletonModelBoneAccessor.h"
+#include "KingSystem/Physics/System/physSkeletonPose.h"
 
 class hkaSkeletonMapper;
 
@@ -19,12 +19,12 @@ public:
     void mapPoseA();
     void mapPoseB();
 
-    BoneAccessor& getBoneAccessor() { return mBoneAccessor; }
-    ModelBoneAccessor& getModelBoneAccessor() { return mModelBoneAccessor; }
+    SkeletonPose& getSkeletonPose() { return mSkeletonPose; }
+    SkeletonModelBoneAccessor& getSkeletonModelBoneAccessor() { return mSkeletonModelBoneAccessor; }
 
 private:
-    BoneAccessor mBoneAccessor;
-    ModelBoneAccessor mModelBoneAccessor;
+    SkeletonPose mSkeletonPose;
+    SkeletonModelBoneAccessor mSkeletonModelBoneAccessor;
     hkaSkeletonMapper* mMapperA{};
     hkaSkeletonMapper* mMapperB{};
 };
