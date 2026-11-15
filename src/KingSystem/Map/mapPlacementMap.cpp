@@ -209,7 +209,7 @@ bool PlacementMap::loadDynamicMap() {
 
 // Objects: Static and Dynamic
 PlacementMap::MapObjStatus PlacementMap::x_2(int hksc_idx) {
-    res::Handle* handle = &mRes[hksc_idx].mRes;
+    res::ResourceBinder* handle = &mRes[hksc_idx].mRes;
     if (!handle->isReadyOrNeedsParse()) {
         return MapObjStatus::NotReady;
     }

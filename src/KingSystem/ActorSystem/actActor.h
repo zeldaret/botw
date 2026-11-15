@@ -63,7 +63,7 @@ class CharacterController;
 }  // namespace phys
 
 namespace res {
-class Handle;
+class ResourceBinder;
 }  // namespace res
 
 namespace xlink {
@@ -425,7 +425,7 @@ protected:
 
     /* 0x658 */ xlink2::Handle _658;
     /* 0x668 */ xlink2::Handle _668;
-    /* 0x678 */ res::Handle* mModelResMaybe = nullptr;
+    /* 0x678 */ res::ResourceBinder* mModelResMaybe = nullptr;
     /* 0x680 */ u8 _680 = 0;
     /* 0x681 */ u8 _681 = 0;
     /* 0x682 */ u8 _682 = 0;

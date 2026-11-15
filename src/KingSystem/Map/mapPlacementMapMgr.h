@@ -5,7 +5,7 @@
 #include <container/seadPtrArray.h>
 #include <heap/seadDisposer.h>
 #include "KingSystem/Map/mapPlacementMap.h"
-#include "KingSystem/Resource/resHandle.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
@@ -32,7 +32,7 @@ class PlacementMapMgr {
         sead::PtrArray<PlacementMap> mPtrs;
         PreActorMgr* mPa;
         s64 _28;
-        res::Handle mRes;
+        res::ResourceBinder mRes;
         PlacementRailMgr* mPlacementRailMgr;
         s32 _88;
         s32 _8c;

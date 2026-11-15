@@ -36,11 +36,11 @@ ResourceUnit* ResourceMgr::findUnit(const util::StrTreeMapNode::KeyType& key) co
     return node ? node->getUnit() : nullptr;
 }
 
-Handle::Status ResourceMgr::loadResource(const ControlTaskData& data) {
+ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
     auto* handle = data.mResHandle;
     if (handle->isLinked()) {
         stubbedLogFunction();
-        return Handle::Status::_8;
+        return ResourceBinder::Status::_8;
     }
 
     {
@@ -83,14 +83,15 @@ Handle::Status ResourceMgr::loadResource(const ControlTaskData& data) {
                 unit->removeFromCache();
             } else if (removed) {
                 unit->updateStatus();
-                unit->attachHandle(handle);
-                return unit->getRefCount() == 1 ? Handle::Status::_6 : Handle::Status::_5;
+                unit->attachBinder(handle);
+                return unit->getRefCount() == 1 ? ResourceBinder::Status::_6 :
+                                                  ResourceBinder::Status::_5;
             }
         }
     }
 
     if (data.mHasResLoadReq)
-        return Handle::Status::_8;
+        return ResourceBinder::Status::_8;
 
     ResourceUnit* result;
 
@@ -102,7 +103,7 @@ Handle::Status ResourceMgr::loadResource(const ControlTaskData& data) {
         if (data.mResLoadReq.mLoadCompressed) {
             auto it = data.mResLoadReq.mPath.rfindIterator(".");
             if (it.getIndex() == -1)
-                return Handle::Status::_1;
+                return ResourceBinder::Status::_1;
 
             ++it;
             sead::SafeString extension;
@@ -127,7 +128,7 @@ Handle::Status ResourceMgr::loadResource(const ControlTaskData& data) {
     }
 
     if (!result)
-        return Handle::Status::_3;
+        return ResourceBinder::Status::_3;
 
     {
         auto lock = sead::makeScopedLock(gCacheCriticalSection);
@@ -152,7 +153,7 @@ Handle::Status ResourceMgr::loadResource(const ControlTaskData& data) {
     load_arg.lane_id = lane_id;
     load_arg.has_handle = data.mResLoadReq._8;
     result->requestInitLoad(load_arg);
-    return Handle::Status::_7;
+    return ResourceBinder::Status::_7;
 }
 
 void ResourceMgr::eraseUnit(ResourceUnit* unit) {
