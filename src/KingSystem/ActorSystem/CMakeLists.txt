@@ -105,8 +105,6 @@ target_sources(uking PRIVATE
     actActorParam.h
     actActorParamMgr.cpp
     actActorParamMgr.h
-    actActorSystem.cpp
-    actActorSystem.h
     actActorTemplate.cpp
     actActorTemplate.h
     actActorUtil.cpp
@@ -221,6 +219,8 @@ target_sources(uking PRIVATE
     actRecipe.h
     actShop.cpp
     actShop.h
+    actSystem.cpp
+    actSystem.h
     actTag.h
     actUMiiResource.cpp
     actUMiiResource.h
