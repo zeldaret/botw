@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionLevelFlyLook.h"
+#include "Game/Actor/Action/actionLevelFlyToTgtHeight.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class LevelFlyRiseLookingTarget : public LevelFlyLook {
-    SEAD_RTTI_OVERRIDE(LevelFlyRiseLookingTarget, LevelFlyLook)
+class LevelFlyRiseLookingTarget : public LevelFlyToTgtHeight {
+    SEAD_RTTI_OVERRIDE(LevelFlyRiseLookingTarget, LevelFlyToTgtHeight)
 public:
     explicit LevelFlyRiseLookingTarget(const InitArg& arg);
     ~LevelFlyRiseLookingTarget() override;
