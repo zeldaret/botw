@@ -1,7 +1,7 @@
 #pragma once
 
 #include <math/seadVectorFwd.h>
-#include "KingSystem/PlayReport/ProductReporterMgr.h"
+#include "KingSystem/PlayReport/PlayReport.h"
 
 namespace ksys::qst {
 struct Quest;

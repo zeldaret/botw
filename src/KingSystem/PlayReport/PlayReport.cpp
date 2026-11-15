@@ -1,8 +1,8 @@
+#include "KingSystem/PlayReport/PlayReport.h"
 #include <nn/account.h>
 #include <nn/prepo.h>
 #include "KingSystem/Account.h"
 #include "KingSystem/PlayReport/ProductReporter.h"
-#include "KingSystem/PlayReport/ProductReporterMgr.h"
 
 namespace ksys {
 

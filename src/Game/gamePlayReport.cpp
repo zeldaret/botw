@@ -5,6 +5,7 @@
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/GameData/gdtTriggerParam.h"
 #include "KingSystem/PlayReport/ProductReporter.h"
+#include "KingSystem/PlayReport/ProductReporterMgr.h"
 #include "KingSystem/Quest/qstQuest.h"
 
 namespace uking {
