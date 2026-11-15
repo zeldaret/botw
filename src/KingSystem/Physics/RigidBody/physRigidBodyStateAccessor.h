@@ -9,10 +9,10 @@ class hkpRigidBody;
 
 namespace ksys::phys {
 
-class RigidBodyAccessor {
+class RigidBodyStateAccessor {
 public:
-    explicit RigidBodyAccessor(hkpRigidBody* body);
-    virtual ~RigidBodyAccessor();
+    explicit RigidBodyStateAccessor(hkpRigidBody* body);
+    virtual ~RigidBodyStateAccessor();
 
     hkpRigidBody* getBody() const { return mBody; }
 
@@ -28,7 +28,7 @@ public:
     /// Whether `vel` >= abs(c) for each component c of the linear velocity and angular velocity.
     // XXX: does this function even make sense? We're comparing `vel` against two quantities
     // that have different units!
-    bool isVelocityGreaterEqual(float vel) const;
+    bool isVelocityLessEqual(float vel) const;
 
     void getPointVelocity(sead::Vector3f* vel, const sead::Vector3f& point) const;
 
