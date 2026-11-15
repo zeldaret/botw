@@ -123,7 +123,7 @@ void StarterPackMgr::loadAocMainFieldPack() {
 
 void StarterPackMgr::unloadBootupGraphicsPack() {
     if (!GameConfig::getInstance()->_419) {
-        res::setResourceMgrPack(nullptr);
+        res::setResourceMgrTaskPack(nullptr);
         mBootupGfxPack.requestUnload();
     }
 }
@@ -136,13 +136,13 @@ void StarterPackMgr::setPackToBootupGraphics() {
     if (!GameConfig::getInstance()->_419) {
         mBootupGfxPack.parseResource(nullptr);
         res::registerPackExtension(false, "");
-        res::setResourceMgrPack(&mBootupGfxPack);
+        res::setResourceMgrTaskPack(&mBootupGfxPack);
     }
 }
 
 void StarterPackMgr::unloadBootupAndBootupLangPack() {
     if (!GameConfig::getInstance()->_419) {
-        res::setResourceMgrPack(nullptr);
+        res::setResourceMgrTaskPack(nullptr);
         mBootupPack.requestUnload();
         mBootupLangPack.requestUnload();
     }
@@ -158,13 +158,13 @@ void StarterPackMgr::setPackToBootupPack() {
         mBootupPack.parseResource(nullptr);
         mBootupLangPack.parseResource(nullptr);
         res::registerPackExtension(false, "");
-        res::setResourceMgrPack(&mBootupPack);
+        res::setResourceMgrTaskPack(&mBootupPack);
     }
 }
 
 void StarterPackMgr::unloadTitlePack() {
     if (!GameConfig::getInstance()->_419) {
-        res::setResourceMgrPack(nullptr);
+        res::setResourceMgrTaskPack(nullptr);
         mTitlePack.requestUnload();
     }
 }
@@ -181,7 +181,7 @@ void StarterPackMgr::setPackToTitlePack() {
     if (!GameConfig::getInstance()->_419) {
         mTitlePack.parseResource(nullptr);
         res::registerPackExtension(false, "");
-        res::setResourceMgrPack(&mTitlePack);
+        res::setResourceMgrTaskPack(&mTitlePack);
     }
 }
 
@@ -196,14 +196,14 @@ void StarterPackMgr::setPackToTitleBGPack() {
             aoc::Manager::instance()->registerAocMainFieldPack();
 
         res::registerPackExtension(false, "");
-        res::setResourceMgrPack(&mTitleBGPack);
+        res::setResourceMgrTaskPack(&mTitleBGPack);
         res::stubbedBool(false);
     }
 }
 
 void StarterPackMgr::unloadTitleBGAndAocMainFieldPacksAndStuff() {
     if (!GameConfig::getInstance()->_419) {
-        res::setResourceMgrPack(nullptr);
+        res::setResourceMgrTaskPack(nullptr);
         mTitleBGPack.requestUnload();
         mTitleBGLangPack.requestUnload();
 

@@ -88,7 +88,7 @@ public:
 
     bool isLinked() const { return mListNode.isLinked(); }
 
-    void setStatusForResourceMgr_(const Status& status);
+    void setStatusForResourceMgrTask_(const Status& status);
 
     static size_t getListNodeOffset() { return offsetof(Handle, mListNode); }
 
@@ -102,7 +102,7 @@ private:
         AllStatusFlags = LoadUnloadFlags | Parsed,
     };
 
-    void updateResourceMgrFlag_();
+    void updateResourceMgrTaskFlag_();
     void updateStatusAndUnload_();
     void waitForResourceAndParse_(Context* context);
 

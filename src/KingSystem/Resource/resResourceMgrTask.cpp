@@ -5,11 +5,11 @@
 #include <resource/seadSZSDecompressor.h>
 #include <thread/seadThreadUtil.h>
 #include "KingSystem/Framework/frmWorkerSupportThreadMgr.h"
-#include "KingSystem/Resource/resCache.h"
 #include "KingSystem/Resource/resCompactedHeap.h"
 #include "KingSystem/Resource/resControlTask.h"
 #include "KingSystem/Resource/resEntryFactory.h"
 #include "KingSystem/Resource/resOverlayArenaSystem.h"
+#include "KingSystem/Resource/resResourceMgr.h"
 #include "KingSystem/Resource/resSystem.h"
 #include "KingSystem/Resource/resTextureHandleList.h"
 #include "KingSystem/Resource/resTextureHandleMgr.h"
@@ -47,7 +47,7 @@ ResourceMgrTask::ResourceMgrTask(const sead::TaskConstructArg& arg)
       mSzsDecompressorCS(arg.heap_array->getPrimaryHeap()),
       mCounter(arg.heap_array->getPrimaryHeap()), mTask(arg.heap_array->getPrimaryHeap()) {
     mArenas.initOffset(OverlayArena::getListNodeOffset());
-    mUnits.initOffset(ResourceUnit::getResMgrUnitListNodeOffset());
+    mUnits.initOffset(ResourceUnit::getResMgrTaskUnitListNodeOffset());
     mSomeList.initOffset(0x188);  // TODO: replace this with a "get offset" call
     mSystemCalcFn.bind(this, &ResourceMgrTask::callSystemCalc_);
     mFileDevicePrefixes.initOffset(FileDevicePrefix::getListNodeOffset());
@@ -256,7 +256,7 @@ void ResourceMgrTask::registerUnit(ResourceUnit* unit) {
 
 void ResourceMgrTask::deregisterUnit(ResourceUnit* unit) {
     auto lock = sead::makeScopedLock(mUnitsCS);
-    if (unit->isLinkedToResourceMgr()) {
+    if (unit->isLinkedToResourceMgrTask()) {
         mUnits.erase(unit);
         if (res::returnFalse())
             stubbedLogFunction();
@@ -298,7 +298,7 @@ void ResourceMgrTask::requestClearCacheForSync(ResourceUnit** p_unit, bool clear
         goto fail;
     }
 
-    if ((*p_unit)->isStatus1() || !(*p_unit)->mCache || (*p_unit)->getRefCount() > 0)
+    if ((*p_unit)->isStatus1() || !(*p_unit)->mResourceMgr || (*p_unit)->getRefCount() > 0)
         return;
 
     if ((*p_unit)->isStatusFlag10000Set()) {
@@ -713,7 +713,7 @@ void ResourceMgrTask::clearCacheWithFileExtension(const sead::SafeString& extens
     stubbedLogFunction();
     const s32 idx = getCacheIdx(extension);
     stubbedLogFunction();
-    mCaches[idx]->eraseUnits();
+    mResourceMgrs[idx]->eraseUnits();
 }
 
 void ResourceMgrTask::clearAllCachesSynchronously(OverlayArena* arena) {

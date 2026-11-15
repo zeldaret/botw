@@ -36,6 +36,6 @@ void registerPackExtension(bool has_extension, const sead::SafeString& extension
 // TODO: figure out what this is used for. Stubbed log function?
 void stubbedBool(bool);
 
-void setResourceMgrPack(Handle* pack);
+void setResourceMgrTaskPack(Handle* pack);
 
 }  // namespace ksys::res

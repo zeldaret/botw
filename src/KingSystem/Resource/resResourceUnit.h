@@ -25,7 +25,7 @@ class OverlayArena;
 
 namespace ksys::res {
 
-class Cache;
+class ResourceMgr;
 class Context;
 class Handle;
 class LoadRequest;
@@ -54,13 +54,13 @@ public:
     struct InitArg {
         InitArg() = default;
         InitArg(bool set_flag_1, bool set_flag_2, bool set_flag_4, bool load_req_field_26,
-                bool load_req_field_28, Handle* handle, Cache* cache, void* _18, sead::Heap* heap,
-                const LoadRequest* load_req, OverlayArena* arena, u32 alloc_size,
+                bool load_req_field_28, Handle* handle, ResourceMgr* resource_mgr, void* _18,
+                sead::Heap* heap, const LoadRequest* load_req, OverlayArena* arena, u32 alloc_size,
                 sead::SafeString path)
             : set_flag_1(set_flag_1), set_flag_2(set_flag_2), set_flag_4(set_flag_4),
               load_req_field_26(load_req_field_26), load_req_field_28(load_req_field_28),
-              handle(handle), cache(cache), _18(_18), heap(heap), load_req(load_req), arena(arena),
-              alloc_size(alloc_size), path(path) {}
+              handle(handle), resource_mgr(resource_mgr), _18(_18), heap(heap), load_req(load_req),
+              arena(arena), alloc_size(alloc_size), path(path) {}
 
         bool set_flag_1 = false;
         bool set_flag_2 = false;
@@ -68,7 +68,7 @@ public:
         bool load_req_field_26 = false;
         bool load_req_field_28 = false;
         Handle* handle = nullptr;
-        Cache* cache = nullptr;
+        ResourceMgr* resource_mgr = nullptr;
         void* _18 = nullptr;
         sead::Heap* heap = nullptr;
         const LoadRequest* load_req = nullptr;
@@ -109,13 +109,13 @@ public:
     bool isStatus9_12_15() const;
     bool isParseOk() const;
     bool isStatusFlag8000Set() const;
-    bool isLinkedToResourceMgr() const;
+    bool isLinkedToResourceMgrTask() const;
     size_t getHeapSize() const;
     sead::Heap* getHeap() const;
 
     bool isLinkedToCache() const;
     void setIsLinkedToCache(bool linked);
-    Cache* getCache() const { return mCache; }
+    ResourceMgr* getResourceMgr() const { return mResourceMgr; }
     const auto& getCacheKey() const { return mMapNode.key(); }
     void removeFromCache();
 
@@ -145,12 +145,12 @@ public:
         return offsetof(ResourceUnit, mArenaUnitListNode2);
     }
 
-    static size_t getResMgrUnitListNodeOffset() {
-        return offsetof(ResourceUnit, mResMgrUnitListNode);
+    static size_t getResMgrTaskUnitListNodeOffset() {
+        return offsetof(ResourceUnit, mResMgrTaskUnitListNode);
     }
 
 private:
-    friend class Cache;
+    friend class ResourceMgr;
     friend class Handle;
     friend class ResourceMgrTask;
 
@@ -217,7 +217,7 @@ private:
     Handle mArchiveResHandle;
     sead::ArchiveRes* mArchiveRes = nullptr;
     void* mLoadReqField68 = nullptr;
-    Cache* mCache = nullptr;
+    ResourceMgr* mResourceMgr = nullptr;
     sead::FileDevice* mFileDevice = nullptr;
     u32 mLoadReqAllocSize = 0;
     u32 mAllocSize = 0;
@@ -225,7 +225,7 @@ private:
     sead::Atomic<s32> mRefCount;
     sead::ListNode mArenaUnitListNode;
     sead::ListNode mArenaUnitListNode2;
-    sead::ListNode mResMgrUnitListNode;
+    sead::ListNode mResMgrTaskUnitListNode;
     Task mTask1;
     Task mTask2;
     Task mTask3;

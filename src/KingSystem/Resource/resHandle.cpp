@@ -114,7 +114,7 @@ Handle::Status Handle::getStatus() const {
     return mStatus;
 }
 
-void Handle::setStatusForResourceMgr_(const Status& status) {
+void Handle::setStatusForResourceMgrTask_(const Status& status) {
     mStatus = status;
 }
 
@@ -213,7 +213,7 @@ bool Handle::parseResource(Context* context) {
         (mUnit && mUnit->isTask1NotQueued())) {
         stubbedLogFunction();
         mStatus = Status::Cancelled;
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         requestUnload();
         mFlags.set(Flag::Parsed);
         return true;
@@ -224,7 +224,7 @@ bool Handle::parseResource(Context* context) {
         mStatus == Status::BadAllocSize || mStatus == Status::Edited ||
         mStatus == Status::BadHeapSize || mStatus == Status::FileDeviceError ||
         mStatus == Status::Cancelled) {
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         requestUnload();
         mFlags.set(Flag::Parsed);
         return true;
@@ -254,14 +254,14 @@ bool Handle::parseResource(Context* context) {
     case ResourceUnit::Status::_12:
     case ResourceUnit::Status::_15:
         mStatus = Status::ParseFailed;
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         requestUnload();
         mFlags.set(Flag::Parsed);
         return true;
     case ResourceUnit::Status::_14:
         if (mStatus == Status::_7)
             mStatus = Status::_4;
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         break;
     default:
         break;
@@ -276,7 +276,7 @@ bool Handle::hasParsedResource() const {
 }
 
 // NON_MATCHING: switch
-void Handle::updateResourceMgrFlag_() {
+void Handle::updateResourceMgrTaskFlag_() {
     sead::FixedSafeString<128> path("***");
     if (mUnit)
         path = mUnit->mPath;
@@ -348,7 +348,7 @@ void Handle::updateStatusAndUnload_() {
             return Status::_3;
         }();
     }
-    updateResourceMgrFlag_();
+    updateResourceMgrTaskFlag_();
     requestUnload();
 }
 
@@ -467,19 +467,19 @@ sead::SafeString Handle::makeEmptyString() {
 
 void Handle::waitForResourceAndParse_(Context* context) {
     if (!mUnit) {
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         return;
     }
 
     if (mUnit->waitForResourceAndParse(context)) {
         if (mStatus == Status::_7)
             mStatus = Status::_4;
-        updateResourceMgrFlag_();
+        updateResourceMgrTaskFlag_();
         return;
     }
 
     mStatus = Status::ParseFailed;
-    updateResourceMgrFlag_();
+    updateResourceMgrTaskFlag_();
     requestUnload();
 }
 

@@ -1,10 +1,10 @@
 #include "KingSystem/Resource/resResourceUnit.h"
 #include <filedevice/seadArchiveFileDevice.h>
 #include <resource/seadArchiveRes.h>
-#include "KingSystem/Resource/resCache.h"
 #include "KingSystem/Resource/resControlTask.h"
 #include "KingSystem/Resource/resEntryFactory.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resResourceMgr.h"
 #include "KingSystem/Resource/resResourceMgrTask.h"
 #include "KingSystem/Resource/resSystem.h"
 
@@ -12,7 +12,7 @@ namespace ksys::res {
 
 ResourceUnit::ResourceUnit(const InitArg& arg)
     : mArena(arg.arena), mLoadReqArena(arg.load_req->mArena), mLoadReqField68(arg.load_req->_68),
-      mCache(arg.cache), mFileDevice(arg.load_req->mFileDevice),
+      mResourceMgr(arg.resource_mgr), mFileDevice(arg.load_req->mFileDevice),
       mLoadReqAllocSize(arg.load_req->_34), mAllocSize(arg.alloc_size), mPath(arg.path),
       mHeap(arg.heap) {
     init(arg);
@@ -32,7 +32,7 @@ bool ResourceUnit::init(const ResourceUnit::InitArg& arg) {
     mArchiveRes = nullptr;
     mResource = nullptr;
     mLoadReqField68 = arg.load_req->_68;
-    mCache = arg.cache;
+    mResourceMgr = arg.resource_mgr;
     mFileDevice = arg.load_req->mFileDevice;
     mLoadReqAllocSize = arg.load_req->_34;
     mAllocSize = arg.alloc_size;
@@ -206,8 +206,8 @@ bool ResourceUnit::isStatusFlag8000Set() const {
     return mStatusFlags.isOn(StatusFlag::NeedToIncrementRefCount);
 }
 
-bool ResourceUnit::isLinkedToResourceMgr() const {
-    return mResMgrUnitListNode.isLinked();
+bool ResourceUnit::isLinkedToResourceMgrTask() const {
+    return mResMgrTaskUnitListNode.isLinked();
 }
 
 size_t ResourceUnit::getHeapSize() const {
@@ -229,8 +229,8 @@ void ResourceUnit::setIsLinkedToCache(bool linked) {
 }
 
 void ResourceUnit::removeFromCache() {
-    if (mCache)
-        mCache->eraseUnit(this);
+    if (mResourceMgr)
+        mResourceMgr->eraseUnit(this);
     else
         stubbedLogFunction();
 }
