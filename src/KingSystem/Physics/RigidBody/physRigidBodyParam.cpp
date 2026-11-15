@@ -5,17 +5,17 @@
 #include "KingSystem/Physics/RigidBody/Shape/physBoxShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physBoxWaterShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCapsuleShape.h"
+#include "KingSystem/Physics/RigidBody/Shape/physCompoundShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCylinderShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCylinderWaterShape.h"
-#include "KingSystem/Physics/RigidBody/Shape/physListShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physPolytopeShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physSphereShape.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyBox.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyBoxWater.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyCapsule.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodyCompoundShape.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyCylinder.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyCylinderWater.h"
-#include "KingSystem/Physics/RigidBody/physRigidBodyListShape.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyPolytope.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodySphere.h"
 #include "KingSystem/Physics/System/physEntityGroupFilter.h"
@@ -223,7 +223,7 @@ RigidBodyParam::createRigidBody(SystemGroupHandler* group_handler, sead::Heap* h
             return body;
         }
 
-        case ShapeType::List:
+        case ShapeType::Compound:
         case ShapeType::CharacterPrism:
         case ShapeType::BoxWater:
         case ShapeType::CylinderWater:
@@ -234,43 +234,43 @@ RigidBodyParam::createRigidBody(SystemGroupHandler* group_handler, sead::Heap* h
         return nullptr;
     }
 
-    // Multiple shapes. Use a ListShape.
+    // Multiple shapes. Use a CompoundShape.
 
-    ListShapeRigidBodyParam list_param;
-    makeInstanceParam(&list_param);
-    list_param.system_group_handler = group_handler;
-    list_param.num_shapes = num_shapes;
+    CompoundShapeRigidBodyParam compound_param;
+    makeInstanceParam(&compound_param);
+    compound_param.system_group_handler = group_handler;
+    compound_param.num_shapes = num_shapes;
 
-    auto* list_body = ListShapeRigidBody::make(&list_param, heap);
-    list_body->setUpdateRequestedFlag();
+    auto* compound_body = CompoundShapeRigidBody::make(&compound_param, heap);
+    compound_body->setUpdateRequestedFlag();
 
     for (int i = 0; i < num_shapes; ++i) {
         switch (shapes[i].getShapeType()) {
         case ShapeType::Sphere: {
             SphereShapeParam param;
             shapes[i].getSphere(&param);
-            list_body->replaceWithNewSphere(i, param, heap);
+            compound_body->replaceWithNewSphere(i, param, heap);
             continue;
         }
 
         case ShapeType::Capsule: {
             CapsuleShapeParam param;
             shapes[i].getCapsule(&param);
-            list_body->replaceWithNewCapsule(i, param, heap);
+            compound_body->replaceWithNewCapsule(i, param, heap);
             continue;
         }
 
         case ShapeType::Box: {
             BoxShapeParam param;
             shapes[i].getBox(&param);
-            list_body->replaceWithNewBox(i, param, heap);
+            compound_body->replaceWithNewBox(i, param, heap);
             continue;
         }
 
         case ShapeType::Cylinder: {
             CylinderShapeParam param;
             shapes[i].getCylinder(&param);
-            list_body->replaceWithNewCylinder(i, param, heap);
+            compound_body->replaceWithNewCylinder(i, param, heap);
             continue;
         }
 
@@ -278,29 +278,29 @@ RigidBodyParam::createRigidBody(SystemGroupHandler* group_handler, sead::Heap* h
             PolytopeShapeParam param;
             shapes[i].getPolytope(&param);
             auto* polytope =
-                static_cast<PolytopeShape*>(list_body->replaceWithNewPolytope(i, param, heap));
+                static_cast<PolytopeShape*>(compound_body->replaceWithNewPolytope(i, param, heap));
             for (int vertex_idx = 0, n = *shapes[i].vertex_num; vertex_idx < n; ++vertex_idx)
                 polytope->setVertex(vertex_idx, *shapes[i].vertices[vertex_idx]);
             continue;
         }
 
-        case ShapeType::List:
+        case ShapeType::Compound:
         case ShapeType::CharacterPrism:
         case ShapeType::BoxWater:
         case ShapeType::CylinderWater:
         case ShapeType::Unknown:
             break;
         }
-        SEAD_ASSERT_MSG(false, "unexpected shape type for list shape");
-        util::safeDelete(list_body);
+        SEAD_ASSERT_MSG(false, "unexpected shape type for compound shape");
+        util::safeDelete(compound_body);
     }
 
-    if (!list_body)
+    if (!compound_body)
         return nullptr;
 
-    list_body->updateShape();
-    list_body->processUpdateRequests();
-    return list_body;
+    compound_body->updateShape();
+    compound_body->processUpdateRequests();
+    return compound_body;
 }
 
 RigidBody* RigidBodyParam::createEntityShapeBody(RigidBody* linked_body,
@@ -339,7 +339,7 @@ MotionType RigidBodyParam::getMotionType() const {
 
 ShapeType RigidBodyParam::getShapeType() const {
     if (*info.shape_num > 1)
-        return ShapeType::List;
+        return ShapeType::Compound;
 
     return shapes[0].getShapeType();
 }

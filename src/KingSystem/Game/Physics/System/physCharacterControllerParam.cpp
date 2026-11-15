@@ -4,8 +4,8 @@
 #include "KingSystem/Physics/RigidBody/Shape/physBoxShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCapsuleShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCharacterPrismShape.h"
+#include "KingSystem/Physics/RigidBody/Shape/physCompoundShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physCylinderShape.h"
-#include "KingSystem/Physics/RigidBody/Shape/physListShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physPolytopeShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physShape.h"
 #include "KingSystem/Physics/RigidBody/Shape/physSphereShape.h"
@@ -156,7 +156,7 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
             return CharacterPrismShape::make(param, heap);
         }
 
-        case ShapeType::List:
+        case ShapeType::Compound:
         case ShapeType::BoxWater:
         case ShapeType::CylinderWater:
         case ShapeType::Unknown:
@@ -167,38 +167,38 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
         return nullptr;
     }
 
-    ListShapeParam list_param;
-    list_param.num_shapes = static_cast<decltype(list_param.num_shapes)>(*shape_num);
+    CompoundShapeParam compound_param;
+    compound_param.num_shapes = static_cast<decltype(compound_param.num_shapes)>(*shape_num);
 
-    auto* list_shape = ListShape::make(list_param, heap);
+    auto* compound_shape = CompoundShape::make(compound_param, heap);
 
-    for (int i = 0; i < int(list_param.num_shapes); ++i) {
+    for (int i = 0; i < int(compound_param.num_shapes); ++i) {
         switch (shape_params[i].getShapeType()) {
         case ShapeType::Sphere: {
             SphereShapeParam param;
             shape_params[i].getSphere(&param);
-            list_shape->replaceWithNewSphere(i, param, heap);
+            compound_shape->replaceWithNewSphere(i, param, heap);
             continue;
         }
 
         case ShapeType::Capsule: {
             CapsuleShapeParam param;
             shape_params[i].getCapsule(&param);
-            list_shape->replaceWithNewCapsule(i, param, heap);
+            compound_shape->replaceWithNewCapsule(i, param, heap);
             continue;
         }
 
         case ShapeType::Box: {
             BoxShapeParam param;
             shape_params[i].getBox(&param);
-            list_shape->replaceWithNewBox(i, param, heap);
+            compound_shape->replaceWithNewBox(i, param, heap);
             continue;
         }
 
         case ShapeType::Cylinder: {
             CylinderShapeParam param;
             shape_params[i].getCylinder(&param);
-            list_shape->replaceWithNewCylinder(i, param, heap);
+            compound_shape->replaceWithNewCylinder(i, param, heap);
             continue;
         }
 
@@ -206,7 +206,7 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
             PolytopeShapeParam param;
             shape_params[i].getPolytope(&param);
             auto* shape =
-                static_cast<PolytopeShape*>(list_shape->replaceWithNewPolytope(i, param, heap));
+                static_cast<PolytopeShape*>(compound_shape->replaceWithNewPolytope(i, param, heap));
             for (int vertex = 0, n = *shape_params[i].vertex_num; vertex < n; ++vertex) {
                 shape->setVertex(vertex, *shape_params[i].vertices[vertex]);
             }
@@ -217,11 +217,11 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
         case ShapeType::CharacterPrism: {
             CharacterPrismShapeParam param;
             shape_params[i].getCharacterPrism(&param);
-            list_shape->replaceWithNewCharacterPrism(i, param, heap);
+            compound_shape->replaceWithNewCharacterPrism(i, param, heap);
             continue;
         }
 
-        case ShapeType::List:
+        case ShapeType::Compound:
         case ShapeType::BoxWater:
         case ShapeType::CylinderWater:
         case ShapeType::Unknown:
@@ -229,12 +229,12 @@ Shape* CharacterControllerParam::Form::createShape(sead::Heap* heap) const {
         }
 
         SEAD_ASSERT_MSG(false, "unsupported child shape type for CharacterController");
-        util::safeDelete(list_shape);
+        util::safeDelete(compound_shape);
         return nullptr;
     }
 
-    list_shape->updateHavokShape();
-    return list_shape;
+    compound_shape->updateHavokShape();
+    return compound_shape;
 }
 
 int CharacterControllerParam::findFormIdx(const sead::SafeString& form_type) const {
