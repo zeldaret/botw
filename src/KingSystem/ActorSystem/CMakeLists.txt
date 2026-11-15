@@ -185,6 +185,8 @@ target_sources(uking PRIVATE
     actModelCallback.h
     actModelList.cpp
     actModelList.h
+    actModelResourceDivide.cpp
+    actModelResourceDivide.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
     actPhysicsResource.cpp
