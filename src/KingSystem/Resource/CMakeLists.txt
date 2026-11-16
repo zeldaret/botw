@@ -13,6 +13,8 @@ target_sources(uking PRIVATE
   resInfoContainer.cpp
   resInfoContainer.h
   resLoadRequest.h
+  resMemoryMgr.cpp
+  resMemoryMgr.h
   resOffsetReadFileDevice.cpp
   resOffsetReadFileDevice.h
   resOverlayArenaSystem.cpp
