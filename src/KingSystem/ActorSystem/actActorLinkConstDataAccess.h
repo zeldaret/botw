@@ -122,6 +122,8 @@ public:
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
 
+    void forceJobPushes() const;
+
 private:
     Actor* getActor() const;
 

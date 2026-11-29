@@ -248,6 +248,9 @@ public:
     BaseProcJobLists& getJobLists(JobType type) { return mJobLists[u32(type)]; }
     bool isPushingJobs() const { return mIsPushingJobs; }
 
+    inline void setRepeatJobPassRequested(bool value) { mRepeatJobPassRequested = value; }
+    s8 getCurrentJobRequestArrayIdx() { return mCurrentJobRequestArrayIdx; }
+
     static u32 sPreCalcJobType;
     static u32 sPostBgJobType;
     static u32 sPostSensorJobType;
