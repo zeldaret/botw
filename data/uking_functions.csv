@@ -74087,11 +74087,11 @@ Address,Quality,Size,Name
 0x0000007100d38534,U,000748,_ZN4ksys3map7LinkTag9calcPulseEb
 0x0000007100d38820,U,001372,_ZN4ksys3map7LinkTag9calcOtherEb
 0x0000007100d38d7c,U,000372,LinkTag::onEnterCalc
-0x0000007100d38ef0,U,000076,LinkTag::hasJobType
+0x0000007100d38ef0,O,000076,_ZN4ksys3map7LinkTag10hasJobTypeENS_3act7JobTypeE
 0x0000007100d38f3c,U,000132,LinkTag::queueExtraJobPush
-0x0000007100d38fc0,U,000008,LinkTag::isSpecialJobType
+0x0000007100d38fc0,O,000008,_ZN4ksys3map7LinkTag16isSpecialJobTypeEv
 0x0000007100d38fc8,U,000148,LinkTag::canWakeUp
-0x0000007100d3905c,U,000064,ksys::map::LinkTag::shouldSkipJobPush_
+0x0000007100d3905c,O,000064,_ZN4ksys3map7LinkTag17shouldSkipJobPushEv
 0x0000007100d3909c,U,000132,LinkTag::prePushJob2
 0x0000007100d39120,U,000172,
 0x0000007100d391cc,U,000596,ksys::map::LinkTag::updateIsFlagSetFlag
@@ -74103,7 +74103,7 @@ Address,Quality,Size,Name
 0x0000007100d39b50,U,000332,ksys::map::getLinkTagSaveFlagName
 0x0000007100d39c9c,O,000196,_ZN4ksys3gdt7Manager13setS32NoCheckEiNS0_10FlagHandleE
 0x0000007100d39d60,U,000132,
-0x0000007100d39de4,U,000072,
+0x0000007100d39de4,O,000072,_ZN4ksys3map7LinkTag23deleteLaterForDeleteAllEv
 0x0000007100d39e2c,U,000028,
 0x0000007100d39e48,U,000204,ksys::map::LinkTag::checkDerivedRuntimeTypeInfo
 0x0000007100d39f14,U,000092,ksys::map::LinkTag::getRuntimeTypeInfo

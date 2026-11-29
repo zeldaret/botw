@@ -25,20 +25,19 @@ enum LinkTagFlags : u16 {
     Flag_0x1 = 0x1,  // Init?
     Flag_0x2 = 0x2,  // Found?
     Flag_0x4 = 0x4,
-    Flag_0x8 = 0x8,    // Needs Calc
-    Flag_0x10 = 0x10,  // Counted1
-    Flag_0x20 = 0x20,  // Counted2
-    Flag_0x40 = 0x40,  //
-    Flag_0x80 = 0x80,  // Counted4
-    Flag_0x100 = 0x100,
-    Flag_0x200 = 0x200,
+    Flag_0x8 = 0x8,           // Needs Calc
+    Flag_0x10_Result = 0x10,  // Counted1
+    Flag_0x20 = 0x20,         // Counted2
+    Flag_0x40 = 0x40,         //
+    Flag_0x80 = 0x80,         // Counted4
+    Flag_0x100_SaveFlag_Set = 0x100,
+    Flag_0x200_SaveFlag_Clear = 0x200,
     Flag_0x400 = 0x400,
     Flag_0x800 = 0x800,
     Flag_0x1000 = 0x1000,  // CalcRelated
     Flag_0x2000 = 0x2000,  // Changed
     Flag_0x4000 = 0x4000,  // Pulse
     Flag_0x8000 = 0x8000,
-    Flag_0x10_0x20 = Flag_0x10 | Flag_0x20,
 };
 // https://zeldamods.org/wiki/AIDef:Action/LinkTagBaseAction#MapUnitInstParams
 // enum SaveFlagOnOffType : u32 { SetOrClear = 0, SetFlag = 1, ClearFlag = 2 };
@@ -88,14 +87,15 @@ class LinkTag : public act::BaseProc, public act::BaseProcJobHandler {
     void finalizeInit();
     void prepareForPreDelete();
     void onEnterCalc();
-    void hasJobType();
+    bool hasJobType(act::JobType jobType);
     void queueExtraJobPush();
-    void isSpecialJobType();
+    int isSpecialJobType();
     void canWakeUp();
-    void shouldSkipJobPush();
+    bool shouldSkipJobPush();
     void prePushJob2();
     void updateIsFlagSetFlag(bool flag, bool flag2, bool flag3);
 
+    void deleteLaterForDeleteAll();
     inline s32 countTriggeredLinksToSelf();
 
     bool isTriggered(const ObjectLink* object, int index);
