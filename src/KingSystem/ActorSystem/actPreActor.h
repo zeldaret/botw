@@ -234,4 +234,6 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(PreActor, 0x70);
 
+bool isAreaOrTagProfile(const sead::SafeString name);
+
 }  // namespace ksys::act
