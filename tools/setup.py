@@ -129,7 +129,7 @@ def main():
         # we can just hardlink the tools and use the default config location
 
         # setup.rust_cli_create_hardlinks(viking_bin_path, [
-        #     (tools_path / tool) for tool in ["check", "listsym", "decompme"]
+        #     (tools_path / tool) for tool in ["check", "listsym", "decompme", "progress"]
         # ])
 
         script_template = """#!/usr/bin/env bash
@@ -141,7 +141,7 @@ cd "$SCRIPT_DIR"
 export VIKING_CONFIG="$SCRIPT_DIR/config.viking-next.toml"
 exec ./viking %s "$@"
 """
-        for tool in ["check", "listsym", "decompme"]:
+        for tool in ["check", "listsym", "decompme", "progress"]:
             tool_path = tools_path / tool
             tool_path.write_text(script_template % tool)
             tool_path.chmod(0o755)

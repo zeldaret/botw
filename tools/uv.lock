@@ -30,7 +30,7 @@ dependencies = [
 requires-dist = [
     { name = "asm-differ", git = "https://github.com/Pistonight/asm-differ?rev=def8eb4b1a629c339de3eaa3c670bdd3f2a93312" },
     { name = "colorama", specifier = ">=0.4.6" },
-    { name = "nx-decomp-tools-viking", specifier = "==0.1.6", index = "https://open-ead.github.io/viking/wheels/" },
+    { name = "nx-decomp-tools-viking", specifier = "==0.1.7", index = "https://open-ead.github.io/viking/wheels/" },
     { name = "oead", specifier = ">=1.3.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "toml", specifier = ">=0.10.2" },
@@ -111,15 +111,15 @@ wheels = [
 
 [[package]]
 name = "nx-decomp-tools-viking"
-version = "0.1.6"
+version = "0.1.7"
 source = { registry = "https://open-ead.github.io/viking/wheels/" }
 dependencies = [
     { name = "asm-differ" },
 ]
 wheels = [
-    { url = "https://github.com/open-ead/viking/releases/download/v0.1.6/nx_decomp_tools_viking-0.1.6-cp314-abi3-macosx_11_0_arm64.whl", hash = "sha256:a2389b6ae22d9bc9f4bda7985be860e466a049aaafc9a949e6af4003227149fe" },
-    { url = "https://github.com/open-ead/viking/releases/download/v0.1.6/nx_decomp_tools_viking-0.1.6-cp314-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:711339ed8db7d8dafc182bb2a4226d04f29ff40521364c23ce2a2ace3b1e0c08" },
-    { url = "https://github.com/open-ead/viking/releases/download/v0.1.6/nx_decomp_tools_viking-0.1.6-cp314-abi3-manylinux_2_39_x86_64.whl", hash = "sha256:dbdf7eafaf30277372415b064a801e47249af2dd8d4b62b5976b71f908674153" },
+    { url = "https://github.com/open-ead/viking/releases/download/v0.1.7/nx_decomp_tools_viking-0.1.7-cp314-abi3-macosx_11_0_arm64.whl", hash = "sha256:fbbeebce930343c746e2937e6f583d60e4b3d7e7ac921e5765b864b45e62ae22" },
+    { url = "https://github.com/open-ead/viking/releases/download/v0.1.7/nx_decomp_tools_viking-0.1.7-cp314-abi3-manylinux_2_39_aarch64.whl", hash = "sha256:5fa95c09ef00ccbfe91aa7ac33f171693dbdbf696c6ec4034a0a7f4e3c58db9c" },
+    { url = "https://github.com/open-ead/viking/releases/download/v0.1.7/nx_decomp_tools_viking-0.1.7-cp314-abi3-manylinux_2_39_x86_64.whl", hash = "sha256:9aa24329647ad71f2a2ca213fab5dafc4823f62e0e75cae5dee22e169bc71536" },
 ]
 
 [[package]]
