@@ -56,5 +56,6 @@ tools/listsym
 tools/listsym-old
 tools/decompme
 tools/decompme-old
+tools/progress
 
 docs/build
