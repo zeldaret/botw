@@ -15,6 +15,8 @@ target_sources(uking PRIVATE
   actAiFactories.h
   actDragon.cpp
   actDragon.h
+  actMessageSender.cpp
+  actMessageSender.h
   actPlayerCreateMgr.cpp
   actPlayerCreateMgr.h
   actPlayerCreateTrace.cpp
