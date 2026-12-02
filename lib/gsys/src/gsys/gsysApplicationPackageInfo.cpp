@@ -22,13 +22,6 @@ const sead::SafeString cAglSharcNumKey = "agl_sharc_num";
 const sead::SafeString cSharcKey = "sharc";
 const sead::SafeString cSharcbKey = "sharcb";
 const sead::SafeString cFileKey = "file";
-
-const bool cHasGapkgInfo =
-    true;  // TODO: do these booleans actually exist? There isn't any proof that they existing
-           // because initializeFromArchive_ doesn't need if, just {}
-const bool cHasGapkgList = true;
-const bool cHasPtclConf = true;
-const bool cHasBgmsConf = true;
 }  // namespace
 
 ApplicationPackageInfo::ApplicationPackageInfo()
@@ -47,15 +40,8 @@ ApplicationPackageInfo::~ApplicationPackageInfo() {  // mBfresInfos and mAglShad
 }
 
 void ApplicationPackageInfo::initializeFromArchive_(sead::ArchiveRes* res, sead::Heap* heap) {
-    if (cHasGapkgInfo) {  // The `if` itself isn't required for a full match — only the enclosing
-                          // braces are, since they're what destroys these locals at the end of the
-                          // block. A bare `{ }` with no `if` seems unlikely in the original source
-                          // though, so this is probably an `if` on a compile-time-constant boolean.
-        sead::FixedSafeString<64> gapkginfo_filename;
-        getGapkginfoFilename(&gapkginfo_filename);
-        const void* gapkginfo_file = res->getFile(gapkginfo_filename);
-        mGapkgInfo.applyResParameterArchive(agl::utl::ResParameterArchive(gapkginfo_file));
-    }
+    const void* gapkginfo_file = getGapkgInfoFile(res);
+    mGapkgInfo.applyResParameterArchive(agl::utl::ResParameterArchive(gapkginfo_file));
 
     const s32 shader_num = *mShaderNum;
     if (shader_num > 0)
@@ -78,15 +64,8 @@ void ApplicationPackageInfo::initializeFromArchive_(sead::ArchiveRes* res, sead:
         mGapkgList.addObj(&mAglShadersInfo[i],
                           sead::FormatFixedSafeString<64>("%s_%02d", cAglSharcKey.cstr(), i));
 
-    if (cHasGapkgList) {  // The `if` itself isn't required for a full match — only the enclosing
-                          // braces are, since they're what destroys these locals at the end of the
-                          // block. A bare `{ }` with no `if` seems unlikely in the original source
-                          // though, so this is probably an `if` on a compile-time-constant boolean.
-        sead::FixedSafeString<64> gapkglist_filename;
-        getGapkglistFilename(&gapkglist_filename);
-        const void* gapkglist_file = res->getFile(gapkglist_filename);
-        mGapkgList.applyResParameterArchive(agl::utl::ResParameterArchive(gapkglist_file));
-    }
+    const void* gapkglist_file = getGapkgListFile(res);
+    mGapkgList.applyResParameterArchive(agl::utl::ResParameterArchive(gapkglist_file));
 }
 
 void ApplicationPackageInfo::getBinaryFilename(sead::BufferedSafeString* filename,
@@ -98,28 +77,52 @@ void ApplicationPackageInfo::getBinaryFilename(sead::BufferedSafeString* filenam
     filename->appendWithFormat("b%s", ext.cstr());
 }
 
-void ApplicationPackageInfo::getGmsconfFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getGmsConfFilename(sead::BufferedSafeString* filename) {
     sead::FixedSafeString<64> base_filename;
     base_filename.format("%s.%s", cNamespaceKey.cstr(), cGmsconfKey.cstr());
     getBinaryFilename(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getPtlconfFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getPtlConfFilename(sead::BufferedSafeString* filename) {
     sead::FixedSafeString<64> base_filename;
     base_filename.format("%s.%s", cNamespaceKey.cstr(), cPtlconfKey.cstr());
     getBinaryFilename(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getGapkginfoFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getGapkgInfoFilename(sead::BufferedSafeString* filename) {
     sead::FixedSafeString<64> base_filename;
     base_filename.format("%s.%s", cNamespaceKey.cstr(), cGapkgInfoKey.cstr());
     getBinaryFilename(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getGapkglistFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getGapkgListFilename(sead::BufferedSafeString* filename) {
     sead::FixedSafeString<64> base_filename;
     base_filename.format("%s.%s", cNamespaceKey.cstr(), cGapkgListKey.cstr());
     getBinaryFilename(filename, base_filename);
+}
+
+const void* ApplicationPackageInfo::getPtlConfFile(sead::ArchiveRes* res) {
+    sead::FixedSafeString<64> filename;
+    getPtlConfFilename(&filename);
+    return res->getFile(filename);
+}
+
+const void* ApplicationPackageInfo::getGmsConfFile(sead::ArchiveRes* res) {
+    sead::FixedSafeString<64> filename;
+    getGmsConfFilename(&filename);
+    return res->getFile(filename);
+}
+
+const void* ApplicationPackageInfo::getGapkgInfoFile(sead::ArchiveRes* res) {
+    sead::FixedSafeString<64> filename;
+    getGapkgInfoFilename(&filename);
+    return res->getFile(filename);
+}
+
+const void* ApplicationPackageInfo::getGapkgListFile(sead::ArchiveRes* res) {
+    sead::FixedSafeString<64> filename;
+    getGapkgListFilename(&filename);
+    return res->getFile(filename);
 }
 
 ApplicationPackageInfo::ShaderFileNameInfo::ShaderFileNameInfo()

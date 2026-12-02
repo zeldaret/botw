@@ -18,10 +18,15 @@ public:
 
     void initializeFromArchive_(sead::ArchiveRes* res, sead::Heap* heap);
 
-    static void getGmsconfFilename(sead::BufferedSafeString* filename);
-    static void getPtlconfFilename(sead::BufferedSafeString* filename);
-    static void getGapkginfoFilename(sead::BufferedSafeString* filename);
-    static void getGapkglistFilename(sead::BufferedSafeString* filename);
+    static void getGmsConfFilename(sead::BufferedSafeString* filename);
+    static void getPtlConfFilename(sead::BufferedSafeString* filename);
+    static void getGapkgInfoFilename(sead::BufferedSafeString* filename);
+    static void getGapkgListFilename(sead::BufferedSafeString* filename);
+
+    static const void* getGmsConfFile(sead::ArchiveRes* res);
+    static const void* getPtlConfFile(sead::ArchiveRes* res);
+    static const void* getGapkgInfoFile(sead::ArchiveRes* res);
+    static const void* getGapkgListFile(sead::ArchiveRes* res);
 
 private:
     class ShaderFileNameInfo : public agl::utl::IParameterObj {
