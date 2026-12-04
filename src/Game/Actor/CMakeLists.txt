@@ -28,4 +28,5 @@ target_sources(uking PRIVATE
   actPlayerCreateUtils.h
   actWeapon.cpp
   actWeapon.h
+  actUtils.h
 )
