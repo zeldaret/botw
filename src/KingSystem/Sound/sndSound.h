@@ -38,6 +38,8 @@ struct SoundMgr {
 public:
     u8 _28[0x248];
     AudioChannelType mAudioChannelType;
+
+    void calc2();
 };
 
 }  // namespace ksys::snd

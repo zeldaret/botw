@@ -148,6 +148,8 @@ public:
     JobRequestArray& getCurrentJobRequests();
     void swapJobRequestArrays();
 
+    void setJobPushEnabled(bool value) { mJobPushEnabled = value; }
+    bool isJobPushEnabled() const { return mJobPushEnabled; }
     void requestJob(BaseProcJobLink* job_link);
     void carryOverJobRequests(JobType type);
     bool isJobRequested(BaseProcJobLink* job_link, s32 array_idx);
