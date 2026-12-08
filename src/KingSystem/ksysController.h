@@ -8,54 +8,16 @@
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include "KingSystem/Utils/Types.h"
+#include "KingSystem/ksysControllerInputState.h"
 #include "KingSystem/ksysControllerMask.h"
 
 namespace ksys {
-
-#include <cfloat>
-
-sead::Vector2f flt_min{-FLT_MAX, -FLT_MAX};
 
 #define CLASS_SIZE_TEMPLATE                                                                        \
     template <int s>                                                                               \
     struct ClassSize;
 
 #define CLASS_SIZE_IMPL(x) ClassSize<sizeof(x)> __ClassSize__;
-
-class ControllerInputState {
-public:
-    ControllerInputState();
-    virtual ~ControllerInputState();
-
-    bool _8 = false;  // 9-b padding
-    sead::BitFlag<u32> mBits_c;
-    sead::BitFlag<u32> mBits_10;
-    float mLeftTrigger_14 = 0;
-    float mRightTrigger_18 = 0;
-    int _1c = 0;
-    int _20 = 0;
-    int _24 = 0;
-    sead::Vector2f mLeftStick = sead::Vector2f::zero;
-    sead::Vector2f mRightStick = sead::Vector2f::zero;
-    sead::Vector2f mPointerPos_38 = flt_min;
-    sead::Vector2f mPointerPos_40 = flt_min;
-    sead::Vector2f _48 = flt_min;
-    sead::Vector2f _50 = flt_min;
-
-    bool isFlag80Set();
-    int null_0();
-    int null_1();
-    int null_2();
-    sead::Vector2f* getPointerPos();
-    void orInputBitsFromSeadController(u32* bits);
-};
-// THUNK
-void updateInputStateFromSeadController();
-
-// CLASS_SIZE_TEMPLATE
-// CLASS_SIZE_IMPL(ControllerInputState)
-
-KSYS_CHECK_SIZE_NX150(ControllerInputState, 0x58);  // 88
 
 class Controller : public sead::Controller {
     SEAD_RTTI_OVERRIDE(Controller, sead::Controller)
@@ -83,7 +45,7 @@ public:
     sead::BitFlag<u32> _194 = 0;
     sead::BitFlag<u32> _198 = 0;
 
-    int _19c = 0;
+    int mID_19c = 0;
     int _1a0 = 0;
     int _1a4 = 0;
     sead::TTreeNode<Controller*> mTreeNode_1a8{this};
@@ -118,59 +80,76 @@ public:
     static void dtorControllerMember1D8();
     static void dtorControllerMember1D0();
 };
+
 sead::Vector2f* getControllerPointerPosMaybe();
+
+ControllerInputState::Flag getControllerInstanceModeMaybe();
+
+bool isControllerInputStateFlag80Set();
 
 KSYS_CHECK_SIZE_NX150(Controller, 0x1f0);  // 496
 
-class ControllerMgr {
+class ControllerMgr : public sead::hostio::Node {
     SEAD_SINGLETON_DISPOSER(ControllerMgr)
 
 public:
+    class ControllerMemberA0 {
+    public:
+        virtual ~ControllerMemberA0() = default;
+    };
+    class ControllerMember28 {
+    public:
+        ControllerMember28();
+        virtual void firstFunc() {}
+        virtual ~ControllerMember28() = default;
+    };
+
     ControllerMgr();
     virtual ~ControllerMgr();
 
 public:
-    void* _28;
-    s32 _30;
+    ControllerMember28* _28 = 0;
+    s32 _30 = 0;
     s32 _34;
     ControllerInputState mInputState_38;
     ksys::frm::ControllerInputMask mInputMask_90;
-    void* _a0;
-    int _a8;
-    u8 _ac[4];
+    ControllerMemberA0 _a0{};
+    int _a8 = 0;
+    int _ac;
     sead::OffsetList<Controller*> mList_b0;
     sead::CriticalSection mCriticalSection_c8;
-    void* _108;
-    s32 _110;
-    s32 _114;
-    float _118;
-    float _11c;
-    float _120;
-    float _124;
-    float _128;
-    s32 _12c;
-    bool _130;
-    bool _131;
-    bool _132;
-    bool _133;
-    u8 _134;
-    bool _135;
+    void* _108 = 0;
+    s32 _110 = 0;
+    s32 _114 = 0;
+    float _118 = 150.0;
+    float _11c = 15.0;
+    float _120 = 270.0;
+    float _124 = 0.0;
+    float _128 = 31.0;
+    s32 _12c = 2;
+    bool _130 = false;
+    bool _131 = false;
+    bool _132 = false;
+    bool _133 = true;
+    u8 _134 = 1;
+    bool _135 = true;
     u8 _136;
     u8 _137;
-    s32 _138;
+    s32 _138 = 0;
     u8 _13c[4];
 
     void addSeadController(Controller* controller);
     void removeSeadController(Controller* controller);
     bool isControllerInputMaskBitSet(sead::BitFlag<u32> flag);
-    ControllerInputState* getInputState();
+    [[gnu::noinline]] ControllerInputState* getInputState();
 
-    s32 getModeMaybe();
+    ControllerInputState::Flag getModeMaybe();
     void postCalc();
     void draw();
     void* null0();
     void setInputBit(u64 bit, bool enabled);
     bool isInputBitSet(u64 bit);
+    [[gnu::noinline]] bool isInputFlag80Set();
 };
 
 // CLASS_SIZE_TEMPLATE

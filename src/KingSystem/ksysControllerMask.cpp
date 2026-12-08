@@ -7,12 +7,13 @@ ControllerInputMask::ControllerInputMask() = default;
 ControllerInputMask::~ControllerInputMask() = default;
 
 bool ControllerInputMask::isInputBitSet(Flag bit) {
-    return _4.isOnBit(bit);
+    return mInput.isOnBit(bit);
 }
 
 void ControllerInputMask::setInputBit(Flag bit, bool enable) {
-    int _v = bit;
-    _4.changeBit(bit, enable);
+    int _b = int(bit);
+    _b *= 1;
+    mInput.changeBit(bit, enable);
 }
 
 void ControllerInputMask::null0() {}

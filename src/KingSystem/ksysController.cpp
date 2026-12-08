@@ -13,64 +13,8 @@ sead::Vector2f DAT_7101ec0eb8 = sead::Vector2f::zero;
 
 SEAD_SINGLETON_DISPOSER_IMPL(ControllerMgr)
 
-ControllerInputState::ControllerInputState() = default;
-
-ControllerInputState::~ControllerInputState() = default;
-
-int ControllerInputState::null_0() {
-    return 1;
-}
-int ControllerInputState::null_1() {
-    return 0;
-}
-int ControllerInputState::null_2() {
-    return 0;
-}
-
-bool ControllerInputState::isFlag80Set() {
-    return mBits_c.isOn(0x80);
-}
-
-sead::Vector2f* ControllerInputState::getPointerPos() {
-    // float* pos1;
-    sead::Vector2f* pos2;
-
-    switch (_24) {
-    case 1:
-        pos2 = &mPointerPos_38;
-        break;
-    case 2:
-        pos2 = &mPointerPos_40;
-        break;
-    default:
-        pos2 = &DAT_7101ec0eb8;
-        break;
-    }
-    return pos2;
-}
-
-void ControllerInputState::orInputBitsFromSeadController(u32* bits) {
-    auto mgr = sead::ControllerMgr::instance();
-    if (auto* controller = mgr->getControllerByOrderAs<sead::Controller*>(0)) {
-        if (controller->isConnected()) {
-            *bits |= controller->getHoldMask() & ~0x8000;
-        }
-    }
-}
-
-// NON_MATCHING: THUNK
-void updateInputStateFromSeadController() {
-    int value = 1;
-    auto mgr = sead::ControllerMgr::instance();
-    if (auto* controller = mgr->getControllerByOrderAs<sead::Controller*>(0)) {
-        if (controller->isConnected()) {
-            value = 0;
-        }
-    }
-    return;
-}
-
-Controller::Controller(s64 value) : sead::Controller(sead::ControllerMgr::instance()), _19c(value) {
+Controller::Controller(s64 value)
+    : sead::Controller(sead::ControllerMgr::instance()), mID_19c(value) {
     _188.set(0x13);
     if (ControllerMgr::instance()) {
         ControllerMgr::instance()->addSeadController(this);
@@ -204,7 +148,8 @@ bool Controller::isEnabled_() {
 }
 // NON_MATCHING: missing block
 bool Controller::isEnabled() {
-    if (ControllerMgr::instance() && ControllerMgr::instance()->isControllerInputMaskBitSet(_19c)) {
+    if (ControllerMgr::instance() &&
+        ControllerMgr::instance()->isControllerInputMaskBitSet(mID_19c)) {
         sead::TTreeNode<Controller*>* node = mTreeNode_1a8.parent();
         while (true) {
             if (!node) {
@@ -227,6 +172,10 @@ void Controller::clearCalcedFlag() {
     _188.reset(0x20);
 }
 
+[[gnu::noinline]] ControllerInputState* ControllerMgr::getInputState() {
+    return &mInputState_38;
+}
+
 sead::Vector2f* getControllerPointerPosMaybe() {
     sead::Vector2f* vec;
     if (ControllerMgr::instance()) {
@@ -239,7 +188,24 @@ sead::Vector2f* getControllerPointerPosMaybe() {
     return &DAT_7101ec0eb8;
 }
 
-s32 ControllerMgr::getModeMaybe() {
+ControllerInputState::Flag getControllerInstanceModeMaybe() {
+    return ControllerMgr::instance()->getModeMaybe();
+}
+
+bool isControllerInputStateFlag80Set() {
+    return ControllerMgr::instance()->isInputFlag80Set();
+}
+
+ControllerMgr::ControllerMgr() = default;
+ControllerMgr::~ControllerMgr() {
+    mList_b0.clear();
+    if (_28) {
+        _28->~ControllerMember28();
+    }
+    _28 = 0;
+}
+
+[[gnu::noinline]] ControllerInputState::Flag ControllerMgr::getModeMaybe() {
     return mInputState_38._1c;
 }
 
@@ -256,6 +222,10 @@ bool ControllerMgr::isInputBitSet(u64 bit) {
 
 void ControllerMgr::setInputBit(u64 bit, bool enabled) {
     mInputMask_90.setInputBit(bit, enabled);
+}
+
+[[gnu::noinline]] bool ControllerMgr::isInputFlag80Set() {
+    return mInputState_38.isFlag80Set();
 }
 
 }  // namespace ksys
