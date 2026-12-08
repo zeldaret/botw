@@ -8,6 +8,7 @@
 #include <math/seadVector.h>
 #include <prim/seadBitFlag.h>
 #include "KingSystem/Utils/Types.h"
+#include "KingSystem/ksysControllerMask.h"
 
 namespace ksys {
 
@@ -119,25 +120,61 @@ public:
 };
 sead::Vector2f* getControllerPointerPosMaybe();
 
-// static_assert(sizeof(sead::Controller) == 0x15c, "sead::Controller size mismatch");
-// static_assert(sizeof(sead::ControllerWrapperBase) == 0x174,
-//               "sead::ControllerWrapperBase size mismatch");
-// CLASS_SIZE_TEMPLATE
-// CLASS_SIZE_IMPL(Controller)
-
 KSYS_CHECK_SIZE_NX150(Controller, 0x1f0);  // 496
 
-class ControllerMgr : public sead::ControllerMgr {
+class ControllerMgr {
     SEAD_SINGLETON_DISPOSER(ControllerMgr)
 
 public:
     ControllerMgr();
     virtual ~ControllerMgr();
 
+public:
+    void* _28;
+    s32 _30;
+    s32 _34;
+    ControllerInputState mInputState_38;
+    ksys::frm::ControllerInputMask mInputMask_90;
+    void* _a0;
+    int _a8;
+    u8 _ac[4];
+    sead::OffsetList<Controller*> mList_b0;
+    sead::CriticalSection mCriticalSection_c8;
+    void* _108;
+    s32 _110;
+    s32 _114;
+    float _118;
+    float _11c;
+    float _120;
+    float _124;
+    float _128;
+    s32 _12c;
+    bool _130;
+    bool _131;
+    bool _132;
+    bool _133;
+    u8 _134;
+    bool _135;
+    u8 _136;
+    u8 _137;
+    s32 _138;
+    u8 _13c[4];
+
     void addSeadController(Controller* controller);
     void removeSeadController(Controller* controller);
     bool isControllerInputMaskBitSet(sead::BitFlag<u32> flag);
     ControllerInputState* getInputState();
+
+    s32 getModeMaybe();
+    void postCalc();
+    void draw();
+    void* null0();
+    void setInputBit(u64 bit, bool enabled);
+    bool isInputBitSet(u64 bit);
 };
 
+// CLASS_SIZE_TEMPLATE
+// CLASS_SIZE_IMPL(ControllerMgr)  // 320
+
+KSYS_CHECK_SIZE_NX150(ControllerMgr, 0x140);  // 320
 }  // namespace ksys

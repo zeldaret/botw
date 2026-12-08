@@ -58,7 +58,7 @@ void ControllerInputState::orInputBitsFromSeadController(u32* bits) {
     }
 }
 
-// THUNK
+// NON_MATCHING: THUNK
 void updateInputStateFromSeadController() {
     int value = 1;
     auto mgr = sead::ControllerMgr::instance();
@@ -237,6 +237,25 @@ sead::Vector2f* getControllerPointerPosMaybe() {
         return vec;
     }
     return &DAT_7101ec0eb8;
+}
+
+s32 ControllerMgr::getModeMaybe() {
+    return mInputState_38._1c;
+}
+
+void ControllerMgr::postCalc() {}
+
+void ControllerMgr::draw() {}
+
+void* ControllerMgr::null0() {
+    return 0;
+}
+bool ControllerMgr::isInputBitSet(u64 bit) {
+    return mInputMask_90.isInputBitSet(bit);
+}
+
+void ControllerMgr::setInputBit(u64 bit, bool enabled) {
+    mInputMask_90.setInputBit(bit, enabled);
 }
 
 }  // namespace ksys

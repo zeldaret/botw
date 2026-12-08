@@ -30,4 +30,6 @@ target_sources(uking PRIVATE
   ksysDebugInput.h
   ksysController.cpp
   ksysController.h
+  ksysControllerMask.cpp
+  ksysControllerMask.h
 )
