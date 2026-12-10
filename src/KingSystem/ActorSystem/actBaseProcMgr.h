@@ -223,6 +223,9 @@ public:
     BaseProcJobLists& getJobLists(JobType type) { return mJobLists[u32(type)]; }
     bool isPushingJobs() const { return mIsPushingJobs; }
 
+    inline void setPushActorJobType3InsteadOf6(bool value) { mPushActorJobType3InsteadOf6 = value; }
+    s8 getCurrentExtraJobArrayIdx() { return mCurrentExtraJobArrayIdx; }
+
     static u32 sConstant0;
     static u32 sConstant1;
     static u32 sConstant2;
