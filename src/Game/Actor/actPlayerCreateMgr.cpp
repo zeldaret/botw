@@ -4,11 +4,13 @@
 #include "Game/Actor/Player/actPlayerBase.h"
 #include "Game/Actor/Player/actPlayerInfo.h"
 #include "Game/Actor/actPlayerCreateUtils.h"
+#include "Game/Actor/actUtils.h"
 #include "Game/Actor/actWeapon.h"
 #include "Game/UI/uiPauseMenuDataMgr.h"
 #include "KingSystem/ActorSystem/Profiles/actWeaponBase.h"
 #include "KingSystem/ActorSystem/actActorCreator.h"
 #include "KingSystem/ActorSystem/actActorHeapUtil.h"
+#include "KingSystem/ActorSystem/actActorLimiter.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actInfoCommon.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
@@ -290,6 +292,91 @@ void CreatePlayerEquipActorMgr::onSlotLoadingRequested(s32 slot_idx, const sead:
         mIsLoading.setBit(slot_idx);
         entry.mStatus = EntryStatus::Loading;
     }
+}
+
+SEAD_SINGLETON_DISPOSER_IMPL(CreatePlayerTrashActorMgr)
+
+CreatePlayerTrashActorMgr::CreatePlayerTrashActorMgr() {
+    mTracer.init("CreatePlayerTrashActorMgr");
+}
+CreatePlayerTrashActorMgr::~CreatePlayerTrashActorMgr() {
+    mTracer.finish();
+}
+void CreatePlayerTrashActorMgr::init() {
+    mDebugStub.init();
+}
+
+void CreatePlayerTrashActorMgr::postCalc() {
+    for (auto it = mEntries.robustBegin(); it != mEntries.robustEnd(); ++it) {
+        auto& handle = it->mProc;
+        const auto& markHandled = [&]() {
+            it->mActorName.clear();
+            mEntries.erase(&*it);
+        };
+        if (!handle.isAllocatedOrFailed()) {
+            markHandled();
+            continue;
+        }
+        if (handle.isProcReady()) {
+            auto* weapon = sead::DynamicCast<ksys::act::WeaponBase>(handle.releaseAndWakeProc());
+            if (weapon) {
+                ksys::act::ActorLimiter::instance()
+                    ->get(ksys::act::ActorLimiter::Category::PlayerTrash)
+                    .addActor(weapon, true);
+                sead::Matrix34f mtx = weapon->getMtx();
+                dropActorFromPorchCalculateMtx(mtx, weapon);
+                weapon->setMatrix(mtx, nullptr);
+            }
+            markHandled();
+            continue;
+        }
+        if (handle.hasProcCreationFailed()) {
+            handle.deleteProc();
+            handle.isProcCreationCancelled();
+            markHandled();
+        }
+    }
+}
+
+void CreatePlayerTrashActorMgr::requestCreate(const sead::SafeString& name, int value,
+                                              const WeaponModifierInfo* modifier, f32 offset_y,
+                                              f32 offset_z, const sead::SafeString& caller) {
+    {
+        auto scope = mTracer.trace()->makeScope("requestCreate", caller, 1);
+    }
+
+    Entry* entry = mEntries.emplaceBack();
+    if (!entry) {
+        // evict the oldest entry to make room
+        Entry* oldest = mEntries.front();
+        if (!oldest)
+            return;
+        mEntries.erase(oldest);
+        entry = mEntries.emplaceBack();
+        if (!entry)
+            return;
+    }
+
+    ksys::act::ActorLinkConstDataAccess access;
+    PlayerInfo::getPlayerMaybe(&access);
+    sead::Matrix34f mtx = access.getActorMtx();
+    sead::Vector3f offset(0, offset_y, offset_z);
+    offset.rotate(mtx);
+    sead::Vector3f ground_pos;
+    sead::Vector3f pos = mtx.getTranslation() + offset;
+    adjustItemDropPosToGround(ground_pos, pos);
+    mtx.setTranslation(ground_pos);
+
+    requestCreateWeaponByRawLife(name.cstr(), mtx, 1.0,
+                                 ksys::act::ActorHeapUtil::instance()->getBaseProcHeap(),
+                                 &entry->mProc, value, false, modifier, 2, 2);
+    entry->mActorName.copy(name.cstr());
+}
+
+void CreatePlayerTrashActorMgr::resetAll() {}
+
+bool CreatePlayerTrashActorMgr::isIdle() const {
+    return mEntries.isEmpty();
 }
 
 bool needsArmorHeadB(const sead::SafeString& armor_head_name,

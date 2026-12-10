@@ -1,5 +1,6 @@
 #pragma once
 
+#include <container/seadObjList.h>
 #include <container/seadSafeArray.h>
 #include <gfx/seadColor.h>
 #include <heap/seadDisposer.h>
@@ -140,8 +141,43 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(CreatePlayerEquipActorMgr, 0x3B0);
 
-// TODO
-class CreatePlayerTrachActorMgr {};
+class CreatePlayerTrashActorMgr {
+    SEAD_SINGLETON_DISPOSER(CreatePlayerTrashActorMgr)
+    CreatePlayerTrashActorMgr();
+    virtual ~CreatePlayerTrashActorMgr();
+
+public:
+    void init();
+    void postCalc();
+    void resetAll();
+    bool isIdle() const;
+    void requestCreate(const sead::SafeString& name, int value, const WeaponModifierInfo* modifier,
+                       f32 offset_y, f32 offset_z, const sead::SafeString& caller);
+
+private:
+    class Entry {
+        friend class CreatePlayerTrashActorMgr;
+
+    public:
+        // NOLINTNEXTLINE(modernize-use-equals-default) required for matching
+        Entry() {}
+
+    private:
+        sead::FixedStringBuilder<64> mActorName;
+        ksys::act::BaseProcHandle mProc;
+    };
+    KSYS_CHECK_SIZE_NX150(Entry, 0x60);
+    static constexpr int NumEntries = 128;
+
+    PlayerCreateTracer mTracer;
+    sead::FixedObjList<Entry, NumEntries> mEntries;
+
+    // stubbed in release builds
+    ksys::StringBoard mStringBoard;
+    u64 _3868 = 0;
+    PlayerCreateDebugStub mDebugStub;
+};
+KSYS_CHECK_SIZE_NX150(CreatePlayerTrashActorMgr, 0x3908);
 
 bool needsArmorHeadB(const sead::SafeString& armor_head_name,
                      const sead::SafeString& armor_upper_name);
