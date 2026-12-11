@@ -23,7 +23,7 @@ public:
     MessageSender() = default;
     MessageSender(ksys::MessageTransceiverBase* transceiver, const ksys::MessageType& type)
         : mTransceiver(transceiver), mMessageType(type) {}
-    virtual ~MessageSender() = default;
+    virtual ~MessageSender() { ; }
 
     virtual void* getUserData() = 0;
 
