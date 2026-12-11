@@ -98,7 +98,7 @@ public:
 
     void cleanup();
 
-    void updateReleaseMask();  // unimplemented
+    void updateReleaseMask();
 
     static void dtorControllerMember1D8();
     static void dtorControllerMember1D0();

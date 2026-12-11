@@ -30,11 +30,13 @@ inline void Controller::cleanup() {
         ControllerMgr::instance()->removeSeadController(this);
     }
 }
+
 Controller::~Controller() {
     cleanup();
 }
 
 void Controller::dtorControllerMember1D0() {}
+
 void Controller::dtorControllerMember1D8() {}
 
 int Controller::getPointerMode() {
@@ -49,61 +51,67 @@ void Controller::setReleaseWaitMask(u32 mask) {
     mReleaseWaitMask = mask;
 }
 
-void Controller::applyControllerMaskAndClear() {
+inline void Controller::updateReleaseMask() {
     mReleaseMask.set(mPadHold);
-    u32 v1 = mReleaseWaitMask;
-    u32 v2 = mReleaseMask;
-    v2 = v2 | (v1 & 0x10000000) | (v1 & 0x20000000);
-    if ((mReleaseWaitMask & 0x30000000) != 0) {
-        mReleaseMask = v2;
+    if (mReleaseWaitMask.isOn(Clear::LeftStick)) {
+        mReleaseMask.set(Clear::LeftStick);
     }
-    mReleaseMask = v2 & v1;
-    _188.set(0x4);
+    if (mReleaseWaitMask.isOn(Clear::RightStick)) {
+        mReleaseMask.set(Clear::RightStick);
+    }
+    mReleaseMask = mReleaseMask & mReleaseWaitMask;
+    _188.set(_188_Flag::_4);
+}
+
+void Controller::applyControllerMaskAndClear() {
+    updateReleaseMask();
     clearInput(mReleaseMask);
 }
-// NON_MATCHING: Needs access to mWrappers in sead::Controller
-//   Register mismatch
+
 void Controller::clearInput(u32 value) {
-    if ((value & 0xfffffff) != 0) {
+    auto seadPadMask = (1 << cPadIdx_Max) - 1;
+    if (value & seadPadMask) {
+        mPadHold.reset(value);
         mPadTrig.reset(value);
         mPadRelease.reset(value);
-        mPadHold.reset(value);
         mPadRepeat.reset(value);
         for (s32 i = 0; i < mPadBitMax; i++) {
-            if ((value >> i) & 1) {
+            if (((value >> i) & 1) != 0) {
                 mPadHoldCounts[i] = 0;
             }
         }
-        if (value & 0x8000) {
+        if ((value & (1 << cPadIdx_Touch)) != 0) {
             _1a0 = 0;
         }
     }
-    if (value & Clear::Sticks) {         // Clear Left / Right Stick
+    if ((value & Clear::Sticks) != 0) {  // Clear Left / Right Stick
         if (value & Clear::LeftStick) {  // Clear Right Stick
             mLeftStick = sead::Vector2f::zero;
         }
-        if (value & Clear::RightStick) {  // Clear Left Stick
+        if ((value & Clear::RightStick) != 0) {  // Clear Left Stick
             mRightStick = sead::Vector2f::zero;
         }
     }
 
-    if (value & Clear::AnalogTriggers) {  // Clear Analog Triggers
-        mLeftAnalogTrigger = 0.0;
-        mRightAnalogTrigger = 0.0;
+    if ((value & Clear::AnalogTriggers) != 0) {  // Clear Analog Triggers
+        mLeftAnalogTrigger = 0.0f;
+        mRightAnalogTrigger = 0.0f;
     }
-    if (value & Clear::Pointers) {  // Clear Pointers
-        mPointerS32 = sead::Vector2i{0, 0};
-        mPointer = sead::Vector2f::zero;
+    if ((value & Clear::Pointers) != 0) {
+        mPointerS32.x = sead::Vector2f::zero.x;                           // 0x118
+        mPointerS32.y = sead::Vector2f::zero.y;                           // 0x118
+        mPointer.x = mPointerS32.x;                                       // 0x18
+        mPointer.y = mPointerS32.y;                                       // 0x18
+        mPointerFlag.reset(cPointerOn | cPointerOnNow | cPointerOffNow);  // 0x14
+        _1a4 = 0;                                                         // 0x1a4
+    }
 
-        mPointerFlag.reset(0x7);
-        _1a4 = 0;
+    // for (auto it = getWrappers().begin(); it != getWrappers().end(); ++it) {
+    for (auto& it : getWrappers()) {
+        auto pad = (getHoldMask() & (~getTrigMask())) | getReleaseMask();
+        bool pointer = !isPointerOnNow() && mPointerFlag.isOn(cPointerOn | cPointerOffNow);
+        it.calc(pad, pointer);
     }
-    /*
-    for (auto& wrapper : getWrappers()) {
-        wrapper.calc((mPadHold & (mPadTrig ^ 0xffffffff)) | mPadRelease,
-                     mPointerFlag.isOff(0x2) && mPointerFlag.isOn(0x5));
-    }
-    */
 }
 
 void Controller::setForceClearMask(u32 mask) {
@@ -158,19 +166,6 @@ void Controller::calcImpl_() {
     clearInput(_18c);
 }
 
-void Controller::updateReleaseMask() {
-    mReleaseMask.set(mPadHold);
-    if (mReleaseWaitMask.isOn(Clear::LeftStick)) {
-        mReleaseMask.set(Clear::LeftStick);
-    }
-    if (mReleaseWaitMask.isOn(Clear::RightStick)) {
-        mReleaseMask.set(Clear::RightStick);
-    }
-    mReleaseMask = mReleaseMask & mReleaseWaitMask;
-    _188.set(_188_Flag::_4);
-}
-
-// NON_MATCHING: Grumble
 void Controller::calc() {
     auto tree = mTreeNode_1a8.parent();
     if (tree && tree->value()->_188.isOff(_188_Flag::Calced)) {
@@ -184,8 +179,6 @@ void Controller::calc() {
         _188.set(_188_Flag::Calced);
         return;
     }
-
-    // bool update = false;  // = false;
 
     auto holdBits = getHoldMask();         // 0x114
     auto pointerFlagBits = isPointerOn();  // 0x14
@@ -241,9 +234,10 @@ void Controller::calc() {
     _188.set(_188_Flag::Calced);
 }
 
-// NON_MATCHING: Unknown ptr address
+// NON_MATCHING: Setting String to Empty?
+const sead::SafeString controllerName{};
 void Controller::getName() {
-    // 7102578000 => PTR_DAT_7102578db0
+    controllerName = sead::SafeString::cEmptyString;
 }
 
 void Controller::calcDevice() {}
