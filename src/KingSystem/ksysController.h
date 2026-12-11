@@ -2,7 +2,6 @@
 
 #include <container/seadTreeNode.h>
 #include <controller/seadController.h>
-#include <controller/seadControllerMgr.h>
 #include <controller/seadControllerWrapper.h>
 #include <controller/seadControllerWrapperBase.h>
 #include <math/seadVector.h>
@@ -10,6 +9,7 @@
 #include "KingSystem/Utils/Types.h"
 #include "KingSystem/ksysControllerInputState.h"
 #include "KingSystem/ksysControllerMask.h"
+#include "KingSystem/ksysControllerMgr.h"
 
 namespace ksys {
 
@@ -21,6 +21,27 @@ namespace ksys {
 
 class Controller : public sead::Controller {
     SEAD_RTTI_OVERRIDE(Controller, sead::Controller)
+
+    enum Clear {
+        LeftStick = 1 << 28,                            // 0x1000_0000
+        RightStick = 1 << 29,                           // 0x2000_0000
+        Sticks = LeftStick | RightStick,                // 0x3000_0000
+        AnalogTriggers = 1 << 30,                       // 0x4000_0000
+        Pointers = 1 << 31,                             // 0x8000_0000
+        Controls = Sticks | AnalogTriggers | Pointers,  // 0xf000_0000
+    };
+    enum _188_Flag {
+        InputMerge = 1 << 0,    // 0x1
+        PointerMerge = 1 << 1,  // 0x2
+        _4 = 1 << 2,            // 0x4 Initialized
+        Something = 1 << 3,     // 0x8 calc() Enabled?
+        Enabled = 1 << 4,       // 0x10
+        Calced = 1 << 5,        // 0x20
+        _40 = 1 << 6,           // 0x40
+        Trigger = 1 << 7,       // 0x80
+        Default = InputMerge | PointerMerge | Enabled,
+
+    };
 
 public:
     class ControllerMember1D0 {
@@ -41,9 +62,9 @@ public:
 
     sead::BitFlag<u32> _188 = 0;
     sead::BitFlag<u32> _18c = -1;
-    sead::BitFlag<u32> _190 = -1;
-    sead::BitFlag<u32> _194 = 0;
-    sead::BitFlag<u32> _198 = 0;
+    sead::BitFlag<u32> mReleaseWaitMask = -1;  // clear Flags in calc()
+    sead::BitFlag<u32> mForceClearMask = 0;
+    sead::BitFlag<u32> mReleaseMask = 0;  // Clear Flags clearInputs()
 
     int mID_19c = 0;
     int _1a0 = 0;
@@ -61,25 +82,29 @@ public:
     void setClearTrigOnFlush(bool enable);
     void setReleaseWaitMask(u32 mask);
     void applyControllerMaskAndClear();
-    void clearInput(sead::BitFlag<u32> value);
+    void clearInput(u32 value);
     void setForceClearMask(u32 mask);
     void* getMember1D0();
     void disableInputMerge();
     void disablePointerMerge();
     void addChildController(Controller* other);
     void setEnabled(bool enable);
-    void getName();
     void calc() override;
     void calcImpl_() override;
-    void calcDevice();
-    bool isEnabled_();
+    virtual void getName();
+    virtual void calcDevice();
+    virtual bool isEnabled_();
     void clearCalcedFlag();
 
     void cleanup();
 
+    void updateReleaseMask();  // unimplemented
+
     static void dtorControllerMember1D8();
     static void dtorControllerMember1D0();
 };
+
+u32 GetControllerState();
 
 sead::Vector2f* getControllerPointerPosMaybe();
 
@@ -89,71 +114,4 @@ bool isControllerInputStateFlag80Set();
 
 KSYS_CHECK_SIZE_NX150(Controller, 0x1f0);  // 496
 
-class ControllerMgr : public sead::hostio::Node {
-    SEAD_SINGLETON_DISPOSER(ControllerMgr)
-
-public:
-    class ControllerMemberA0 {
-    public:
-        virtual ~ControllerMemberA0() = default;
-    };
-    class ControllerMember28 {
-    public:
-        ControllerMember28();
-        virtual void firstFunc() {}
-        virtual ~ControllerMember28() = default;
-    };
-
-    ControllerMgr();
-    virtual ~ControllerMgr();
-
-public:
-    ControllerMember28* _28 = 0;
-    s32 _30 = 0;
-    s32 _34;
-    ControllerInputState mInputState_38;
-    ksys::frm::ControllerInputMask mInputMask_90;
-    ControllerMemberA0 _a0{};
-    int _a8 = 0;
-    int _ac;
-    sead::OffsetList<Controller*> mList_b0;
-    sead::CriticalSection mCriticalSection_c8;
-    void* _108 = 0;
-    s32 _110 = 0;
-    s32 _114 = 0;
-    float _118 = 150.0;
-    float _11c = 15.0;
-    float _120 = 270.0;
-    float _124 = 0.0;
-    float _128 = 31.0;
-    s32 _12c = 2;
-    bool _130 = false;
-    bool _131 = false;
-    bool _132 = false;
-    bool _133 = true;
-    u8 _134 = 1;
-    bool _135 = true;
-    u8 _136;
-    u8 _137;
-    s32 _138 = 0;
-    u8 _13c[4];
-
-    void addSeadController(Controller* controller);
-    void removeSeadController(Controller* controller);
-    bool isControllerInputMaskBitSet(sead::BitFlag<u32> flag);
-    [[gnu::noinline]] ControllerInputState* getInputState();
-
-    ControllerInputState::Flag getModeMaybe();
-    void postCalc();
-    void draw();
-    void* null0();
-    void setInputBit(u64 bit, bool enabled);
-    bool isInputBitSet(u64 bit);
-    [[gnu::noinline]] bool isInputFlag80Set();
-};
-
-// CLASS_SIZE_TEMPLATE
-// CLASS_SIZE_IMPL(ControllerMgr)  // 320
-
-KSYS_CHECK_SIZE_NX150(ControllerMgr, 0x140);  // 320
 }  // namespace ksys

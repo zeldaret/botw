@@ -39,7 +39,9 @@ public:
     int null_1();
     int null_2();
     sead::Vector2f* getPointerPos();
-    void orInputBitsFromSeadController(u32* bits);
+    void orInputBitsFromSeadController(sead::BitFlag<u32>* bits);
+    void mergePointerStateFromSeadController(sead::BitFlag<u32>* panHold, bool* pointer_on,
+                                             sead::Vector2f* pointer, s32* _1a4, s32* _1a0);
 };
 // THUNK
 void updateInputStateFromSeadController();

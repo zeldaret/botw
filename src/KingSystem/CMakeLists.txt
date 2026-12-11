@@ -34,4 +34,6 @@ target_sources(uking PRIVATE
   ksysControllerInputState.h
   ksysControllerMask.cpp
   ksysControllerMask.h
+  ksysControllerMgr.cpp
+  ksysControllerMgr.h
 )
