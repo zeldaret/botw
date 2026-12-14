@@ -126,6 +126,8 @@ public:
     ExtraJobLinkArray& getExtraJobs();
     void swapExtraJobArray();
 
+    void setEnableExtraJobPush(bool value) { mEnableExtraJobPush = value; }
+    bool getEnableExtraJobPush() const { return mEnableExtraJobPush; }
     void queueExtraJobPush(BaseProcJobLink* job_link);
     void moveExtraJobsToOtherBuffer(JobType type);
     bool hasExtraJobLink(BaseProcJobLink* job_link, s32 idx);
