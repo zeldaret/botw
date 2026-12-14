@@ -140,6 +140,7 @@ public:
     as::ASList* getASList() const { return mASList; }
 
     const sead::Matrix34f& getMtx() const { return mMtx; }
+    void setMatrix(const sead::Matrix34f& mtx, const sead::Vector3f* scale);
     const sead::Vector3f& getVelocity() const { return mVelocity; }
     const sead::Vector3f& getAngVelocity() const { return mAngVelocity; }
     const sead::Vector3f& getScale() const { return mScale; }
