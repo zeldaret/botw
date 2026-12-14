@@ -562,4 +562,9 @@ void Object::setTranslate(const sead::Vector3f& translate) {
     mTranslate = translate;
 }
 
+bool isAreaOrLinkTagOrOtherTag(const sead::SafeString name) {
+    return name == "Area" || name.findIndex("AreaManagement") != -1 || name == "ComplexTag" ||
+           name == "SoleTag" || name == "EvenTag" || name == "SpotSgmTag";
+}
+
 }  // namespace ksys::map
