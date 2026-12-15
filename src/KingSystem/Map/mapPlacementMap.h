@@ -24,8 +24,10 @@ namespace ksys::map {
 class Object;
 class PlacementMapMgr;
 class PlacementActors;
+class Placement18;
 
 class PlacementMap {
+public:
     struct HkscRes {
     public:
         enum class Status : int {
@@ -47,6 +49,7 @@ class PlacementMap {
     };
     KSYS_CHECK_SIZE_NX150(HkscRes, 0x58);
 
+public:
     enum class InitStatus : int {
         None = 0,
         StaticLoaded = 1,
@@ -68,7 +71,33 @@ public:
     PlacementMap();
     ~PlacementMap();
 
-private:
+    inline InitStatus initStatus() const { return mInitStatus; }
+    inline void setInitStatus(InitStatus status) { mInitStatus = status; }
+
+    inline bool staticMapLoaded() const { return mStaticMapLoaded; }
+
+    inline int distanceToCurrentMapUnit() const { return mDistanceToCurrentMapUnit; }
+    inline void setDistanceToCurrentMapUnit(int dist) { mDistanceToCurrentMapUnit = dist; }
+    inline int dynamicGroupIdx() const { return mDynamicGroupIdx; }
+
+    inline const sead::FixedSafeString<128>& folderAndFile() const { return mFolderAndFile; }
+    inline const sead::FixedSafeString<128>& mubinPath() const { return mMubinPath; }
+
+    inline const sead::SafeArray<HkscRes, 4>& res() const { return mRes; }
+    inline void setResStatus(int index, HkscRes::Status status) { mRes[index].mStatus = status; }
+
+    inline void initFromMgr(PlacementActors* pa, PlacementMapMgr* mgr, Placement18* p18) {
+        mPa = pa;
+        mMgr = mgr;
+        mP18 = p18;
+    }
+
+    inline int numRoutes() const { return mNumRoutes; }
+    inline void* route(int index) { return mRoutes[index]; }
+    inline sead::Buffer<void*> routes() { return mRoutes; }
+
+    bool isPosNearQuadrantCenter(float px, float py, int k);
+
     bool loadStaticMap_(bool load);
     void doLoadStaticMap_(bool load);
 
@@ -95,18 +124,21 @@ private:
     bool clearStaticCompoundActorId(int id);
     int x_1(int id);
     bool staticCompoundStuff(int sc_id, bool cleanup);
-    int doSomethingStaticCompound(int hksc_idx);
+    bool addStaticCompoundToWorld(int hksc_idx);
+    bool removeStaticCompoundFromWorld(int par1, int par2);
     bool isDynamicLoaded(const sead::Vector3f& pos);
     void setStaticCompoundInstanceEnabled(Object* obj, bool enabled);
     void x_9();
 
     void x_7(int idx, int unknown, s8 column, s8 row, const sead::SafeString& mubin_path,
              const sead::SafeString& folder_and_file, int map_id_maybe, bool skip_load_static_map);
+    void clearDynamicObjReferences();
 
     int getStaticCompoundIdFromPosition(const sead::Vector3f& pos) const;
     int getStaticCompoundIdFromPosition(float x, float z) const;
     int getStaticCompoundIdFromPosition(const Object& object) const;
 
+private:
     u8 _0;
     u8 mSkipLoadStaticMap;
     bool mStaticMapLoaded;
@@ -132,7 +164,7 @@ private:
     u32 _38c;  // 38c ... from MapMgr::ctor (a8)
     PlacementActors* mPa;
     PlacementMapMgr* mMgr;
-    void* mP18;
+    Placement18* mP18;
     sead::Buffer<void*> mRoutes;
     int mNumRoutes;
     int gap_38c;
