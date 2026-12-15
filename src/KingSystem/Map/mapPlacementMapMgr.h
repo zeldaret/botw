@@ -46,6 +46,11 @@ public:
 
     bool isShrineOrDivineBeast() const { return mIsShrineOrDivineBeast; }
 
+    inline s32 get18() const { return _18; }
+    inline s32 get1c() const { return _1c; }
+
+    PlacementMap& getMap(u32 index);
+
 private:
     sead::Buffer<PlacementMap> mMaps;
     MapProperties* mMapProps;
