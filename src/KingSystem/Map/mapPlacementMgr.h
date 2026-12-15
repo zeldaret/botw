@@ -13,6 +13,7 @@
 namespace ksys::act {
 class Actor;
 class ClusteredRenderer;
+class PlacementMapMgr;
 class PreActorMgr;
 class PreActor;
 }  // namespace ksys::act
@@ -115,9 +116,10 @@ public:
 
     void* mVillagerManager;
 
+    act::PlacementMapMgr* mPlacementMapMgr;
+    u8 TEMP2[0x24];
     u32 mNumStaticObjs;
-    u32 mActorDataMapSize;
-    u8 TEMP2[0x70];
+    u8 TEMP2b[0x48];
 
     u32 _278;
     sead::Vector3f _27c;

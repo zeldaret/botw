@@ -55,10 +55,11 @@ void PlacementNavi::m11_null(char* qstr, bool par3) {  // drawMapSectionGrid
         for (s32 i = 0; i <= cMapHeightZ; i++) {
             sead::FormatFixedSafeString<32> c("%d", i + 1);
         }
-        if (mgr->mPlacementMapMgr->_1c >= mgr->mPlacementMapMgr->_18) {
-            for (int i = 0; i < mgr->mPlacementMapMgr->_1c - mgr->mPlacementMapMgr->_18; i++) {
-                mgr->mPlacementMapMgr->getMap(mgr->mPlacementMapMgr->_18 + i);
-                mgr->mPlacementMapMgr->getMap(mgr->mPlacementMapMgr->_18 + i);
+        if (mgr->mPlacementMapMgr->get1c() >= mgr->mPlacementMapMgr->get18()) {
+            for (int i = 0; i < mgr->mPlacementMapMgr->get1c() - mgr->mPlacementMapMgr->get18();
+                 i++) {
+                mgr->mPlacementMapMgr->getMap(mgr->mPlacementMapMgr->get18() + i);
+                mgr->mPlacementMapMgr->getMap(mgr->mPlacementMapMgr->get18() + i);
             }
         }
 
