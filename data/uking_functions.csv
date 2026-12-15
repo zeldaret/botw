@@ -74253,7 +74253,7 @@ Address,Quality,Size,Name
 0x0000007100d469ec,U,000132,ksys::map::PlacementMapMgr::unloadMapsThatAreTooFar
 0x0000007100d46a70,U,001160,ksys::map::PlacementMapMgr::x_4
 0x0000007100d46ef8,U,000456,PlacementMapMgr::updateHkscLoadStatusesMaybe
-0x0000007100d470c0,U,000028,ksys::map::PlacementMapMgr::getMap
+0x0000007100d470c0,O,000028,_ZN4ksys3map15PlacementMapMgr6getMapEj
 0x0000007100d470dc,U,000404,ksys::map::PlacementMapMgr::updateNeedLoadDynMapCounts
 0x0000007100d47270,U,000252,ksys::map::PlacementMapMgr::isHkscResStatus3
 0x0000007100d4736c,U,000392,ksys::map::PlacementMapMgr::parseRoute
@@ -88603,8 +88603,8 @@ Address,Quality,Size,Name
 0x000000710109cbd8,O,000108,_ZN4ksys8Terminal18SingletonDisposer_D0Ev
 0x000000710109cc44,O,000148,_ZN4ksys8Terminal14createInstanceEPN4sead4HeapE
 0x000000710109ccd8,U,000028,
-0x000000710109ccf4,U,000020,ksys::Terminal::dtor
-0x000000710109cd08,U,000004,ksys::Terminal::dtorDelete
+0x000000710109ccf4,W,000020,_ZN4ksys8TerminalD2Ev
+0x000000710109cd08,O,000004,_ZN4ksys8TerminalD0Ev
 0x000000710109cd0c,U,000104,
 0x000000710109cd74,U,000048,ksys::ui::ArcResourceMgr::ctor
 0x000000710109cda4,U,001540,_ZN4ksys2ui14ArcResourceMgr11loadArchiveEPN4sead4HeapERKNS2_14SafeStringBaseIcEE

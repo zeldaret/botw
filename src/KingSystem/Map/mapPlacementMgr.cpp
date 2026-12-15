@@ -33,6 +33,7 @@ void PlacementMgr::releaseTree() {
 void PlacementMgr::x_3() {
     auto ac = act::ActorCreator::instance();
     const auto loc = sead::makeScopedLock(ac->getCS());
+    /*
     if (mNumStaticObjs < mPlacementActors->getNumStaticObjs()) {
         auto list = ac->getActorList();
         for (act::Actor& node : list) {
@@ -41,6 +42,7 @@ void PlacementMgr::x_3() {
             }
         }
     }
+    */
 }
 
 void PlacementMgr::reset7F0() {
@@ -129,6 +131,10 @@ bool PlacementMgr::someFlagCheck() const {
     if (mFlags.isOn(MgrFlag::_80000))
         return true;
     return mFlags.isOn(MgrFlag::_100000);
+}
+
+PlacementMap& PlacementMapMgr::getMap(u32 index) {
+    return mMaps[index];
 }
 
 }  // namespace ksys::map
