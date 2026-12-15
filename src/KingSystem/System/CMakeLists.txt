@@ -17,6 +17,10 @@ target_sources(uking PRIVATE
     CurrentResNameMgr.h
     DebugMessage.h
     GameConfig.h
+    GameTool.cpp
+    GameTool.h
+    GameToolBase.cpp
+    GameToolBase.h
     HavokWorkerMgr.cpp
     HavokWorkerMgr.h
     Hio.cpp

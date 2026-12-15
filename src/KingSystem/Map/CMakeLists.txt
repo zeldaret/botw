@@ -22,6 +22,8 @@ target_sources(uking PRIVATE
   mapPlacementMapMgr.h
   mapPlacementMgr.cpp
   mapPlacementMgr.h
+  mapPlacementNavi.cpp
+  mapPlacementNavi.h
   mapPlacementTree.cpp
   mapPlacementTree.h
   mapRail.cpp
