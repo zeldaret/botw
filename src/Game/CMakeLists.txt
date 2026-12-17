@@ -29,6 +29,8 @@ target_sources(uking PRIVATE
   NXArgs.h
   OverlayArenaCoordinator.cpp
   OverlayArenaCoordinator.h
+  ResidentActorMgr.cpp
+  ResidentActorMgr.h
   SiteBossRematchMgr.cpp
   SiteBossRematchMgr.h
 )
