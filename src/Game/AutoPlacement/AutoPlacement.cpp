@@ -121,7 +121,7 @@ bool AutoPlacement::sub_710064E178(const sead::SafeString& name, u32 placement_t
 }
 
 // NON_MATCHING: blocked by raycast
-bool PlacementThing::invoke() {
+bool AutoPlacementRayCast::invoke() {
     auto lock = sead::makeScopedLock(mCS);
 
     if (AutoPlacementMgr::instance()->auto9())
@@ -257,7 +257,7 @@ void AutoPlacement::stepAllRaycasts() {
     mThing3.stepRaycast();
 }
 
-void PlacementThing::stepRaycast() {
+void AutoPlacementRayCast::stepRaycast() {
     auto lock = sead::makeScopedLock(mCS);
 
     if (AutoPlacementMgr::instance()->auto9()) {
@@ -318,7 +318,7 @@ void AutoPlacement::sub_7100650C28(ksys::phys::RigidBody* rb) {
     _b.set(actor->getName() == "AirWallHorse");
 }
 
-const char* PlacementThing::getCurrentGroundMat() const {
+const char* AutoPlacementRayCast::getCurrentGroundMat() const {
     if (mWaterQuery > 0.0f) {
         return mMask2.getMaterialName();
     } else {
@@ -326,7 +326,7 @@ const char* PlacementThing::getCurrentGroundMat() const {
     }
 }
 
-const char* PlacementThing::getCurrentWaterSubMat() const {
+const char* AutoPlacementRayCast::getCurrentWaterSubMat() const {
     if (mWaterQuery > 0.0f) {
         return mMask2.getSubMaterialName();
     } else {
