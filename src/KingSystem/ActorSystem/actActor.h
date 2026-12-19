@@ -9,14 +9,25 @@
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
 #include <xlink2/xlink2Handle.h>
+#include "Game/Actor/Damage/actDamageManagerBase.h"
+#include "KingSystem/ActorSystem/actActorAtk.h"
 #include "KingSystem/ActorSystem/actActorEditorNode.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actDamageMgr.h"
+#include "KingSystem/ActorSystem/actDropData.h"
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/Map/mapMubinIter.h"
+#include "KingSystem/Physics/Ragdoll/physRagdollInstance.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
+
+namespace uking::act {
+class DamageMgr;
+class ActorAtk;
+}  // namespace uking::act
 
 namespace gsys {
 class Model;
@@ -115,7 +126,9 @@ public:
         InstEvent = 0x8,
         _20 = 0x20,
         NoDistanceCheck = 0x80,
+        _200 = 0x200,
         Alive = 0x4000000,
+        _40000000 = 0x40000000,
     };
 
     enum class DeleteType {
@@ -168,9 +181,21 @@ public:
                        const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
                        bool is_life_infinite, int i, int life) const;
 
+    uking::act::DamageMgr* getDamageMgrDerived();
+    int getNumSensorAttackInfo();
+    bool isSilentKillAttack(void* sensorAtkInfo);
+    void* getSensorAttackInfo(int par);  // May return a pointer to a class
+
+    void onDeleteRequested_(DeleteReason reason) override;
+    void onSleepRequested_(SleepWakeReason reason) override;
+    IsSpecialJobTypeResult isSpecialJobType_(JobType type) override;
+    PreDeletePrepareResult prepareForPreDelete_() override;
+
+    phys::RagdollInstance* getRagdollInstance();
+
     // FIXME: figure out return types, parameters and names
     virtual s32 getMaxLife();
-    virtual void m31();
+    virtual Actor* getParentActor();
     virtual void m32();
     virtual void m33();
     virtual void m34();
@@ -187,12 +212,12 @@ public:
     virtual void m45();
     virtual void m46();
     virtual void m47();
-    virtual void m48();
+    virtual Actor* getAttackerActor();
     virtual void m49();
     virtual void m50();
     virtual void m51();
     virtual void m52();
-    virtual void m53();
+    virtual bool isDamageStatusUpdateSuspended();
     virtual void killWithDropsAndEffects(int emit_type);
     virtual void m55();
     virtual void m56();
@@ -264,7 +289,7 @@ public:
     virtual void m122();
     virtual void m123();
     virtual void onPlacementObjReset();
-    virtual void getAtk();
+    virtual uking::act::ActorAtk* getAtk();
     virtual void m126();
     virtual IDamageManager* getDamageMgr();
     virtual void m128();
@@ -273,8 +298,8 @@ public:
     virtual void getHorseOptionsMaybe();
     virtual void m132();
     virtual void getMotorcyclePriorityStuffMaybe();
-    virtual void getDropData();
-    virtual void m135();
+    virtual uking::act::DropData* getDropData();
+    virtual void* getDieInfo();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
     virtual void m137();
     virtual void m138();

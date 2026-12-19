@@ -82,6 +82,8 @@ public:
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
 
+    inline RagdollInstance* getRagdollInstance() { return mRagdollInstance; }
+
 private:
     struct Unk1 {
         u8 _0[0x48];

@@ -22,6 +22,8 @@ target_sources(uking PRIVATE
 
     actActor.cpp
     actActor.h
+    actActorAtk.cpp
+    actActorAtk.h
     actActorCaptureMgr.cpp
     actActorCaptureMgr.h
     actActorCreator.cpp
@@ -90,10 +92,20 @@ target_sources(uking PRIVATE
     actCCAccessor.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
+    actCommonDamageStatus.cpp
+    actCommonDamageStatus.h
+    actDamageMgr.cpp
+    actDamageMgr.h
     actDebug.cpp
     actDebug.h
     actDebugFinder.cpp
     actDebugFinder.h
+    actDropData.cpp
+    actDropData.h
+    actDynamicActor.cpp
+    actDynamicActor.h
+    actElementalCondition.cpp
+    actElementalCondition.h
     actGlobalParameter.cpp
     actGlobalParameter.h
     actIDamageManager.cpp
@@ -107,6 +119,10 @@ target_sources(uking PRIVATE
     actLifeRecoveryInfo.h
     actLodState.cpp
     actLodState.h
+    actMagneComponent.cpp
+    actMagneComponent.h
+    actMessageReceiver.cpp
+    actMessageReceiver.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp

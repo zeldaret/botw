@@ -47,6 +47,7 @@ public:
     virtual s32 getFlags2() = 0;
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
+    void removeAllEntries();
 
     // Sturct20 for Damage receive/send?
     Struct20Base* mStruct20_a = nullptr;

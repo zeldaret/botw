@@ -88,4 +88,12 @@ phys::CharacterController* Actor::getCharacterController() {
     return mPhysics->getCharacterController();
 }
 
+void Actor::onDeleteRequested_(DeleteReason reason) {};
+
+phys::RagdollInstance* Actor::getRagdollInstance() {
+    if (mPhysics) {
+        return mPhysics->getRagdollInstance();
+    }
+    return nullptr;
+}
 }  // namespace ksys::act
