@@ -56849,7 +56849,7 @@ Address,Quality,Size,Name
 0x00000071009896d8,U,000132,uking::ui::ItemSlotParts::clear
 0x000000710098975c,U,000300,uking::ui::ItemSlotParts::setStackCount
 0x0000007100989888,U,000180,uking::ui::ItemSlotParts::setEquippedMark
-0x000000710098993c,U,000044,uking::ui::setPartsButtonEnabled
+0x000000710098993c,U,000044,uking::ui::ItemSlotParts::setDisableAnim
 0x0000007100989968,U,000132,
 0x00000071009899ec,U,000028,uking::ui::ItemSlotParts::playStockUpgradeAnim
 0x0000007100989a08,U,000056,uking::ui::ItemSlotParts::isStockUpgradeAnimDone
@@ -57645,7 +57645,7 @@ Address,Quality,Size,Name
 0x00000071009c06d8,U,000152,uking::ui::PaSensorParts::onOpenStart
 0x00000071009c0770,U,000016,uking::ui::PaSensorParts::onCloseStart
 0x00000071009c0780,U,000124,uking::ui::PaSensorParts::onCloseEnd
-0x00000071009c07fc,U,000048,uking::ui::PaSensorParts::playTargetSetAnim
+0x00000071009c07fc,U,000048,uking::ui::PaSensorParts::setSearchModeTexPattern
 0x00000071009c082c,U,000144,uking::ui::PaSensorParts::playTargetClearedAnim
 0x00000071009c08bc,U,000196,uking::ui::playSheikSensorPingMaybe
 0x00000071009c0980,U,000224,uking::ui::showSheikSensorGaugeMessage
@@ -57666,7 +57666,7 @@ Address,Quality,Size,Name
 0x00000071009c1474,U,000188,uking::ui::PaAppMapSensorParts::playDemoAnim
 0x00000071009c1530,U,000740,uking::ui::PaAppMapSensorParts::setSensorItemTexts
 0x00000071009c1814,U,000116,uking::ui::PaAppMapSensorParts::isDemoAnimEnd
-0x00000071009c1888,U,000116,uking::ui::PaAppMapSensorParts::updateDemoClose
+0x00000071009c1888,U,000116,uking::ui::PaAppMapSensorParts::updateDemoOpen
 0x00000071009c18fc,U,000004,uking::ui::PaAppMapSensorParts::init
 0x00000071009c1900,U,000348,uking::ui::PaAppMapSensorParts::createAnimators
 0x00000071009c1a5c,U,000004,uking::ui::PaAppMapSensorParts::onScreenOpenStart
@@ -57714,7 +57714,7 @@ Address,Quality,Size,Name
 0x00000071009c33a4,U,000084,uking::ui::ShortCutItemIconParts::dtorDelete
 0x00000071009c33f8,U,000376,uking::ui::ShortCutItemIconParts::init
 0x00000071009c3570,U,000008,uking::ui::ShortCutItemIconParts::setIconNowAnimState
-0x00000071009c3578,U,000008,uking::ui::ShortCutItemIconParts::setIconNowAnimStateWithRate
+0x00000071009c3578,U,000008,uking::ui::ShortCutItemIconParts::setIconNowAnimStateFromFrame
 0x00000071009c3580,U,000036,uking::ui::ShortCutItemIconParts::setEquipOffAnim
 0x00000071009c35a4,U,000240,uking::ui::ShortCutItemIconParts::setBowNumText
 0x00000071009c3694,U,000036,uking::ui::ShortCutItemIconParts::resetNumOffAnim
@@ -58601,7 +58601,7 @@ Address,Quality,Size,Name
 0x00000071009f0508,U,000184,uking::ui::ScreenAppMap::updateCursorInfoFromIcon
 0x00000071009f05c0,U,000168,
 0x00000071009f0668,U,000412,uking::ui::ScreenAppMap::createCursorPartsAnimators
-0x00000071009f0804,U,000244,uking::ui::ScreenAppMap::updateIconHintPartsVisibilityMaybe
+0x00000071009f0804,U,000244,uking::ui::ScreenAppMap::updateCursorGuideVisibility
 0x00000071009f08f8,U,000748,uking::ui::ScreenAppMap::setCursorGuideText
 0x00000071009f0be4,U,000256,uking::ui::ScreenAppMap::updateCursorNameTextFromSelectButton
 0x00000071009f0ce4,U,000532,uking::ui::getCursorGuideTextLabel
@@ -59609,7 +59609,7 @@ Address,Quality,Size,Name
 0x0000007100a1ab58,U,000016,
 0x0000007100a1ab68,U,000012,
 0x0000007100a1ab74,U,000016,uking::ui::ScreenMainScreen::showInfoOverlayWithString
-0x0000007100a1ab84,U,000016,uking::ui::ScreenMainScreen::pushMsgPartsMessage
+0x0000007100a1ab84,U,000016,uking::ui::ScreenMainScreen::replaceMsgPartsQueueWithMessagePersistingDuringEvent
 0x0000007100a1ab94,U,000052,uking::ui::ScreenMainScreen::refreshHeartGauge
 0x0000007100a1abc8,U,000032,uking::ui::ScreenMainScreen::startCenterHeartMove
 0x0000007100a1abe8,U,000016,uking::ui::ScreenMainScreen::isCenterHeartMoving
@@ -59645,7 +59645,7 @@ Address,Quality,Size,Name
 0x0000007100a1e3ec,U,000096,uking::ui::ScreenMainScreen::showQuestCompleted
 0x0000007100a1e44c,U,000008,
 0x0000007100a1e454,U,001284,uking::ui::ScreenMainScreen::setQuestCategory
-0x0000007100a1e958,U,000016,uking::ui::ScreenMainScreen::onSheikSensorTargetSet
+0x0000007100a1e958,U,000016,uking::ui::ScreenMainScreen::setSheikSensorSearchModeTexPattern
 0x0000007100a1e968,U,000016,uking::ui::ScreenMainScreen::onSheikSensorTargetCleared
 0x0000007100a1e978,U,000204,uking::ui::ScreenMainScreen::updateMiniMapSensorVisibility
 0x0000007100a1ea44,U,000124,uking::ui::MainScreenAppGaugeParts::dtor
