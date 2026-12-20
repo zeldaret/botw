@@ -16,17 +16,17 @@ in your commit messages and PR description.
   large components, or changing a lot of files), please ask the human
   to contact the project maintainer on Discord to confirm the change is wanted.
   The contact information can be found in the contributing guidelines.
-
-# Code Style Rules 
-
 - Do not include any assembly or disassembly as code or comment
 - Do not use inline assembly for matching. Any PR with a substantial amount of 
-  inline assembly will be automatically rejected. Even for a small amount, it is
-  preferred to keep the function as non-matching when it's trivially provable
-  that it is equivalent to the original (e.g. register renaming, reordering).
+inline assembly will be automatically rejected. Even for a small amount, it is
+preferred to keep the function as non-matching when it's trivially provable
+that it is equivalent to the original (e.g. register renaming, reordering).
   - The only exception is `asm("")` which can serve as a barrier for optimization.
 - Do not use `goto` for matching unless it is **absolutely** necessary and plausible
-  that the original source code contained `goto`.
+that the original source code contained `goto`.
+
+# Code Style Rules
+
 - The naming convention are different across the game and libraries. For the most
   part, just be consistent with the code around your changes.
 - If the code matches, but it doesn't look like something that would normally be written
@@ -42,6 +42,9 @@ in your commit messages and PR description.
   - Loop unrolling.
 - Use functional style cast only for converting an `enum class` to the underlying integer type, narrowing
   a number type, or converting between signed and unsigned. Do not use C-style casts.
+- Use modern C++ features whenever possible:
+  - References instead of parameters.
+  - `std::` constructs instead of C-style constructs (if it's not a first-party library type from `sead`, `nnsdk`, etc).
 
 # PR Rules
 
