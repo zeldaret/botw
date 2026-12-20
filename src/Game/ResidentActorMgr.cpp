@@ -132,7 +132,8 @@ void ResidentActorMgr::sleepResidentActors() {
 
 void ResidentActorMgr::wakeUpGameROMPlayer() {
     for (auto it = mActors.begin(), end = mActors.end(); it != end; ++it) {
-        if (!it->getName().isEmpty() && sead::SafeString("GameROMPlayer") == it->getName())
+        const auto& name = it->getName();
+        if (!it->getName().isEmpty() && sead::SafeString("GameROMPlayer") == name)
             it->wakeUp(ksys::act::BaseProc::SleepWakeReason::_0);
     }
 }
