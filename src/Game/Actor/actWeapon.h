@@ -58,8 +58,8 @@ struct WeaponModifierRanges;
 
 struct WeaponModifierInfo {
     WeaponModifierInfo() : value() {}
-    explicit WeaponModifierInfo(const ui::PouchItem& item);
-    void fromItem(const ui::PouchItem& item);
+    explicit WeaponModifierInfo(const ui::PouchItem* item);
+    void fromItem(const ui::PouchItem* item);
 
     int getAddLife() const;
     static int getLifeMultiplier();
