@@ -31,6 +31,8 @@ public:
     static System* instance();
     void allocateApertureMapsCollectorImage(sead::Heap* heap);
     void loadScene();
+    void addPlacementRoute(void* route);
+    void removePlacementRoute(void* route);
 };
 class Water {
     void setUpAttributeTable();

@@ -7,6 +7,7 @@
 #include <prim/seadDelegate.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadDelegateThread.h>
+#include "KingSystem/Map/mapPlacementMapMgr.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
@@ -111,9 +112,13 @@ public:
 
     void* mVillagerManager;
 
-    u32 mNumStaticObjs;
-    u32 mActorDataMapSize;
-    u8 TEMP2[0x70];
+    // u32 mNumStaticObjs;     // I think this is a pointer to a PlacementMapMgr class
+    // u32 mActorDataMapSize;  // this too
+    PlacementMapMgr* mapMgr;  // 0x200
+
+    u8 TEMP0[36];  // 0x208
+    int _22c;      // 0x22c
+    u8 TEMP2[72];  // 0x230
 
     u32 _278;
     sead::Vector3f _27c;

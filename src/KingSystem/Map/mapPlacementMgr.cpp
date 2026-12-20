@@ -33,7 +33,8 @@ void PlacementMgr::releaseTree() {
 void PlacementMgr::x_3() {
     auto ac = act::ActorCreator::instance();
     const auto loc = sead::makeScopedLock(ac->getCS());
-    if (mNumStaticObjs < mPlacementActors->getNumStaticObjs()) {
+    /*
+      if (mNumStaticObjs < mPlacementActors->getNumStaticObjs()) {
         auto list = ac->getActorList();
         for (act::Actor& node : list) {
             if (node.getMapObject() == mPlacementActors->getStaticObj_2(mNumStaticObjs)) {
@@ -41,6 +42,7 @@ void PlacementMgr::x_3() {
             }
         }
     }
+    */
 }
 
 void PlacementMgr::reset7F0() {
