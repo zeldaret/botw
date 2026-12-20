@@ -234,4 +234,6 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(Object, 0x70);
 
+bool isAreaOrLinkTagOrOtherTag(const sead::SafeString name);
+
 }  // namespace ksys::map
