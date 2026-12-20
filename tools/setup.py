@@ -6,11 +6,14 @@ os.environ["VIKING_CONFIG"] = str(Path(__file__).parent / "config.viking-next.to
 
 import argparse
 import hashlib
+import shutil
 import subprocess
 import tempfile
 import urllib.request
 
 from viking import ui, core, setup
+
+import setup_skills
 
 
 def _download_downgrade_to_v150_patch(version: str, dest: Path):
@@ -97,7 +100,7 @@ def prepare_executable(original_nso: Path | None):
 
 def create_build_dir():
     config = core.get_config()
-    build_dir = config.repo.build_path
+    build_dir = config.repo.build_path()
     if build_dir.is_dir() and (build_dir / "CMakeCache.txt").is_file():
         ui.step("build directory already exists: nothing to do")
         return
@@ -105,6 +108,19 @@ def create_build_dir():
     subprocess.check_call(
         "cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=toolchain/ToolchainNX64.cmake -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -B build/".split(" "))
     ui.step("created build directory")
+
+
+def create_agent_files():
+    """Link the shared files to locations that each agentic tool uses"""
+    root = core.get_config().repo.root_path
+    # (link, target relative to the directory containing the link)
+    links = [
+        (root / ".claude" / "skills", Path(".." ) / ".agents" / "skills"),
+        (root / ".github" / "skills", Path("..") / ".agents" / "skills"),
+    ]
+    for link, target in links:
+        setup_skills.link_skills(link, target)
+    ui.step("linked agent skills")
 
 
 def main():
@@ -141,7 +157,7 @@ cd "$SCRIPT_DIR"
 export VIKING_CONFIG="$SCRIPT_DIR/config.viking-next.toml"
 exec ./viking %s "$@"
 """
-        for tool in ["check", "listsym", "decompme", "progress"]:
+        for tool in ["check", "listsym", "decompme", "progress", "irdump"]:
             tool_path = tools_path / tool
             tool_path.write_text(script_template % tool)
             tool_path.chmod(0o755)
@@ -151,6 +167,7 @@ exec ./viking %s "$@"
 
     setup.install_clang("4.0.1")
     create_build_dir()
+    create_agent_files()
 
 
 if __name__ == "__main__":
