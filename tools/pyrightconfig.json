@@ -2,6 +2,7 @@
     "venvPath": ".",
     "venv": ".venv",
     "ignore": [],
+    "executionEnvironments": [{"root": "."}],
     "reportUnusedCallResult": "none",
     "reportExplicitAny": "none",
     "reportAny": "none"
