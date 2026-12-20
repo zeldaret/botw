@@ -1166,13 +1166,13 @@ void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) c
         switch (type) {
         case PouchItemType::Sword:
             if (num_swords < NumSwordsMax) {
-                act::WeaponModifierInfo(*item).savePorchSwordFlag(num_swords);
+                act::WeaponModifierInfo(item).savePorchSwordFlag(num_swords);
                 ++num_swords;
             }
             break;
         case PouchItemType::Bow:
             if (num_bows < NumBowsMax) {
-                act::WeaponModifierInfo(*item).savePorchBowFlag(num_bows);
+                act::WeaponModifierInfo(item).savePorchBowFlag(num_bows);
                 ++num_bows;
             }
             break;
@@ -1180,7 +1180,7 @@ void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) c
             break;
         case PouchItemType::Shield:
             if (num_shields < NumShieldsMax) {
-                act::WeaponModifierInfo(*item).savePorchShieldFlag(num_shields);
+                act::WeaponModifierInfo(item).savePorchShieldFlag(num_shields);
                 ++num_shields;
             }
             break;
@@ -2025,7 +2025,7 @@ bool PauseMenuDataMgr::switchEquipment(const sead::SafeString& name, int* value,
 
     const bool is_weapon = type <= PouchItemType::Shield;
     if (modifier && is_weapon)
-        modifier->fromItem(*target);
+        modifier->fromItem(target);
 
     return true;
 }

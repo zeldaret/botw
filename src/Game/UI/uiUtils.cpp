@@ -43,7 +43,7 @@ int getItemHitPointRecover(const sead::SafeString& name) {
 void getWeaponStats(const PouchItem& item, WeaponStats* stats) {
     stats->durability = item.getValue();
     auto& modifier = stats->modifier;
-    modifier.fromItem(item);
+    modifier.fromItem(&item);
 
     auto* info = ksys::act::InfoData::instance();
     if (!info)
@@ -168,7 +168,7 @@ bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& 
     int slot_idx = (int)slot;
 
     if (slot <= act::CreateEquipmentSlot::WeaponBow) {
-        act::WeaponModifierInfo modifier(*item);
+        act::WeaponModifierInfo modifier(item);
         mgr->requestCreateWeapon(slot_idx, item->getName(), item->getValue(), &modifier, caller);
         return true;
     }

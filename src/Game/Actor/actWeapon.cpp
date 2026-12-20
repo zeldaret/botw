@@ -14,17 +14,12 @@
 
 namespace uking::act {
 
-WeaponModifierInfo::WeaponModifierInfo(const ui::PouchItem& item) {
+WeaponModifierInfo::WeaponModifierInfo(const ui::PouchItem* item) {
     fromItem(item);
 }
 
-void WeaponModifierInfo::fromItem(const ui::PouchItem& item) {
-    if (item.getType() <= ui::PouchItemType::Shield) {
-        set(item.getWeaponData().mModifier, item.getWeaponData().mModifierValue);
-    } else {
-        flags.setDirect(0);
-        value = 0;
-    }
+void WeaponModifierInfo::fromItem(const ui::PouchItem* item) {
+    set(item->getWeaponModifier().getDirect(), item->getWeaponModifierValue());
 }
 
 int WeaponModifierInfo::getAddLife() const {
