@@ -28,4 +28,12 @@ target_sources(uking PRIVATE
   ksys.h
   ksysDebugInput.cpp
   ksysDebugInput.h
+  ksysController.cpp
+  ksysController.h
+  ksysControllerInputState.cpp
+  ksysControllerInputState.h
+  ksysControllerMask.cpp
+  ksysControllerMask.h
+  ksysControllerMgr.cpp
+  ksysControllerMgr.h
 )
