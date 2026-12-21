@@ -19,4 +19,6 @@ public:
 protected:
 };
 
+// KSYS_CHECK_SIZE_NX150(SimpleEnemyNormal, 0x3d0);
+
 }  // namespace uking::ai

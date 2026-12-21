@@ -4,6 +4,8 @@
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/Physics/System/physInstanceSet.h"
+#include "KingSystem/Physics/System/physStaticCompoundMgr.h"
+#include "KingSystem/Physics/System/physSystem.h"
 
 namespace ksys::act {
 
@@ -88,4 +90,14 @@ phys::CharacterController* Actor::getCharacterController() {
     return mPhysics->getCharacterController();
 }
 
+void Actor::getHomePos(sead::Vector3f& pos) {
+    if (mFieldBodyGroup) {
+        sead::Vector3f home_pos;
+        mHomeMtx.getTranslation(home_pos);
+        pos = ksys::phys::System::instance()->getStaticCompoundMgr()->getTransformedPos(
+            mFieldBodyGroup, home_pos);
+    } else {
+        mHomeMtx.getTranslation(pos);
+    }
+}
 }  // namespace ksys::act

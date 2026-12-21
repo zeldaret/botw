@@ -1,4 +1,10 @@
+
 #include "Game/Actor/AI/aiEnemyNormal.h"
+#include <random/seadGlobalRandom.h>
+#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/ActorSystem/actAiInlineParam.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/System/Timer.h"
 
 namespace uking::ai {
 
@@ -7,6 +13,7 @@ EnemyNormal::EnemyNormal(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 EnemyNormal::~EnemyNormal() = default;
 
 bool EnemyNormal::init_(sead::Heap* heap) {
+    mFlagsEN = (mFlagsEN & ~0x6) | 0x2;
     return ksys::act::ai::Ai::init_(heap);
 }
 
@@ -42,6 +49,308 @@ void EnemyNormal::loadParams_() {
     getMapUnitParam(&mTerritoryArea_m, "TerritoryArea");
     getAITreeVariable(&mPlayerSoundSealRefCount_a, "PlayerSoundSealRefCount");
     getAITreeVariable(&mSealNoPlayerAwnRequestCount_a, "SealNoPlayerAwnRequestCount");
+}
+
+bool EnemyNormal::isWaiting() {
+    return isCurrentChild("待機");  // Waiting / Stand by
+}
+
+bool EnemyNormal::isGivingUpOrLost() {
+    // Giving Up / Resignation OR Lost
+    return isCurrentChild("諦め") || isCurrentChild("見失い");
+}
+
+bool EnemyNormal::isInNoticeState() {
+    // Resignation || Noticing a Sound || Found Friends while on the move || Found a Sick Friend ||
+    // Sensing Threat
+    return isCurrentChild("諦め") || isCurrentChild("音気づき") ||
+           isCurrentChild("行動中仲間発見") || isCurrentChild("不調仲間発見") ||
+           isCurrentChild("脅威感知");
+}
+
+bool EnemyNormal::shouldIgnoreNoticeMessages() {
+    // Player Discovered || Resignation
+    return isCurrentChild("プレイヤー発見") || isCurrentChild("諦め");
+}
+
+void EnemyNormal::resetTarget() {
+    auto actor = getEnemyOrNpcNoticedActorLinks(mActor);
+    if (actor) {
+        removeNoticedActorLinkFlagsFromAll(actor, 8);
+    }
+    resetEnemyTarget(mActor);
+}
+
+void EnemyNormal::changeToTerrorNotice(TargetInfo* info) {
+    mFlagsEN = mFlagsEN & ~0x8;
+    int time = mTimeMin;
+    if (mTimeMax - mTimeMin != 0) {
+        time += (int)sead::GlobalRandom::instance()->getU32(mTimeMax - mTimeMin);
+    }
+    mTime = time;
+    mAction = false;
+
+    ksys::act::ai::InlineParamPack pack;
+    pack.addVec3(info->mPos, "TargetPos", -1);
+    mBaseProcLink_50.reset();
+    changeChild("脅威感知", &pack);  // Threat Sensing
+    recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
+}
+
+void EnemyNormal::changeToSoundNoticeState(TargetInfo* info) {
+    ksys::act::Actor* actor;
+    mFlagsEN = mFlagsEN & ~0x8;
+    if (!ksys::act::isPlayerProfile(info->mBaseProcLink) &&
+        (actor = getEnemyOrNpcNoticedActorLinks(mActor))) {
+        addNoticedActorLink(actor, info->mBaseProcLink, 4);
+    }
+
+    int time = mTimeMin;
+    if (mTimeMax - mTimeMin != 0) {
+        time += (int)sead::GlobalRandom::instance()->getU32(mTimeMax - mTimeMin);
+    }
+    mTime = time;
+    mAction = false;
+
+    auto value = *mSoundLostTimer_s;
+    mSoundLostTimer_358 = value;
+    mSoundLostTimer_35c = value;
+    _360 = -1;
+
+    ksys::act::ai::InlineParamPack pack;
+
+    pack.addVec3(info->mPos, "TargetPos", -1);
+    pack.addActor(*info->mBaseProcLink, "TargetActor", -1);
+    changeChild("音気づき", &pack);  // Noticing a sound
+    recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
+}
+
+void EnemyNormal::changeToPresenceNotice(TargetInfo* info) {
+    mFlagsEN = mFlagsEN & ~0x8;
+
+    int time = mTimeMin;
+    if (mTimeMax - mTimeMin != 0) {
+        time += (int)sead::GlobalRandom::instance()->getU32(mTimeMax - mTimeMin);
+    }
+    mTime = time;
+    mAction = false;
+
+    ksys::act::ai::InlineParamPack pack;
+
+    pack.addVec3(info->mPos, "TargetPos", -1);
+    pack.addActor(*info->mBaseProcLink, "TargetActor", -1);
+    changeChild("気配気づき", &pack);  // Notice a sign
+    recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
+}
+
+void EnemyNormal::changeToWait() {
+    mFlagsEN = mFlagsEN & ~0xc;
+    mSubTerritoryArea = 0.0;
+    resetAwarenessRange();
+    mBaseProcLink_50.reset();
+    mTimer_364 = 0.0;
+
+    ksys::act::ai::InlineParamPack pack;
+
+    sead::Vector3f center;
+    getTerritoryCenterPos(center);
+    pack.addVec3(center, "CentralPos", -1);
+    changeChild("待機", &pack);  // stand-by
+}
+
+void MessageReceiverEnemyNotice::resetPayload() {
+    _58 = 0x7fffffff;
+    _5c = 0;
+    _60.set(sead::Vector3f::zero);
+
+    mBaseProcLink_38[1].reset();
+    mBaseProcLink_38[0].reset();
+    _6c = false;
+}
+
+void EnemyNormal::changeToLost() {
+    if (isCurrentChild("プレイヤー発見")) {  // Player discovered
+        mFlagsEN |= 8;
+    }
+    auto recv = &mRecvEnemyNotice;  // Needs vtable, base object bypasses this
+    recv->mReceived = false;
+    recv->mBaseProcLink.reset();
+    recv->resetPayload();
+
+    if (mRecvAttackerNotice.mReceived == false && (mFlagsEN & 2) == 0) {
+        mFlagsEN |= 2;
+        auto lodState = mActor->getLodState();
+        if (lodState) {
+            lodState->setFlag14(0x2000000);
+        }
+    }
+    resetAwarenessRange();
+    mBaseProcLink_50.reset();
+    mTimer_364 = 50.0;
+    changeChild("見失い", nullptr);  // Losing sight of
+}
+
+// NON_MATHCING: Needs DamageMgr and vtable functions
+void EnemyNormal::updateTimersAndFlags() {
+    clearOutsideTerritoryFlagMaybe();
+    if (0 <= mTimer_368) {
+        ksys::Timer::update(&mTimer_368, -1.0);
+    }
+    auto mgr = mActor->getDamageMgr();
+    if (mgr) {
+        // int thing;
+        //  thing  mgr->something_0x40();
+        if (!mAction) {
+            // if (thing - 1U < 5 && (0x13U >> (u32)(thing - 1U & 0x1f) & 1)) {  // yuck
+            //     mAction = true;
+            // }
+        } else {
+            ksys::Timer::update(&mTime, -1.0);
+        }
+    }
+    if (0.0 < mTimer_364) {
+        ksys::Timer::update(&mTimer_364, -1.0);
+    }
+    if (mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000)) {
+        mFlagsEN = mFlagsEN | 1;
+    } else {
+        mFlagsEN = mFlagsEN & ~1;
+    }
+}
+void EnemyNormal::changeToWaitOrGiveUpByHomeDist() {
+    sead::Vector3f pos;
+    sead::Vector3f center;
+    getTerritoryCenterPos(center);
+    pos = center - mActor->getMtx().getTranslation();
+    if (pos.length() < *mHomePosRadius_s) {
+        changeToWait();
+    } else {
+        changeToGiveUp();
+    }
+}
+
+bool EnemyNormal::shouldGiveUpMaybe() {
+    if (!isDamageReactionBlockingCombatMaybe(mActor) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_0) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_4) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_1)) {
+        return isOutsideTerritory(getEnemyTargetPos(mActor), getEnemyTargetLinkOrEmpty(mActor),
+                                  false);
+    }
+    return true;
+}
+
+float EnemyNormal::getTerritoryAreaForTarget(ksys::act::BaseProcLink* target) {
+    if (!target || !target->hasProc()) {
+        return *mTerritoryArea;
+    } else {
+        if (!isNPCProfile(target)) {
+            if (isPlayerProfile(target) || isNotLivingCreature(target)) {
+                return *mTerritoryArea + mSubTerritoryArea;
+            }
+            return *mNoPlayerTerritoryArea_s;
+        } else {
+            return *mNpcTerritoryArea_s;
+        }
+    }
+}
+
+bool EnemyNormal::allocTargetInfoMaybe(sead::Heap* heap) {
+    auto target = new (heap) EnemyTarget;
+    mEnemyTarget = target;
+    return target != nullptr;
+}
+
+bool EnemyNormal::isTargetOutsideTerritory(bool flag) {
+    return isOutsideTerritory(getEnemyTargetPos(mActor), getEnemyTargetLinkOrEmpty(mActor), flag);
+}
+
+void EnemyNormal::resetTargetAndChangeToWait() {
+    resetTarget();
+    changeToWait();
+}
+
+bool EnemyNormal::overrideNextState() {
+    return false;
+}
+
+bool EnemyNormal::isValidSoundPos() {
+    return true;
+}
+
+void EnemyNormal::getTerritoryCenterPos(sead::Vector3f& pos) {
+    return mActor->getHomePos(pos);
+}
+
+int EnemyNormal::getNumNoticeTypes() {
+    return 9;
+}
+
+bool EnemyNormal::findNoticeTarget() {
+    return false;
+}
+
+void EnemyNormal::onNoticeTargetSet() {}
+
+void EnemyNormal::updateNoticedSoundSource() {
+    addNoticedSoundSourceLink();
+}
+
+// Where does the NoticeTypes actually go
+int EnemyNormal::getNoticeType(int index) {
+    int NoticeTypes[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+    return NoticeTypes[index];
+}
+
+// NON_MATCHING: Needs AwareDataList
+bool EnemyNormal::findAwarenessEntryInTerritory() {
+    return false;
+}
+
+// NON_MATCHING: Missing Awareness
+void EnemyNormal::changeToAttackReaction(TargetInfo* info) {
+    mFlagsEN = mFlagsEN & ~0x8;
+    int time = mTimeMin;
+    if (mTimeMax - mTimeMin != 0) {
+        time += (int)sead::GlobalRandom::instance()->getU32(mTimeMax - mTimeMin);
+    }
+    // auto actor = mActor;
+    mAction = false;
+    mTime = time;
+    mTimer_364 = 0.0;
+    mBaseProcLink_50.reset();
+
+    ksys::act::ai::InlineParamPack pack;
+
+    // auto aware = actor->getAwareness();
+    enlargeAwarenessRange();
+    // int* flag = 0;
+    // if (aware && aware->mFlags != 0 && (flag = aware->init())) {
+    //     *flag = *flag | 1;
+    // }
+
+    pack.addVec3(info->mPos, "TargetPos", -1);
+    mTimer_370 = 60.0;
+    changeChild("攻撃反応", &pack);  // attack reaction
+    recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
+}
+
+// NON_MATCHING: Missing Awareness
+void EnemyNormal::enlargeAwarenessRange() {
+    if (mActor->getAwareness()) {
+        // mActor->getAwareness()->setSensorRangeScaleAll(mEnlargeAwnRatio_s);
+    }
+}
+// NON_MATCHING: Missing Awareness
+void EnemyNormal::resetAwarenessRange() {
+    auto aware = mActor->getAwareness();
+    if (aware) {
+        // aware->setRangeScaleAll(1);
+        //  if(aware->mFlags) {
+
+        //}
+    }
 }
 
 }  // namespace uking::ai

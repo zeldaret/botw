@@ -22,6 +22,10 @@ public:
              float x);
     virtual ~LodState();
 
+    inline bool isFlag14On(u32 flag) { return mFlags14.isOn(flag); }
+    inline void setFlag14(u32 flag) { mFlags14.set(flag); }
+    inline void resetFlag14(u32 flag) { mFlags14.reset(flag); }
+
 private:
     void initFlags();
 
