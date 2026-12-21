@@ -3,6 +3,9 @@
 #include <random/seadGlobalRandom.h>
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actAiInlineParam.h"
+#include "KingSystem/ActorSystem/aiRootAi.h"
+#include "KingSystem/System/Timer.h"
+
 namespace uking::ai {
 
 EnemyNormal::EnemyNormal(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
@@ -10,6 +13,7 @@ EnemyNormal::EnemyNormal(const InitArg& arg) : ksys::act::ai::Ai(arg) {}
 EnemyNormal::~EnemyNormal() = default;
 
 bool EnemyNormal::init_(sead::Heap* heap) {
+    mFlagsEN = (mFlagsEN & ~0x6) | 0x2;
     return ksys::act::ai::Ai::init_(heap);
 }
 
@@ -139,6 +143,171 @@ void EnemyNormal::changeToPresenceNotice(TargetInfo* info) {
     recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
 }
 
+void EnemyNormal::changeToWait() {
+    mFlagsEN = mFlagsEN & ~0xc;
+    mSubTerritoryArea = 0.0;
+    resetAwarenessRange();
+    mBaseProcLink_50.reset();
+    mTimer_364 = 0.0;
+
+    ksys::act::ai::InlineParamPack pack;
+
+    sead::Vector3f center;
+    getTerritoryCenterPos(center);
+    pack.addVec3(center, "CentralPos", -1);
+    changeChild("待機", &pack);  // stand-by
+}
+
+void MessageReceiverEnemyNotice::resetPayload() {
+    _58 = 0x7fffffff;
+    _5c = 0;
+    _60.set(sead::Vector3f::zero);
+
+    mBaseProcLink_38[1].reset();
+    mBaseProcLink_38[0].reset();
+    _6c = false;
+}
+
+void EnemyNormal::changeToLost() {
+    if (isCurrentChild("プレイヤー発見")) {  // Player discovered
+        mFlagsEN |= 8;
+    }
+    auto recv = &mRecvEnemyNotice;  // Needs vtable, base object bypasses this
+    recv->mReceived = false;
+    recv->mBaseProcLink.reset();
+    recv->resetPayload();
+
+    if (mRecvAttackerNotice.mReceived == false && (mFlagsEN & 2) == 0) {
+        mFlagsEN |= 2;
+        auto lodState = mActor->getLodState();
+        if (lodState) {
+            lodState->setFlag14(0x2000000);
+        }
+    }
+    resetAwarenessRange();
+    mBaseProcLink_50.reset();
+    mTimer_364 = 50.0;
+    changeChild("見失い", nullptr);  // Losing sight of
+}
+
+// NON_MATHCING: Needs DamageMgr and vtable functions
+void EnemyNormal::updateTimersAndFlags() {
+    clearOutsideTerritoryFlagMaybe();
+    if (0 <= mTimer_368) {
+        ksys::Timer::update(&mTimer_368, -1.0);
+    }
+    auto mgr = mActor->getDamageMgr();
+    if (mgr) {
+        // int thing;
+        //  thing  mgr->something_0x40();
+        if (!mAction) {
+            // if (thing - 1U < 5 && (0x13U >> (u32)(thing - 1U & 0x1f) & 1)) {  // yuck
+            //     mAction = true;
+            // }
+        } else {
+            ksys::Timer::update(&mTime, -1.0);
+        }
+    }
+    if (0.0 < mTimer_364) {
+        ksys::Timer::update(&mTimer_364, -1.0);
+    }
+    if (mActor->getActorFlags2().isOn(ksys::act::Actor::ActorFlag2::_2000000)) {
+        mFlagsEN = mFlagsEN | 1;
+    } else {
+        mFlagsEN = mFlagsEN & ~1;
+    }
+}
+void EnemyNormal::changeToWaitOrGiveUpByHomeDist() {
+    sead::Vector3f pos;
+    sead::Vector3f center;
+    getTerritoryCenterPos(center);
+    pos = center - mActor->getMtx().getTranslation();
+    if (pos.length() < *mHomePosRadius_s) {
+        changeToWait();
+    } else {
+        changeToGiveUp();
+    }
+}
+
+bool EnemyNormal::shouldGiveUpMaybe() {
+    if (!isDamageReactionBlockingCombatMaybe(mActor) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_0) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_4) &&
+        !testRootAiFlag2(ksys::act::ai::RootAiFlag2::_1)) {
+        return isOutsideTerritory(getEnemyTargetPos(mActor), getEnemyTargetLinkOrEmpty(mActor),
+                                  false);
+    }
+    return true;
+}
+
+float EnemyNormal::getTerritoryAreaForTarget(ksys::act::BaseProcLink* target) {
+    if (!target || !target->hasProc()) {
+        return *mTerritoryArea;
+    } else {
+        if (!isNPCProfile(target)) {
+            if (isPlayerProfile(target) || isNotLivingCreature(target)) {
+                return *mTerritoryArea + mSubTerritoryArea;
+            }
+            return *mNoPlayerTerritoryArea_s;
+        } else {
+            return *mNpcTerritoryArea_s;
+        }
+    }
+}
+
+bool EnemyNormal::allocTargetInfoMaybe(sead::Heap* heap) {
+    auto target = new (heap) EnemyTarget;
+    mEnemyTarget = target;
+    return target != nullptr;
+}
+
+bool EnemyNormal::isTargetOutsideTerritory(bool flag) {
+    return isOutsideTerritory(getEnemyTargetPos(mActor), getEnemyTargetLinkOrEmpty(mActor), flag);
+}
+
+void EnemyNormal::resetTargetAndChangeToWait() {
+    resetTarget();
+    changeToWait();
+}
+
+bool EnemyNormal::overrideNextState() {
+    return false;
+}
+
+bool EnemyNormal::isValidSoundPos() {
+    return true;
+}
+
+void EnemyNormal::getTerritoryCenterPos(sead::Vector3f& pos) {
+    return mActor->getHomePos(pos);
+}
+
+int EnemyNormal::getNumNoticeTypes() {
+    return 9;
+}
+
+bool EnemyNormal::findNoticeTarget() {
+    return false;
+}
+
+void EnemyNormal::onNoticeTargetSet() {}
+
+void EnemyNormal::updateNoticedSoundSource() {
+    addNoticedSoundSourceLink();
+}
+
+// Where does the NoticeTypes actually go
+int EnemyNormal::getNoticeType(int index) {
+    int NoticeTypes[] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+    return NoticeTypes[index];
+}
+
+// NON_MATCHING: Needs AwareDataList
+bool EnemyNormal::findAwarenessEntryInTerritory() {
+    return false;
+}
+
 // NON_MATCHING: Missing Awareness
 void EnemyNormal::changeToAttackReaction(TargetInfo* info) {
     mFlagsEN = mFlagsEN & ~0x8;
@@ -155,7 +324,7 @@ void EnemyNormal::changeToAttackReaction(TargetInfo* info) {
     ksys::act::ai::InlineParamPack pack;
 
     // auto aware = actor->getAwareness();
-    m42();  // vt m42 enlargeAwarenessRange
+    enlargeAwarenessRange();
     // int* flag = 0;
     // if (aware && aware->mFlags != 0 && (flag = aware->init())) {
     //     *flag = *flag | 1;
@@ -167,10 +336,21 @@ void EnemyNormal::changeToAttackReaction(TargetInfo* info) {
     recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
 }
 
-// NON_MATCHING: add vs ldr []
-int NoticeTypes[] = {1, 2, 3, 4, 5, 6, 7, 8};
-int EnemyNormal::getNoticeType(int index) {
-    return NoticeTypes[index];
+// NON_MATCHING: Missing Awareness
+void EnemyNormal::enlargeAwarenessRange() {
+    if (mActor->getAwareness()) {
+        // mActor->getAwareness()->setSensorRangeScaleAll(mEnlargeAwnRatio_s);
+    }
+}
+// NON_MATCHING: Missing Awareness
+void EnemyNormal::resetAwarenessRange() {
+    auto aware = mActor->getAwareness();
+    if (aware) {
+        // aware->setRangeScaleAll(1);
+        //  if(aware->mFlags) {
+
+        //}
+    }
 }
 
 }  // namespace uking::ai
