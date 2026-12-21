@@ -8,8 +8,8 @@
 #include "KingSystem/GameData/gdtFlagHandle.h"
 #include "KingSystem/Map/mapDebug.h"
 #include "KingSystem/Map/mapMubinIter.h"
-#include "KingSystem/Map/mapPlacementActors.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Map/mapPreActorMgr.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
@@ -21,12 +21,12 @@ class BaseProcCreateTask;
 
 namespace ksys::map {
 
-class ObjectLinkData;
-struct ObjectLink;
-struct ObjectLinkArray;
+class PreActorLinkData;
+struct PreActorLink;
+struct PreActorLinkArray;
 class LinkTag;
 
-class Object {
+class PreActor {
 public:
     // TODO: rename
     enum class Flag0 : u32 {
@@ -69,11 +69,11 @@ public:
         IsLinkTagNAndOrNOr = 0x4,
         _8 = 0x8,
         ShapeCapsuleOrCylinder = 0x10,
-        SheikSensorTargetDeadOrAlive = 0x20,
+        ObjTree = 0x20,
         UnderGodForest = 0x40,
         UnderGodForestOff = 0x80,
         CreateNotRain = 0x100,
-        ActorCreated = 0x200,
+        SheikSensorTargetDeadOrAlive = 0x200,
         HasTraversePos = 0x400,
         HasUniqueName = 0x800,
         IsCreateSharpWeapon = 0x1000,
@@ -91,10 +91,10 @@ public:
         DisableRankup = 0x8,
     };
 
-    Object();
-    ~Object();
+    PreActor();
+    ~PreActor();
 
-    void initData(MubinIter* iter, u8 idx, u32 actor_data_idx, ActorData* data);
+    void initData(MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data);
     void free();
 
     void registerBaseProc(act::BaseProc* proc);
@@ -109,19 +109,19 @@ public:
 
     LinkTag* tryGetLinkTag(bool force);
 
-    bool isEnemyOrNpcOrActiveOrMapPassive() const;
-    bool isFlags8Cleared() const;
-    bool isNpcOrActiveOrMapPassiveOrFlag1() const;
-    bool isMapPassive(const PlacementActors* pa) const;
-    bool isEnemyOrNpc(const PlacementActors* pa) const;
+    bool isActiveOrNotMapPassive() const;
+    bool isNoWorkOrAnchor() const;
+    bool isMapConstPassive() const;
+    bool isMapConstPassive(const PreActorMgr* pa) const;
+    bool isEnemyOrNpc(const PreActorMgr* pa) const;
     bool isRevivalGameDataFlagOn() const;
-    bool checkActorDataFlag(const PlacementActors* pa, ActorData::Flag flag) const;
+    bool checkPreActorInfoFlag(const PreActorMgr* pa, PreActorInfo::Flag flag) const;
     bool checkTraverseFlags() const;
-    bool checkRevivalFlag(ActorData::Flag bit) const;
+    bool checkRevivalFlag(PreActorInfo::Flag bit) const;
 
-    void setRevivalFlagValueIf(ActorData::Flag bit, bool value);
+    void setRevivalFlagValueIf(PreActorInfo::Flag bit, bool value);
     void setRevivalFlagValue(bool value);
-    void setFieldATrue();
+    void promoteMapPassiveToActiveMaybe();
 
     sead::Vector3f getScale() const;
     sead::Vector3f getRotate() const;
@@ -137,11 +137,11 @@ public:
     }
 
     void getTraversePosAndLoadDistance(sead::Vector3f* traverse_pos, f32* load_dist) const;
-    f32 getDispDistance(const PlacementActors* pa, bool get_diameter, bool ignore_radius) const;
-    f32 getDispDistance(const ActorData* data, bool get_diameter, u32 unused,
+    f32 getDispDistance(const PreActorMgr* pa, bool get_diameter, bool ignore_radius) const;
+    f32 getDispDistance(const PreActorInfo* data, bool get_diameter, u32 unused,
                         bool ignore_radius) const;
     f32 getDispDistance(bool get_diameter = false, bool ignore_radius = false) const;
-    f32 getTraverseDist(const ActorData* data, bool get_diameter, u32 unused,
+    f32 getTraverseDist(const PreActorInfo* data, bool get_diameter, u32 unused,
                         bool ignore_radius) const;
     f32 getTraverseDistForLOD() const;
 
@@ -149,8 +149,8 @@ public:
     const char* getUnitConfigNameFromByaml() const;
     void getUniqueName(const char** out) const;
 
-    Object* findPlacementLODLinkObject(const PlacementActors* unused) const;
-    Object* findPlacementLODLinkObject_0(const PlacementActors* unused) const;
+    PreActor* findPlacementLODLinkSource(const PreActorMgr* unused) const;
+    PreActor* findPlacementLODLinkSource_0(const PreActorMgr* unused) const;
 
     const char* getHashIdStringDebug() const;
     const char* getHashIdStringDebug_0() const;
@@ -160,23 +160,23 @@ public:
     s32 x_22() const;
 
     bool hasGenGroup() const;
-    void spawnGenGroupActorsIfNeeded(Object* obj);
+    void spawnGenGroupActorsIfNeeded(PreActor* obj);
 
     void* getRails() const;
     void* getRails_0() const;
-    bool setupTargetLinks(Object* src, ObjectLink* link, sead::Heap* heap);
+    bool setupTargetLinks(PreActor* src, PreActorLink* link, sead::Heap* heap);
     bool allocLinkData(sead::Heap* heap);
     void incrementLinkNum();
     void decrementLinkNum();
-    bool checkCreateOrDeleteLinkObjRevival() const;
+    bool checkCreateOrDeleteLinkRevival() const;
 
     bool shouldSkipSpawn() const;
     bool shouldSkipSpawn_(bool x) const;
 
     // TODO:
-    void initRevivalGameDataFlagAndMiscFlags(ActorData* data, bool zero);
+    void initRevivalGameDataFlagAndMiscFlags(PreActorInfo* data, bool zero);
     f32 getLoadDistance(bool get_diameter) const;
-    Object* findSrcLODLinkObject() const;
+    PreActor* findPlacementLODLinkDest() const;
 
     const auto& getFlags0() const { return mFlags0; }
     void setFlags0(Flag0 bit) { mFlags0.set(bit); }
@@ -185,21 +185,21 @@ public:
     const auto& getActorFlags8() const { return mActorFlags8; }
     const auto& getHardModeFlags() const { return mHardModeFlags; }
 
-    auto getActorDataIdx() const { return mActorDataIdx; }
+    auto getPreActorInfoIdx() const { return mPreActorInfoIdx; }
     auto getIdx() const { return mIdx; }
     auto getId() const { return mId; }
     auto getStaticCompoundActorId() const { return mStaticCompoundActorId; }
     void setStaticCompoundActorId(s16 id) { mStaticCompoundActorId = id; }
 
-    const ActorData& getActorData() const {
-        return PlacementMgr::instance()->mPlacementActors->mActorData[mActorDataIdx];
+    const PreActorInfo& getPreActorInfo() const {
+        return PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
     }
 
     u8 getNumLinksPointingToMe() const { return mNumLinksPointingToMe; }
 
     const MubinIter& getMubinIter() const { return mMubinIter; }
     act::BaseProc* getProc() const { return mProc; }
-    ObjectLinkData* getLinkData() const { return mLinkData; }
+    PreActorLinkData* getLinkData() const { return mLinkData; }
 
     gdt::FlagHandle getRevivalGameDataFlagHash() const { return mRevivalGameDataFlagHash; }
     u32 getHashId() const { return mHashId; }
@@ -210,7 +210,7 @@ public:
 
 private:
     sead::TypedBitFlag<Flag0, sead::Atomic<u32>> mFlags0;
-    u16 mActorDataIdx = 0xffff;
+    u16 mPreActorInfoIdx = 0xffff;
     sead::TypedBitFlag<Flag, u16> mFlags;
     u8 mIdx = 0;
     u8 mNumLinksPointingToMe = 0;
@@ -223,7 +223,7 @@ private:
     void* _20 = nullptr;
     MubinIter mMubinIter;
     act::BaseProc* mProc = nullptr;
-    ObjectLinkData* mLinkData = nullptr;
+    PreActorLinkData* mLinkData = nullptr;
     gdt::FlagHandle mRevivalGameDataFlagHash = gdt::InvalidHandle;
     void* _50 = nullptr;
     u32 mHashId = 0;
@@ -232,6 +232,6 @@ private:
     u16 mTraverseDistInt = 0;
     sead::TypedBitFlag<HardModeFlag, u8> mHardModeFlags;
 };
-KSYS_CHECK_SIZE_NX150(Object, 0x70);
+KSYS_CHECK_SIZE_NX150(PreActor, 0x70);
 
 }  // namespace ksys::map

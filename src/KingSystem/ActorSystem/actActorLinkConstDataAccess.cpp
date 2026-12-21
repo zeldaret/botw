@@ -5,7 +5,7 @@
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
-#include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectAttack.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectEnemy.h"
@@ -173,11 +173,11 @@ bool ActorLinkConstDataAccess::deleteLater(BaseProc::DeleteReason reason) const 
     return actor->deleteLater(reason);
 }
 
-bool ActorLinkConstDataAccess::deleteEx(BaseProc::DeleteReason reason) const {
+bool ActorLinkConstDataAccess::fadeoutDelete(BaseProc::DeleteReason reason) const {
     auto* actor = getActor();
     if (!actor)
         return false;
-    return actor->deleteEx(Actor::DeleteType::_1, reason);
+    return actor->fadeoutDelete(Actor::DeleteType::_1, reason);
 }
 
 bool ActorLinkConstDataAccess::sleep(BaseProc::SleepWakeReason reason) const {
@@ -279,7 +279,7 @@ s32 ActorLinkConstDataAccess::getAttackPower() const {
     return actor->getParam()->getRes().mGParamList->getAttack()->mPower.ref();
 }
 
-map::ObjectLinkData* ActorLinkConstDataAccess::getMapObjectLinkData() const {
+map::PreActorLinkData* ActorLinkConstDataAccess::getPreActorLinkData() const {
     auto* actor = getActor();
     if (!actor)
         return nullptr;
@@ -291,7 +291,7 @@ map::ObjectLinkData* ActorLinkConstDataAccess::getMapObjectLinkData() const {
     return object->getLinkData();
 }
 
-map::Object* ActorLinkConstDataAccess::getMapObject() const {
+map::PreActor* ActorLinkConstDataAccess::getMapObject() const {
     auto* actor = getActor();
     if (!actor)
         return nullptr;

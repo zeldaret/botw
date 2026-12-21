@@ -11,7 +11,7 @@
 
 namespace ksys::map {
 
-class Object;
+class PreActor;
 class PlacementMap;
 class PlacementAreaMgr;
 
@@ -20,25 +20,25 @@ enum class ActorFlag8 {
     MapPassive = 0x1,
     EnemyOrNpcOrActiveOrAreaOrAirWall = 0x2,
     UndispCutOrPreActorXLinkOrChemical = 0x4,
-    _8 = 0x8,
+    PreBuildModelMaybe = 0x8,
     CanGetPouch = 0x10,
     HasCreateOrDeleteLink = 0x20,
     DragonDropItemTarget = 0x40,
     TreeOrBush = 0x80,
 };
 
-class ActorData {
+class PreActorInfo {
 public:
     enum class Flag {
         MapPassive = 0,
         _1 = 1,
         _2 = 2,
         _3 = 3,
-        _4 = 4,
-        _5 = 5,
+        ModelReady = 4,
+        NearPassiveModelWantedMaybe = 5,
         _6 = 6,
         _7 = 7,
-        MapConstActive = 8,
+        StaticCompoundAllowed = 8,
         TraverseDist200 = 9,
         TraverseDist400 = 10,
         TraverseDist800 = 11,
@@ -56,7 +56,7 @@ public:
         EnableRemainsScene = 23,
         _24 = 24,
         EnemyOrNpc_DisableFlashback = 25,
-        _26 = 26,
+        ObjTree = 26,
         LimitYDiff = 27,
         IsGrassCut = 28,
         HasFar = 29,
@@ -66,19 +66,19 @@ public:
         EnemyOrNpc = 32,
         MapConstPassive = 33,
         RandomCreateNotRain = 34,
-        _35 = 35,
+        RequestSkyOcclusionUpdate = 35,
         MessageDialogViewBoard = 36,
-        _37 = 37,
-        NpcOrNonGanonAndNonGuardianEnemy = 38,
+        EnableAreaCulling = 37,
+        CreatureMaybe = 38,
         IgnoreBoundingAtAreaCulling = 39,
         _40 = 40,
         EnemyHuge = 41,
         Enemy = 42,
-        _43 = 43,
+        TagUnk_67353D1E = 43,
         EnemyLookOrGrassCutTagOrFirePillarOrDgnWater = 44,
         _45 = 45,
-        MapPassiveOrFlag1 = 46,
-        _47 = 47,
+        MapPassiveOrPreBuildModel = 46,
+        EffectLocater = 47,
         _48 = 48,
         SheikSensorTargetDeadOrAlive = 49,
         Dragon = 50,
@@ -89,8 +89,8 @@ public:
         AllRadarOrZukanActor = 55,
         NoCreateForStackLink = 56,
         OnLowTree = 57,
-        _58 = 58,
-        _59 = 59,
+        UnloadDelay0Maybe = 58,
+        UnloadDelay1Maybe = 59,
         _60 = 60,
         _61 = 61,
         _62 = 62,
@@ -102,29 +102,29 @@ public:
     u8 TEMP[0x13F];
     sead::FixedSafeString<64> mActorName;
 };
-KSYS_CHECK_SIZE_NX150(ActorData, 0x1A0);
+KSYS_CHECK_SIZE_NX150(PreActorInfo, 0x1A0);
 
-class PlacementActors {
+class PreActorMgr {
 public:
-    u32 getNumStaticObjs() const;
-    Object* getStaticObj_2(s32 idx) const;
+    u32 getNumStaticPreActors() const;
+    PreActor* getStaticPreActor_2(s32 idx) const;
     bool sub_7100D524B4() const;
-    void x_9();
-    Object* resetGroup(int group_idx);
-    int getNumObjs(int group_idx) const;
-    Object* getObj(int group_idx, int object_idx);
-    Object* getStaticObj_0(int object_idx);
+    void processHandedBackPreActors();
+    PreActor* resetGroup(int group_idx);
+    int getNumPreActors(int group_idx) const;
+    PreActor* getPreActor(int group_idx, int object_idx);
+    PreActor* getStaticPreActor_0(int object_idx);
     u32 allocGroupForDynamicMap(PlacementMap* pmap);
 
     u8 _0[0x28 - 0x0];
     sead::ReadWriteLock mLock;
     PlacementAreaMgr* mStruct1;
     u8 _e8[0x538 - 0xe8];
-    sead::SafeArray<ActorData, 6000> mActorData;
+    sead::SafeArray<PreActorInfo, 6000> mPreActorInfos;
     u8 _261b38[0x2a8058 - 0x261b38];
-    u32 mActorDataMapSize;
+    u32 mPreActorInfoMapSize;
     u8 _2a805c[0x2a80d0 - 0x2a805c];
 };
-KSYS_CHECK_SIZE_NX150(PlacementActors, 0x2A80D0);
+KSYS_CHECK_SIZE_NX150(PreActorMgr, 0x2A80D0);
 
 }  // namespace ksys::map

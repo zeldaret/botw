@@ -1,11 +1,11 @@
-#include "KingSystem/Map/mapObject.h"
+#include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Graphics/gfxForestRenderer.h"
-#include "KingSystem/Map/mapObjectLink.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
+#include "KingSystem/Map/mapPreActorLink.h"
 #include "KingSystem/System/StagePreActorCache.h"
 #include "KingSystem/Terrain/teraSystem.h"
 #include "KingSystem/Utils/Debug.h"
@@ -13,7 +13,7 @@
 namespace ksys::map {
 
 // NON_MATCHING
-Object::Object() {
+PreActor::PreActor() {
     mHardModeFlags.makeAllZero();
     _b = 0xFF;
     _18 = nullptr;
@@ -22,14 +22,14 @@ Object::Object() {
     mLinkData = nullptr;
 }
 
-Object::~Object() {
+PreActor::~PreActor() {
     if (mLinkData != nullptr) {
         mLinkData->release(this, true);
         mLinkData = nullptr;
     }
 }
 
-void Object::free() {
+void PreActor::free() {
     mId = 0;
     _10 = nullptr;
     _18 = nullptr;
@@ -51,8 +51,8 @@ void Object::free() {
 }
 
 // NON_MATCHING
-void Object::initData(MubinIter* iter, u8 idx, u32 actor_data_idx, ActorData* data) {
-    mActorDataIdx = 0xFFFF;
+void PreActor::initData(MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data) {
+    mPreActorInfoIdx = 0xFFFF;
     mFlags0.makeAllZero();
     mRevivalGameDataFlagHash = gdt::InvalidHandle;
     mId = 0;
@@ -88,21 +88,21 @@ void Object::initData(MubinIter* iter, u8 idx, u32 actor_data_idx, ActorData* da
     _18 = nullptr;
     _20 = nullptr;
     mStaticCompoundActorId = -1;
-    mActorDataIdx = actor_data_idx;
+    mPreActorInfoIdx = actor_data_idx;
     mProc = nullptr;
     mLinkData = nullptr;
     mActorFlags8 = data->mActorFlags8;
 
     auto* fr = StagePreActorCache::instance()->getForestRenderer();
     if (fr != nullptr) {
-        if (fr->x_7(mTranslate) != -1) {
+        if (fr->findTreeIdxByPos(mTranslate) != -1) {
             mFlags0.set(Flag0::_10);
         }
     }
     initRevivalGameDataFlagAndMiscFlags(data, false);
 }
 
-act::BaseProc* Object::tryGetProc(bool force) {
+act::BaseProc* PreActor::tryGetProc(bool force) {
     auto* bpm = act::BaseProcMgr::instance();
     if (bpm == nullptr || !bpm->isHighPriorityThread())
         return nullptr;
@@ -120,12 +120,12 @@ act::BaseProc* Object::tryGetProc(bool force) {
     return mProc;
 }
 
-act::Actor* Object::tryGetActor(bool force) {
+act::Actor* PreActor::tryGetActor(bool force) {
     auto* proc = tryGetProc(force);
     return sead::DynamicCast<act::Actor>(proc);
 }
 
-bool Object::getActorWithAccessor(act::BaseProcAccessor& accessor) {
+bool PreActor::getActorWithAccessor(act::BaseProcAccessor& accessor) {
     act::BaseProcMgr* instance = act::BaseProcMgr::instance();
 
     if (instance == nullptr || !instance->isHighPriorityThread() || mProc == nullptr)
@@ -137,11 +137,11 @@ bool Object::getActorWithAccessor(act::BaseProcAccessor& accessor) {
     return accessor.acquire(nullptr);
 }
 
-act::Actor* Object::getActor() {
+act::Actor* PreActor::getActor() {
     return sead::DynamicCast<act::Actor>(mProc);
 }
 
-void Object::registerBaseProc(act::BaseProc* proc) {
+void PreActor::registerBaseProc(act::BaseProc* proc) {
     static const char* sActorStateStrings[4] = {"Init", "Calc", "Sleep", "Delete"};
 
     if (mProc != nullptr && mProc != proc) {
@@ -159,66 +159,66 @@ void Object::registerBaseProc(act::BaseProc* proc) {
     mHardModeFlags.set(HardModeFlag::ActorCreated);
 }
 
-void Object::setBaseProcDirect(act::BaseProc* proc) {
+void PreActor::setBaseProcDirect(act::BaseProc* proc) {
     mProc = proc;
 }
 
-bool Object::checkActorDataFlag(const PlacementActors* pa, ActorData::Flag flag) const {
-    return pa->mActorData[mActorDataIdx].mFlags.isOnBit(flag);
+bool PreActor::checkPreActorInfoFlag(const PreActorMgr* pa, PreActorInfo::Flag flag) const {
+    return pa->mPreActorInfos[mPreActorInfoIdx].mFlags.isOnBit(flag);
 }
 
-bool Object::isEnemyOrNpcOrActiveOrMapPassive() const {
+bool PreActor::isActiveOrNotMapPassive() const {
     if (mActorFlags8.isOn(ActorFlag8::EnemyOrNpcOrActiveOrAreaOrAirWall))
         return true;
 
-    auto pa = PlacementMgr::instance()->mPlacementActors;
+    auto pa = PlacementMgr::instance()->mPreActorMgr;
     if (pa == nullptr)
         return false;
 
-    return !checkActorDataFlag(pa, ActorData::Flag::MapPassiveOrFlag1);
+    return !checkPreActorInfoFlag(pa, PreActorInfo::Flag::MapPassiveOrPreBuildModel);
 }
 
-bool Object::isNpcOrActiveOrMapPassiveOrFlag1() const {
+bool PreActor::isMapConstPassive() const {
     auto actFlags = mActorFlags8;
-    if (isFlags8Cleared())
+    if (isNoWorkOrAnchor())
         return true;
 
-    auto pa = PlacementMgr::instance()->mPlacementActors;
+    auto pa = PlacementMgr::instance()->mPreActorMgr;
     if (pa == nullptr)
         return false;
 
-    if (checkActorDataFlag(pa, ActorData::Flag::_16) ||
+    if (checkPreActorInfoFlag(pa, PreActorInfo::Flag::_16) ||
         actFlags.isOn(ActorFlag8::EnemyOrNpcOrActiveOrAreaOrAirWall))
         return false;
 
-    return checkActorDataFlag(pa, ActorData::Flag::MapPassiveOrFlag1);
+    return checkPreActorInfoFlag(pa, PreActorInfo::Flag::MapPassiveOrPreBuildModel);
 }
 
-bool Object::isMapPassive(const PlacementActors* pa) const {
-    if (isFlags8Cleared())
+bool PreActor::isMapConstPassive(const PreActorMgr* pa) const {
+    if (isNoWorkOrAnchor())
         return true;
 
     if (pa == nullptr)
         return false;
 
-    if (checkActorDataFlag(pa, ActorData::Flag::_16) ||
+    if (checkPreActorInfoFlag(pa, PreActorInfo::Flag::_16) ||
         mActorFlags8.isOn(ActorFlag8::EnemyOrNpcOrActiveOrAreaOrAirWall))
         return false;
 
-    return checkActorDataFlag(pa, ActorData::Flag::MapPassiveOrFlag1);
+    return checkPreActorInfoFlag(pa, PreActorInfo::Flag::MapPassiveOrPreBuildModel);
 }
 
-bool Object::isEnemyOrNpc(const PlacementActors* pa) const {
-    return checkActorDataFlag(pa, ActorData::Flag::EnemyOrNpc_DisableFlashback);
+bool PreActor::isEnemyOrNpc(const PreActorMgr* pa) const {
+    return checkPreActorInfoFlag(pa, PreActorInfo::Flag::EnemyOrNpc_DisableFlashback);
 }
 
-bool Object::isFlags8Cleared() const {
+bool PreActor::isNoWorkOrAnchor() const {
     return mActorFlags8.isZero();
 }
 
-f32 Object::getDispDistance(const ActorData* data, bool get_diameter, u32 unused,
-                            bool ignore_radius) const {
-    if (data->mFlags.isOnBit(ActorData::Flag::TraverseDistReset))
+f32 PreActor::getDispDistance(const PreActorInfo* data, bool get_diameter, u32 unused,
+                              bool ignore_radius) const {
+    if (data->mFlags.isOnBit(PreActorInfo::Flag::TraverseDistReset))
         return 0.0;
 
     f32 dist = getTraverseDist(data, get_diameter, unused, ignore_radius);
@@ -230,20 +230,19 @@ f32 Object::getDispDistance(const ActorData* data, bool get_diameter, u32 unused
         return 100.0 * mult;
 }
 
-f32 Object::getDispDistance(const PlacementActors* pa, bool get_diameter,
-                            bool ignore_radius) const {
-    auto* dat = &pa->mActorData[mActorDataIdx];
+f32 PreActor::getDispDistance(const PreActorMgr* pa, bool get_diameter, bool ignore_radius) const {
+    auto* dat = &pa->mPreActorInfos[mPreActorInfoIdx];
     return getDispDistance(dat, get_diameter, 0, ignore_radius);
 }
 
-f32 Object::getDispDistance(bool get_diameter, bool ignore_radius) const {
-    auto pa = PlacementMgr::instance()->mPlacementActors;
+f32 PreActor::getDispDistance(bool get_diameter, bool ignore_radius) const {
+    auto pa = PlacementMgr::instance()->mPreActorMgr;
     return getDispDistance(pa, get_diameter, ignore_radius);
 }
 
-[[gnu::noinline]] f32 Object::getTraverseDist(const ActorData* data, bool get_diameter, u32,
-                                              bool ignore_radius) const {
-    using DFlag = ActorData::Flag;
+[[gnu::noinline]] f32 PreActor::getTraverseDist(const PreActorInfo* data, bool get_diameter, u32,
+                                                bool ignore_radius) const {
+    using DFlag = PreActorInfo::Flag;
     f32 dist = 0.0;
 
     if (mFlags.isOn(Flag::HasTraversePos) && !ignore_radius) {
@@ -268,14 +267,14 @@ f32 Object::getDispDistance(bool get_diameter, bool ignore_radius) const {
     return mTraverseDist;
 }
 
-f32 Object::getTraverseDistForLOD() const {
-    using DFlag = ActorData::Flag;
-    auto* data = &PlacementMgr::instance()->mPlacementActors->mActorData[mActorDataIdx];
+f32 PreActor::getTraverseDistForLOD() const {
+    using DFlag = PreActorInfo::Flag;
+    auto* data = &PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
     f32 dist = 0.0;
 
-    if (data->mFlags.isOnBit(ActorData::Flag::TraverseDistReset))
+    if (data->mFlags.isOnBit(PreActorInfo::Flag::TraverseDistReset))
         return 0.0;
-    if (data->mFlags.isOnBit(ActorData::Flag::TraverseDistReset))
+    if (data->mFlags.isOnBit(PreActorInfo::Flag::TraverseDistReset))
         dist = 0.0;
     else if (data->mFlags.isOnBit(DFlag::TraverseDist400) ||
              data->mFlags.isOnBit(DFlag::TraverseDist200) ||
@@ -295,53 +294,53 @@ f32 Object::getTraverseDistForLOD() const {
         return 100.0 * mult;
 }
 
-sead::Vector3f Object::getScale() const {
+sead::Vector3f PreActor::getScale() const {
     sead::Vector3f vec;
     mMubinIter.getScale(&vec);
     return vec;
 }
 
-const char* Object::getUnitConfigName() const {
+const char* PreActor::getUnitConfigName() const {
     auto* mgr = PlacementMgr::instance();
 
-    if (mgr != nullptr && mgr->mPlacementActors != nullptr)
-        return mgr->mPlacementActors->mActorData[mActorDataIdx].mActorName.cstr();
+    if (mgr != nullptr && mgr->mPreActorMgr != nullptr)
+        return mgr->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx].mActorName.cstr();
 
     return getUnitConfigNameFromByaml();
 }
 
-const char* Object::getUnitConfigNameFromByaml() const {
+const char* PreActor::getUnitConfigNameFromByaml() const {
     const char* result;
     if (!mMubinIter.tryGetParamStringByKey(&result, "UnitConfigName"))
         result = "";
     return result;
 }
 
-Object* Object::findPlacementLODLinkObject(const PlacementActors*) const {
+PreActor* PreActor::findPlacementLODLinkSource(const PreActorMgr*) const {
     if (!mLinkData)
         return nullptr;
 
-    ObjectLink* result = mLinkData->mLinksToSelf.findLinkWithType(MapLinkDefType::PlacementLOD);
+    PreActorLink* result = mLinkData->mLinksToSelf.findLinkWithType(MapLinkDefType::PlacementLOD);
     if (result)
         return result->other_obj;
     return nullptr;
 }
 
-Object* Object::findPlacementLODLinkObject_0(const PlacementActors*) const {
+PreActor* PreActor::findPlacementLODLinkSource_0(const PreActorMgr*) const {
     if (!mLinkData)
         return nullptr;
 
-    ObjectLink* result = mLinkData->mLinksToSelf.findLinkWithType_0(MapLinkDefType::PlacementLOD);
+    PreActorLink* result = mLinkData->mLinksToSelf.findLinkWithType_0(MapLinkDefType::PlacementLOD);
     if (result)
         return result->other_obj;
     return nullptr;
 }
 
-const char* Object::getHashIdStringDebug() const {
+const char* PreActor::getHashIdStringDebug() const {
     return getHashIdStringDebug_0();
 }
 
-const char* Object::getHashIdStringDebug_0() const {
+const char* PreActor::getHashIdStringDebug_0() const {
     act::ActorDebug::HashUnused t;
     const char* terminator;
 
@@ -352,7 +351,7 @@ const char* Object::getHashIdStringDebug_0() const {
     return terminator;
 }
 
-void Object::unlinkProc(bool force) {
+void PreActor::unlinkProc(bool force) {
     bool set = false;
     auto flag = Flag0::ResetOnUnlinkFailed;
 
@@ -364,8 +363,8 @@ void Object::unlinkProc(bool force) {
 
     if (force || mFlags0.isOn(Flag0::ActorCreated))
         set = true;
-    else if (checkActorDataFlag(PlacementMgr::instance()->mPlacementActors,
-                                ActorData::Flag::RevivalEnable))
+    else if (checkPreActorInfoFlag(PlacementMgr::instance()->mPreActorMgr,
+                                   PreActorInfo::Flag::RevivalEnable))
         set = isRevivalGameDataFlagOn();
 
     if (set)
@@ -375,44 +374,45 @@ void Object::unlinkProc(bool force) {
     mProc = nullptr;
 }
 
-bool Object::checkRevivalFlag(ActorData::Flag bit) const {
-    if (bit == ActorData::Flag::RevivalEnable || bit == ActorData::Flag::RevivalForUsed ||
-        bit == ActorData::Flag::RevivalForDrop) {
-        if (getActorData().mFlags.isOffBit(bit))
+bool PreActor::checkRevivalFlag(PreActorInfo::Flag bit) const {
+    if (bit == PreActorInfo::Flag::RevivalEnable || bit == PreActorInfo::Flag::RevivalForUsed ||
+        bit == PreActorInfo::Flag::RevivalForDrop) {
+        if (getPreActorInfo().mFlags.isOffBit(bit))
             return false;
         return isRevivalGameDataFlagOn();
     }
     return false;
 }
 
-bool Object::isRevivalGameDataFlagOn() const {
+bool PreActor::isRevivalGameDataFlagOn() const {
     bool x = false;
     gdt::Manager::instance()->getBool(mRevivalGameDataFlagHash, &x, true);
     return x;
 }
 
-void Object::setRevivalFlagValueIf(ActorData::Flag bit, bool value) {
-    if (bit == ActorData::Flag::RevivalEnable || bit == ActorData::Flag::RevivalForUsed ||
-        bit == ActorData::Flag::RevivalForDrop) {
-        if (getActorData().mFlags.isOnBit(bit)) {
+void PreActor::setRevivalFlagValueIf(PreActorInfo::Flag bit, bool value) {
+    if (bit == PreActorInfo::Flag::RevivalEnable || bit == PreActorInfo::Flag::RevivalForUsed ||
+        bit == PreActorInfo::Flag::RevivalForDrop) {
+        if (getPreActorInfo().mFlags.isOnBit(bit)) {
             setRevivalFlagValue(value);
         }
     }
 }
 
-void Object::setRevivalFlagValue(bool value) {
+void PreActor::setRevivalFlagValue(bool value) {
     gdt::Manager::instance()->setBoolNoCheck(value, mRevivalGameDataFlagHash);
 }
 
 // NON_MATCHING
-bool Object::x_18() const {
+bool PreActor::x_18() const {
     act::InfoData::InvalidLifeConditions info;
     const char* s;
     auto* id = act::InfoData::instance();
 
-    if (PlacementMgr::instance() != nullptr &&
-        PlacementMgr::instance()->mPlacementActors != nullptr)
-        s = PlacementMgr::instance()->mPlacementActors->mActorData[mActorDataIdx].mActorName.cstr();
+    if (PlacementMgr::instance() != nullptr && PlacementMgr::instance()->mPreActorMgr != nullptr)
+        s = PlacementMgr::instance()
+                ->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx]
+                .mActorName.cstr();
     else
         s = getUnitConfigNameFromByaml();
     id->getInvalidLifeConditions(s, info);
@@ -421,12 +421,12 @@ bool Object::x_18() const {
     return !id->sub_7100D30DF8(info, temp);
 }
 
-bool Object::setupTargetLinks(Object* src, ObjectLink* link, sead::Heap* heap) {
+bool PreActor::setupTargetLinks(PreActor* src, PreActorLink* link, sead::Heap* heap) {
     if (mNumLinksPointingToMe == 0)
         return false;
 
     if (mLinkData == nullptr) {
-        mLinkData = new (heap) ObjectLinkData();
+        mLinkData = new (heap) PreActorLinkData();
         if (mLinkData == nullptr)
             return false;
     }
@@ -436,40 +436,40 @@ bool Object::setupTargetLinks(Object* src, ObjectLink* link, sead::Heap* heap) {
             return false;
     }
 
-    return mLinkData->sub_7100D4EC40(src, link, this);
+    return mLinkData->addTargetLinkAndReadParams(src, link, this);
 }
 
-bool Object::checkCreateOrDeleteLinkObjRevival() const {
+bool PreActor::checkCreateOrDeleteLinkRevival() const {
     if (mLinkData != nullptr)
-        return mLinkData->checkCreateOrDeleteLinkObjRevival();
+        return mLinkData->checkCreateOrDeleteLinkRevival();
     return false;
 }
 
-bool Object::shouldSkipSpawn() const {
+bool PreActor::shouldSkipSpawn() const {
     if (checkTraverseFlags() || shouldSkipSpawn_(false))
         return true;
-    return checkCreateOrDeleteLinkObjRevival();
+    return checkCreateOrDeleteLinkRevival();
 }
 
-bool Object::checkTraverseFlags() const {
+bool PreActor::checkTraverseFlags() const {
     return mFlags0.isOn(Flag0::_500400);
 }
 
 // NON_MATCHING
-bool Object::x_20() const {
-    if (getActorData().mFlags.isOffBit(ActorData::Flag::RevivalEnable))
+bool PreActor::x_20() const {
+    if (getPreActorInfo().mFlags.isOffBit(PreActorInfo::Flag::RevivalEnable))
         return false;
 
     if (mFlags0.isOff(Flag0::_400400))
         return false;
 
     if (!shouldSkipSpawn_(false)) {
-        return checkCreateOrDeleteLinkObjRevival();
+        return checkCreateOrDeleteLinkRevival();
     }
     return false;
 }
 
-void Object::onBaseProcCreated(act::BaseProc* actor) {
+void PreActor::onBaseProcCreated(act::BaseProc* actor) {
     if (actor != nullptr) {
         registerBaseProc(actor);
         mFlags0.set(Flag0::ActorCreated);
@@ -478,41 +478,42 @@ void Object::onBaseProcCreated(act::BaseProc* actor) {
     }
 }
 
-void Object::spawnGenGroupActorsIfNeeded(Object* obj) {
+void PreActor::spawnGenGroupActorsIfNeeded(PreActor* obj) {
     if (mLinkData != nullptr)
-        mLinkData->sub_7100D4FB78(obj);
+        mLinkData->spawnGenGroupActors(obj);
 }
 
-void Object::setFieldATrue() {
-    if (mActorFlags8.isOn(ActorFlag8::MapPassive) || mActorFlags8.isOn(ActorFlag8::_8)) {
+void PreActor::promoteMapPassiveToActiveMaybe() {
+    if (mActorFlags8.isOn(ActorFlag8::MapPassive) ||
+        mActorFlags8.isOn(ActorFlag8::PreBuildModelMaybe)) {
         mActorFlags8.reset(ActorFlag8::MapPassive);
-        mActorFlags8.reset(ActorFlag8::_8);
+        mActorFlags8.reset(ActorFlag8::PreBuildModelMaybe);
         mActorFlags8.set(ActorFlag8::EnemyOrNpcOrActiveOrAreaOrAirWall);
     }
 }
 
-void* Object::getRails() const {
+void* PreActor::getRails() const {
     return getRails_0();
 }
 
-void* Object::getRails_0() const {
+void* PreActor::getRails_0() const {
     if (mLinkData == nullptr)
         return nullptr;
     return mLinkData->mRails;
 }
 
-bool Object::allocLinkData(sead::Heap* heap) {
-    mLinkData = new (heap) ObjectLinkData;
+bool PreActor::allocLinkData(sead::Heap* heap) {
+    mLinkData = new (heap) PreActorLinkData;
     return mLinkData != nullptr;
 }
 
-bool Object::hasGenGroup() const {
+bool PreActor::hasGenGroup() const {
     if (!mLinkData)
         return false;
     return mLinkData->mGenGroup != nullptr;
 }
 
-void Object::incrementLinkNum() {
+void PreActor::incrementLinkNum() {
     if (mNumLinksPointingToMe != 0xFF) {
         mNumLinksPointingToMe++;
         return;
@@ -533,19 +534,19 @@ void Object::incrementLinkNum() {
     printDebugMsg(this, "リンクの想定数を越えました。テストで無ければプログラマに相談", nullptr);
 }
 
-void Object::decrementLinkNum() {
+void PreActor::decrementLinkNum() {
     if (mNumLinksPointingToMe != 0)
         --mNumLinksPointingToMe;
 }
 
-sead::Vector3f Object::getRotate() const {
+sead::Vector3f PreActor::getRotate() const {
     sead::Vector3f result;
     mMubinIter.getRotate(&result);
     return result;
 }
 
 // NON_MATCHING: Vec3f copy incorrect
-void Object::getTraversePosAndLoadDistance(sead::Vector3f* traverse_pos, f32* load_dist) const {
+void PreActor::getTraversePosAndLoadDistance(sead::Vector3f* traverse_pos, f32* load_dist) const {
     if (mFlags.isOn(Flag::HasTraversePos))
         mMubinIter.tryGetFloatArrayByKey(&traverse_pos->x, "TraversePos");
     else
@@ -553,12 +554,12 @@ void Object::getTraversePosAndLoadDistance(sead::Vector3f* traverse_pos, f32* lo
     *load_dist = getLoadDistance(false);
 }
 
-void Object::getUniqueName(const char** out) const {
+void PreActor::getUniqueName(const char** out) const {
     if (mFlags.isOff(Flag::HasUniqueName) || !mMubinIter.tryGetParamStringByKey(out, "UniqueName"))
         *out = "";
 }
 
-void Object::setTranslate(const sead::Vector3f& translate) {
+void PreActor::setTranslate(const sead::Vector3f& translate) {
     mTranslate = translate;
 }
 

@@ -14,8 +14,8 @@ struct MesTransceiverId;
 }  // namespace ksys
 
 namespace ksys::map {
-class Object;
-class ObjectLinkData;
+class PreActor;
+class PreActorLinkData;
 }  // namespace ksys::map
 
 namespace ksys::res {
@@ -79,7 +79,7 @@ public:
     bool checkFlag2B() const;
 
     bool deleteLater(BaseProc::DeleteReason reason) const;
-    bool deleteEx(BaseProc::DeleteReason reason) const;
+    bool fadeoutDelete(BaseProc::DeleteReason reason) const;
     bool sleep(BaseProc::SleepWakeReason reason) const;
     bool wakeUp(BaseProc::SleepWakeReason reason) const;
     bool setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
@@ -102,8 +102,8 @@ public:
     s32 getAttackPower() const;
 
     bool checkLinkTagActivated(bool a, bool b);
-    map::ObjectLinkData* getMapObjectLinkData() const;
-    map::Object* getMapObject() const;
+    map::PreActorLinkData* getPreActorLinkData() const;
+    map::PreActor* getMapObject() const;
 
     s32 getEnemyRank() const;
 
@@ -112,7 +112,7 @@ public:
     bool checkFlag18() const;
     bool isPlayerTheConnectedParent() const;
 
-    const sead::Vector3f& getPreviousPos() const;
+    const sead::Vector3f& getAttentionPos() const;
 
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);
     void setThisActorAsChild(BaseProc* parent, bool delete_child_on_delete);

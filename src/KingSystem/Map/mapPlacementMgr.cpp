@@ -5,9 +5,9 @@
 #include "KingSystem/ActorSystem/actClusteredRenderer.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
-#include "KingSystem/Map/mapObject.h"
-#include "KingSystem/Map/mapPlacementActors.h"
 #include "KingSystem/Map/mapPlacementTree.h"
+#include "KingSystem/Map/mapPreActor.h"
+#include "KingSystem/Map/mapPreActorMgr.h"
 #include "KingSystem/System/VFR.h"
 
 namespace ksys::map {
@@ -33,10 +33,10 @@ void PlacementMgr::releaseTree() {
 void PlacementMgr::x_3() {
     auto ac = act::ActorCreator::instance();
     const auto loc = sead::makeScopedLock(ac->getCS());
-    if (mNumStaticObjs < mPlacementActors->getNumStaticObjs()) {
+    if (mNumStaticObjs < mPreActorMgr->getNumStaticPreActors()) {
         auto list = ac->getActorList();
         for (act::Actor& node : list) {
-            if (node.getMapObject() == mPlacementActors->getStaticObj_2(mNumStaticObjs)) {
+            if (node.getMapObject() == mPreActorMgr->getStaticPreActor_2(mNumStaticObjs)) {
                 node.deleteLater(act::BaseProc::DeleteReason::_0);
             }
         }
@@ -83,8 +83,8 @@ void PlacementMgr::printDebugInfo() {
 
     // Actor info:%d (loaded:%d) Instance:%d
     sead::FormatFixedSafeString<128> s1("アクタ情報:%d（ロード済み:%d) インスタンス:%d",
-                                        mPlacementActors->mActorDataMapSize, mLoadedActorCount,
-                                        mPlacementActors->getNumStaticObjs());
+                                        mPreActorMgr->mPreActorInfoMapSize, mLoadedActorCount,
+                                        mPreActorMgr->getNumStaticPreActors());
     // Traverse result pre-actor:%d actor:%d
     sead::FormatFixedSafeString<128> s2("トラバース結果  pre-actor:%d actor:%d",
                                         mTraverseResults[mTraverseResultIdx].pre_actors.size(),
@@ -106,7 +106,7 @@ void PlacementMgr::x() {
     if (mFlags.isOn(MgrFlag::_2))
         return;
 
-    mPlacementActors->x_9();
+    mPreActorMgr->processHandedBackPreActors();
     mIntTime++;
 
     f32 last_time = mTime;

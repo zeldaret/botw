@@ -29,7 +29,7 @@ class ASList;
 }  // namespace as
 
 namespace map {
-class Object;
+class PreActor;
 }  // namespace map
 
 namespace mii {
@@ -135,7 +135,7 @@ public:
 
     ai::RootAi* getRootAi() const { return mRootAi; }
     const ActorParam* getParam() const { return mActorParam; }
-    map::Object* getMapObject() const { return mMapObject; }
+    map::PreActor* getMapObject() const { return mMapObject; }
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
 
@@ -162,7 +162,7 @@ public:
     bool checkFlag(ActorFlag flag) const;
     void setFlag(ActorFlag flag);
     void setFlag(ActorFlag flag, bool on);
-    bool deleteEx(DeleteType type, DeleteReason reason, bool* ok = nullptr);
+    bool fadeoutDelete(DeleteType type, DeleteReason reason, bool* ok = nullptr);
 
     void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
                        const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
@@ -170,123 +170,123 @@ public:
 
     // FIXME: figure out return types, parameters and names
     virtual s32 getMaxLife();
-    virtual void m31();
-    virtual void m32();
-    virtual void m33();
-    virtual void m34();
-    virtual void m35();
-    virtual void m36();
+    virtual void getParentActor();
+    virtual void getParentActorConst();
+    virtual void hasCustomBoundingSphere();
+    virtual void getBoundingSphere();
+    virtual void updateImpulseInfo();
+    virtual void applyImpulse();
     virtual void getGuardableAngle();
-    virtual void m38();
-    virtual void m39();
-    virtual void m40();
-    virtual void m41();
-    virtual void m42();
-    virtual void m43();
-    virtual void m44();
-    virtual void m45();
+    virtual void getMass();
+    virtual void getSubModelNum();
+    virtual void getSubModel();
+    virtual void getPhysicsMtx();
+    virtual void onSetMtx();
+    virtual void setRigidBodiesFixed();
+    virtual void updateNavMeshCharacter();
+    virtual void getNavMeshCharacter();
     virtual void m46();
-    virtual void m47();
-    virtual void m48();
-    virtual void m49();
-    virtual void m50();
-    virtual void m51();
-    virtual void m52();
+    virtual void removeExtraPhysicsFromWorld();
+    virtual void getAttackerActor();
+    virtual void isAlreadyHitOrLinkedActorBody();
+    virtual void isStruckByLightning();
+    virtual void setIgnoreChemicalElements();
+    virtual void getChemicalPos();
     virtual void m53();
     virtual void killWithDropsAndEffects(int emit_type);
-    virtual void m55();
-    virtual void m56();
-    virtual void m57();
-    virtual void onPreFadeOutDelete();
+    virtual void receivesStasisDamage();
+    virtual void getBodyCenterPos();
+    virtual void isInStasis();
+    virtual void onPreFadeoutDelete();
     virtual void onFadeOutSleep();
-    virtual void m60();
-    virtual void m61();
+    virtual void onCancelFadeOutSleep();
+    virtual void onModelOpacityApplied();
     virtual bool shouldUnload();
-    virtual void m63();
-    virtual void initMaybe();
-    virtual void updateLodStuff();
-    virtual void m66();
-    virtual void m67();
-    virtual void m68();
-    virtual void calcMaybe();
-    virtual void m70();
-    virtual void updatePositionMaybe();
-    virtual void m72();
-    virtual void m73();
-    virtual void m74();
-    virtual void m75();
-    virtual void m76();
-    virtual void m77();
+    virtual void enterCalcSetup();
+    virtual void onEnterCalcInit();
+    virtual void takeOverFromLodActor();
+    virtual void reloadPlacementParamsForDebug();
+    virtual void onCreateModel();
+    virtual void refreshModelPoseAndAttentionBones();
+    virtual void preCalc();
+    virtual void preCalcPaused();
+    virtual void postCalc();
+    virtual void postCalcPaused();
+    virtual void postSensorCalc();
+    virtual void requestDraw();
+    virtual void frameEndCalc();
+    virtual void preCalcBegin();
+    virtual void postCalcBegin();
     virtual void afterModelMatrixUpdate();
-    virtual void m79();
-    virtual bool m80();
-    virtual void m81();
+    virtual void postCalcEnd();
+    virtual bool handleAck_();
+    virtual void handleActorMessage();
     virtual int getCalcTiming();
-    virtual void m83();
+    virtual void shouldUpdateCharacterController();
     virtual void updateMtxFromPhysics();
     virtual void setMtx();
-    virtual void m86();
+    virtual void shouldUpdateCloth();
     virtual s32* getLife();
-    virtual void m88();
-    virtual void m89();
-    virtual void m90();
-    virtual void m91();
-    virtual void m92();
-    virtual void m93(int a1, float a2);
-    virtual void m94();
+    virtual void updateAttentionPos();
+    virtual void updateLookAtPos();
+    virtual void updateGameCameraPos();
+    virtual void updateObstacleCheckPos();
+    virtual void onMaxPositionExceeded();
+    virtual void requestNoticeUIState(int a1, float a2);
+    virtual void getNoticeUIState();
     virtual void m95();
-    virtual void m96();
-    virtual Chemical* getChemicalStuff();
+    virtual void getReceivedDamage();
+    virtual Chemical* getMainChemical();
     virtual void getWeapons();
     virtual void getArmors();
-    virtual void m100();
-    virtual void m101();
+    virtual void getCarriedInfo();
+    virtual void getPartsActorList();
     virtual int getExtraHeapSize();
-    virtual void m103();
+    virtual void destroyModelsMaybe();
     int handleMessage(const Message& message) override;
     void handleAck(const MessageAck& ack) override;
     virtual void m106();
-    virtual void m107();
-    virtual void m108();
-    virtual void m109();
-    virtual void m110();
-    virtual void m111();
-    virtual void m112();
-    virtual void m113();
-    virtual void m114();
-    virtual void m115();
-    virtual void m116();
-    virtual void m117();
-    virtual void m118();
-    virtual void m119();
-    virtual void m120();
-    virtual void m121();
-    virtual void m122();
+    virtual void forceJobPushes();
+    virtual void initMaterialAnim();
+    virtual void getMaxASSlotCount();
+    virtual void getCameraAlphaHideShallow();
+    virtual void getCameraAlphaHideShallowInstant();
+    virtual void getCameraAlphaHideDeep();
+    virtual void getCameraAlphaHideDeepInstant();
+    virtual void updateAS();
+    virtual void adjustAnimPose();
+    virtual void updateASKeys();
+    virtual void forwardEventJoinRequest();
+    virtual void setStoppedByEvent();
+    virtual void getIkController();
+    virtual void playAS();
+    virtual void isASFinished();
+    virtual void getModelMtx();
     virtual void m123();
-    virtual void onPlacementObjReset();
+    virtual void onPreActorReset();
     virtual void getAtk();
-    virtual void m126();
+    virtual void getContactCollector();
     virtual IDamageManager* getDamageMgr();
-    virtual void m128();
-    virtual void m129();
-    virtual void getPlayerRideInfo();
-    virtual void getHorseOptionsMaybe();
-    virtual void m132();
-    virtual void getMotorcyclePriorityStuffMaybe();
+    virtual void getMagneComponent();
+    virtual void getIPlayer();
+    virtual void getRideInfo();
+    virtual void getRideable();
+    virtual void getRideableUnchecked();
+    virtual void getRiderLink();
     virtual void getDropData();
-    virtual void m135();
+    virtual void getDieInfo();
     virtual LifeRecoverInfo* getLifeRecoverInfo();
-    virtual void m137();
-    virtual void m138();
-    virtual void m139();
-    virtual void m140();
-    virtual void m141();
-    virtual void m142();
-    virtual void m143();
-    virtual void m144();
-    virtual void m145();
-    virtual void m146();
-    virtual void m147();
+    virtual void isAttackCalcDelegatedToParent();
+    virtual void isDamageCalcDelegatedToParent();
+    virtual void getModelOpacity();
+    virtual void isAttackActive();
+    virtual void getHeldWeapon();
+    virtual void isHeldByEnemy();
+    virtual void connectActorEditorNode();
+    virtual void disconnectActorEditorNode();
+    virtual void beforeModelMatrixUpdate();
+    virtual void calcBoneControl();
+    virtual void fixupLinkedActorArray();
 
     sead::Atomic<bool>& get68f() { return _68f; }
     float get6f0() const { return _6f0; }
@@ -341,7 +341,7 @@ protected:
     /* 0x318 */ BaseProcJobHandlerT<Actor> mJob4{this, &Actor::job4};
 
     /* 0x368 */ sead::ListNode mActiveActorListNode;
-    /* 0x378 */ sead::ListNode mActorsThatLostPlacementObjListNode;
+    /* 0x378 */ sead::ListNode mActorsThatLostPreActorListNode;
     /* 0x388 */ sead::ListNode mVillagerListNode;
 
     /* 0x398 */ sead::Matrix34f mMtx = sead::Matrix34f::ident;
@@ -353,8 +353,8 @@ protected:
     /* 0x424 */ float mDispDistanceSq;
     /* 0x428 */ float mDeleteDistanceSq = -1.0;
     /* 0x42c */ float mLoadDistance = -1.0;
-    /* 0x430 */ sead::Vector3f mPreviousPos{0, 0, 0};
-    /* 0x43c */ sead::Vector3f mPreviousPos2{0, 0, 0};
+    /* 0x430 */ sead::Vector3f mAttentionPos{0, 0, 0};
+    /* 0x43c */ sead::Vector3f mLookAtPos{0, 0, 0};
     /* 0x448 */ sead::Vector3f _448{0, 0, 0};
     /* 0x454 */ sead::Vector3f _454{0, 0, 0};
     /* 0x460 */ sead::Vector3f _460{0, 0, 0};
@@ -440,7 +440,7 @@ protected:
     /* 0x68f */ sead::Atomic<bool> _68f = false;
     /* 0x690 */ bool _690 = false;
     /* 0x691 */ bool _691 = false;
-    /* 0x694 */ sead::Atomic<int> mFadeOutDeleteType = 0;
+    /* 0x694 */ sead::Atomic<int> mFadeoutDeleteType = 0;
     /* 0x698 */ sead::Atomic<u32> mFadeOutSleepFlags;
     /* 0x6a0 */ void* _6a0 = nullptr;
     /* 0x6a8 */ Chemical* mChemical = nullptr;
@@ -478,7 +478,7 @@ protected:
 
     /* 0x7b0 */ ActorCreator* mCreator{};
     /* 0x7b8 */ sead::ListNode mCreatorActorListNode;
-    /* 0x7c8 */ map::Object* mMapObject{};
+    /* 0x7c8 */ map::PreActor* mMapObject{};
 
     /* 0x7d0 */ void* _7d0 = nullptr;
     /* 0x7d8 */ bool _7d8 = false;

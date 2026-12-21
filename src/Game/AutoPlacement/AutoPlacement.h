@@ -5,8 +5,8 @@
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadCriticalSection.h>
-#include "KingSystem/Map/mapObject.h"
-#include "KingSystem/Map/mapObjectLink.h"
+#include "KingSystem/Map/mapPreActor.h"
+#include "KingSystem/Map/mapPreActorLink.h"
 #include "KingSystem/Physics/physMaterialMask.h"
 #include "KingSystem/Utils/Types.h"
 
@@ -146,7 +146,7 @@ public:
 
 private:
     struct ObjectRef {
-        ksys::map::Object* obj;
+        ksys::map::PreActor* obj;
         void* _8;
     };
 
