@@ -98,7 +98,7 @@ void EnemyNormal::changeToTerrorNotice(TargetInfo* info) {
 }
 
 void EnemyNormal::changeToSoundNoticeState(TargetInfo* info) {
-    ksys::act::Actor* actor;
+    ksys::act::BaseProcLink* actor;
     mFlagsEN = mFlagsEN & ~0x8;
     if (!ksys::act::isPlayerProfile(info->mBaseProcLink) &&
         (actor = getEnemyOrNpcNoticedActorLinks(mActor))) {
@@ -158,14 +158,26 @@ void EnemyNormal::changeToWait() {
     changeChild("待機", &pack);  // stand-by
 }
 
-void MessageReceiverEnemyNotice::resetPayload() {
-    _58 = 0x7fffffff;
-    _5c = 0;
-    _60.set(sead::Vector3f::zero);
-
-    mBaseProcLink_38[1].reset();
-    mBaseProcLink_38[0].reset();
-    _6c = false;
+bool EnemyNormal::tryFillTargetInfoAnySource(TargetInfo* info, int type, NoticeResponse* notice) {
+    if (!fillTargetInfoForEnemyTarget(info, type, notice)) {
+        if ((notice->mFlags_8 & 2) != 0) {
+            return false;
+        }
+        auto aware = findAwarenessSourceForNoticeKind(isInNoticeState(), type, notice->_4,
+                                                      &notice->mFlags_8);
+        if (!aware) {
+            return tryGetCurrentTargetInfoByKind(info, type, notice);
+        }
+        info->mBaseProcLink = &aware->mBaseProcLink;  // 8
+        info->mPos = aware->mPos;                     // 0x88,0x8c,0x90
+        info->mMtx = aware->mMtx;                     // 0x58 (0x30)
+        if ((notice->mFlags_8 & 4)) {
+            info->mFlags |= 1;
+        } else {
+            info->mFlags &= ~1;
+        }
+    }
+    return true;
 }
 
 void EnemyNormal::changeToLost() {
@@ -303,54 +315,99 @@ int EnemyNormal::getNoticeType(int index) {
     return NoticeTypes[index];
 }
 
-// NON_MATCHING: Needs AwareDataList
-bool EnemyNormal::findAwarenessEntryInTerritory() {
+void* EnemyNormal::findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware, int* par3) {
+    ksys::awn::AwarenessSource* item;
+    while (true) {
+        if (!aware->mAwarenessSightSensor) {
+            break;
+        }
+        if (!(item = aware->mAwarenessSightSensor->mAwareDataList.findNext(par3))) {
+            break;
+        }
+        if (!isOutsideTerritory(&item->mPos, &item->mBaseProcLink, 0)) {
+            return item;
+        }
+    }
+    return nullptr;
+}
+
+bool EnemyNormal::isOutsideTerritory(sead::Vector3f* pos, ksys::act::BaseProcLink* target,
+                                     bool flag) {
+    sead::Vector3f actor_pos;
+    auto m = &mActor->getMtx();
+    actor_pos.x = m->m[0][3];
+    actor_pos.y = m->m[1][3];
+    actor_pos.z = m->m[2][3];
+
+    if ((!flag && !isInTerritory(&actor_pos, target))) {
+        return true;
+    }
+    if (target->hasProcInCalcState() && !isInTerritory(pos, target)) {
+        return true;
+    }
     return false;
 }
 
-// NON_MATCHING: Missing Awareness
 void EnemyNormal::changeToAttackReaction(TargetInfo* info) {
     mFlagsEN = mFlagsEN & ~0x8;
     int time = mTimeMin;
     if (mTimeMax - mTimeMin != 0) {
         time += (int)sead::GlobalRandom::instance()->getU32(mTimeMax - mTimeMin);
     }
-    // auto actor = mActor;
-    mAction = false;
+    auto actor = mActor;
     mTime = time;
+    mAction = false;
     mTimer_364 = 0.0;
     mBaseProcLink_50.reset();
 
     ksys::act::ai::InlineParamPack pack;
 
-    // auto aware = actor->getAwareness();
-    enlargeAwarenessRange();
-    // int* flag = 0;
-    // if (aware && aware->mFlags != 0 && (flag = aware->init())) {
-    //     *flag = *flag | 1;
-    // }
-
     pack.addVec3(info->mPos, "TargetPos", -1);
+    enlargeAwarenessRange();
+
+    u8* flag;
+    auto aware = actor->getAwarenessInstance();
+    if (aware && aware->mAwarenessSightSensor &&
+        (flag = aware->mAwarenessSightSensor->getAlertFlags())) {
+        *flag = *flag | 1;
+    }
+
     mTimer_370 = 60.0;
     changeChild("攻撃反応", &pack);  // attack reaction
     recordNoticePosAndNotifyLinkedActorsIfNearHome(info->mPos);
 }
 
-// NON_MATCHING: Missing Awareness
 void EnemyNormal::enlargeAwarenessRange() {
-    if (mActor->getAwareness()) {
-        // mActor->getAwareness()->setSensorRangeScaleAll(mEnlargeAwnRatio_s);
+    auto aware = mActor->getAwarenessInstance();
+    if (aware) {
+        aware->setSensorRangeScaleAll(*mEnlargeAwnRatio_s);
     }
 }
-// NON_MATCHING: Missing Awareness
-void EnemyNormal::resetAwarenessRange() {
-    auto aware = mActor->getAwareness();
-    if (aware) {
-        // aware->setRangeScaleAll(1);
-        //  if(aware->mFlags) {
 
-        //}
+void EnemyNormal::resetAwarenessRange() {
+    auto aware = mActor->getAwarenessInstance();
+    if (aware) {
+        aware->setSensorRangeScaleAll(1);
+        auto sensor = aware->mAwarenessSightSensor;
+        u8* flags;
+        if (sensor && (flags = sensor->getAlertFlags())) {
+            *flags = *flags & ~1;
+        }
     }
+}
+
+void MessageReceiverAttackerNotice::resetPayload() {}
+
+void MessageReceiverEnemyNotice::resetPayload() {
+    _58 = 0x7fffffff;
+    _5c = 0;
+    _60.set(sead::Vector3f::zero);
+
+    mBaseProcLink_38[1].reset();
+    mBaseProcLink_38[0].reset();
+    _6c = false;
 }
 
 }  // namespace uking::ai
+
+namespace ksys::awn {}  // namespace ksys::awn

@@ -1,7 +1,69 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include "Game/Actor/AI/aiEnemyNormal.h"
+#include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
 #include "KingSystem/Utils/Types.h"
+
+#include "checkSize.h"
+
+namespace ksys::awn {
+
+class AwareDataList;
+
+class AwarenessSensor {
+    SEAD_RTTI_BASE(AwarenessSensor)
+
+public:
+    AwarenessSensor() = default;
+    virtual ~AwarenessSensor() = default;
+
+    AwareDataList mAwareDataList;  // 8
+    u8 _28[0x50 - 0x28];
+
+    // 0x00 checkruntime
+    // 0x08 getruntime
+    // 0x10 dtor
+    // 0x18 dtorDelete
+
+    virtual bool getEffectiveParams(int* params) = 0;            // 0x20
+    virtual bool getParams(int* params) = 0;                     // 0x28
+    virtual bool setParams(int* params) = 0;                     // 0x30
+    virtual bool initExtraBuffers(int count, sead::Heap* heap);  // 0x38
+    virtual void freeExtraBuffers();                             // 0x40
+    virtual void onReset();                                      // 0x48
+    virtual bool hasPendingJobs();                               // 0x50
+    virtual bool prepareForDelete();                             // 0x58
+    virtual bool checkSource() = 0;                              // 0x60  check arguments
+    virtual bool processJobResults();                            // 0x68
+    virtual float getRange() = 0;                                // 0x70
+    virtual int calcDetectionDelay(float par1, float par2);      // 0x78
+    virtual u8* getAlertFlags();                                 // 0x80
+    virtual void clearSources();                                 // 0x88
+};
+
+class AwarenessSightSensor : public AwarenessSensor {
+    SEAD_RTTI_OVERRIDE(AwarenessSightSensor, AwarenessSensor)
+
+public:
+    AwarenessSightSensor() = default;
+    ~AwarenessSightSensor() = default;
+
+    u8 _50[0xe0 - 0x50];
+
+    u8* getAlertFlags() override;
+};
+
+KSYS_CHECK_SIZE_NX150(AwarenessSensor, 0x50);
+KSYS_CHECK_SIZE_NX150(AwarenessSightSensor, 0xe0);
+
+// AwarenessInstance 0x8
+// AwarenessSightSensor   (subclass) 0xe0
+// AwarenessHearingSensor (subclass) 0x70
+// AwarenessTerrorSensor  (subclass) 0x60
+// AwarenessWorrySensor   (subclass) 0x58
+
+}  // namespace ksys::awn
 
 namespace ksys::act {
 
@@ -15,10 +77,18 @@ public:
     void calc();
     void calc2();
 
-    u8 _8[0x334 - 0x8];
+    u8 _8[0x260 - 0x8];
+    awn::AwarenessSightSensor* mAwarenessSightSensor;  // 260
+    // awn::AwarenessHearingSensor *mAwarenessHearingSensor // 268
+    // awn::AwarenessTerrorSensor *mAwarenessTerrorSensor // 270
+    // awn::AwarenessWorrySensor *mAwarenessWorrySensor // 278
+    u8 _268[0x334 - 0x268];
     s8 _334;
     u32 _338;
+
+    void setSensorRangeScaleAll(float scale);
 };
-KSYS_CHECK_SIZE_NX150(AwarenessInstance, 0x340);
+
+KSYS_CHECK_SIZE_NX150(AwarenessInstance, 0x340);  // 832
 
 }  // namespace ksys::act

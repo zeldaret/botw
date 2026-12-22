@@ -2,11 +2,41 @@
 
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <prim/seadRuntimeTypeInfo.h>
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
+#include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
+#include "KingSystem/ActorSystem/Awareness/awnAwarenessSource.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/Utils/Thread/MessageTransceiverId.h"
+
+namespace ksys::act {
+class AwarenessInstance;
+}
+
+// NoticeResponse
+// Worked from EnemyNormal
+// Could be called something else
+struct NoticeResponse {
+    int _NoticeType_0;  // notice type (getNoticeType)
+    int _4;             // unknown (1, 2)
+    u16 mFlags_8;       // flags
+};
+
+// TargetInfo:
+// Worked from EnemyNormal::tryGetNoticedTargetInfo
+// Could be called something else or have a larger size
+struct TargetInfo {
+    ksys::act::BaseProcLink* mBaseProcLink;
+    sead::Matrix34f mMtx;
+    sead::Vector3f mPos;  // 0x38
+    u8 mFlags;
+};
 
 namespace uking::ai {
+
+class EnemyTarget;
 
 class MessageReceiverLink {
 public:
@@ -39,45 +69,27 @@ class MessageReceiverAttackerNotice : public MessageReceiverLink {
 public:
     MessageReceiverAttackerNotice() = default;
     ~MessageReceiverAttackerNotice() = default;
+    virtual void resetPayload() override;
+    ksys::act::BaseProcLink mBaseProcLink_38[2];  // 38
+    sead::Matrix34f mMtx;
 };
 
 KSYS_CHECK_SIZE_NX150(MessageReceiverLink, 0x38);
 KSYS_CHECK_SIZE_NX150(MessageReceiverEnemyNotice, 0x70);
-KSYS_CHECK_SIZE_NX150(MessageReceiverAttackerNotice, 0x38);
+KSYS_CHECK_SIZE_NX150(MessageReceiverAttackerNotice, 0x88);
 
-// TargetInfo:
-// Worked from EnemyNormal::tryGetNoticedTargetInfo
-// Could be called something else or have a larger size
-struct TargetInfo {
-    ksys::act::BaseProcLink* mBaseProcLink;
-    sead::Matrix34f mMtx;
-    sead::Vector3f mPos;  // 0x38
-    u8 flag;
-};
-
-class EnemyTarget {
-public:
-    EnemyTarget() = default;
-    ~EnemyTarget() = default;
-    int mFlags = -1;
-    int _4;
-    void* _8 = 0;
-    sead::Matrix34f mMtx_10 = sead::Matrix34f::zero;
-    sead::Vector3f _40 = sead::Vector3f::zero;
-    bool _4c = false;
-    ksys::act::BaseProcLink mBaseProcLink_50{};
-    int _60 = 0;
-    int _64;
-};
-KSYS_CHECK_SIZE_NX150(EnemyTarget, 0x68);
-
-// These arguments should probably be Enemy not Actor
 void resetEnemyTarget(ksys::act::Actor* actor);
-ksys::act::Actor* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
-void removeNoticedActorLinkFlagsFromAll(ksys::act::Actor* actor, u32 flags);
-void addNoticedActorLink(ksys::act::Actor* actor, ksys::act::BaseProcLink* base, int flag);
+
+ksys::act::BaseProcLink* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
+
+void removeNoticedActorLinkFlagsFromAll(ksys::act::BaseProcLink* actor, u32 flags);
+
+void addNoticedActorLink(ksys::act::BaseProcLink* actor, ksys::act::BaseProcLink* base, int flag);
+
 sead::Vector3f* getEnemyTargetPos(ksys::act::Actor* actor);
-ksys::act::Actor* getEnemyTargetLinkOrEmpty(ksys::act::Actor* actor);
+
+ksys::act::BaseProcLink* getEnemyTargetLinkOrEmpty(ksys::act::Actor* actor);
+
 bool isDamageReactionBlockingCombatMaybe(ksys::act::Actor* actor);
 
 class EnemyNormal : public ksys::act::ai::Ai {
@@ -95,6 +107,11 @@ public:
     float getTerritoryAreaForTarget(ksys::act::BaseProcLink* target);
     void updateTimersAndFlags();
     void clearOutsideTerritoryFlagMaybe();
+    bool tryFillTargetInfoAnySource(TargetInfo* info, int type, NoticeResponse* notice);
+    bool fillTargetInfoForEnemyTarget(TargetInfo* info, int type, NoticeResponse* notice);
+    ksys::awn::AwarenessSource* findAwarenessSourceForNoticeKind(bool state, int type, int _4,
+                                                                 u16* flags);
+    bool tryGetCurrentTargetInfoByKind(TargetInfo* info, int type, NoticeResponse* notice);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
@@ -158,9 +175,10 @@ public:
     virtual void updateNoticedSoundSource();        // 43
     virtual bool isValidSoundPos();                 // 44
                                                     // 45
-    virtual bool isOutsideTerritory(sead::Vector3f* pos, ksys::act::Actor* actor, bool flag);
-    virtual void isInTerritory();                             // 46
-    virtual bool findAwarenessEntryInTerritory();             // 47
+    virtual bool isOutsideTerritory(sead::Vector3f* pos, ksys::act::BaseProcLink* link, bool flag);
+    virtual bool isInTerritory(sead::Vector3f* pos, ksys::act::BaseProcLink* link);  // 46
+                                                                                     // 47
+    virtual void* findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware, int* par);
     virtual void getTerritoryCenterPos(sead::Vector3f& pos);  // 48
     virtual void getNoticeResponse();                         // 49
     virtual void getNoticeResponseOnChidEnd();                // 50
@@ -249,7 +267,7 @@ protected:
     int _1f8;                                           // 1f8
     int _1fc;                                           // 1fc
     MessageReceiverAttackerNotice mRecvAttackerNotice;  // 200
-    u8 pad_238[288];                                    // 238
+    u8 pad_288[208];                                    // 288
     float mSoundLostTimer_358;                          // 358
     float mSoundLostTimer_35c;                          // 35c
     float _360;                                         // 360
@@ -265,5 +283,22 @@ protected:
 };
 
 KSYS_CHECK_SIZE_NX150(EnemyNormal, 0x3d0);
+
+class EnemyTarget {
+public:
+    EnemyTarget() = default;
+    ~EnemyTarget() = default;
+
+    int mFlags = -1;
+    int _4;
+    void* _8 = 0;
+    sead::Matrix34f mMtx_10 = sead::Matrix34f::zero;
+    sead::Vector3f _40 = sead::Vector3f::zero;
+    bool _4c = false;
+    ksys::act::BaseProcLink mBaseProcLink_50{};
+    int _60 = 0;
+    int _64;
+};
+KSYS_CHECK_SIZE_NX150(EnemyTarget, 0x68);
 
 }  // namespace uking::ai

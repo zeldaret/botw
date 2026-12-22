@@ -9,6 +9,7 @@
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadAtomic.h>
 #include <xlink2/xlink2Handle.h>
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
 #include "KingSystem/ActorSystem/actActorEditorNode.h"
 #include "KingSystem/ActorSystem/actBaseProc.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
@@ -67,6 +68,7 @@ class ActorCreator;
 class ActorParam;
 class Attention;
 class Awareness;
+class AwarenessInstance;
 class BaseProcLink;
 class BoneControl;
 class Chemical;
@@ -157,7 +159,7 @@ public:
         return sead::Mathf::sqrt(sead::Mathf::clampMin(mDeleteDistanceSq, 0.0f));
     }
 
-    inline Awareness* getAwareness() const { return mAwareness; }
+    inline AwarenessInstance* getAwarenessInstance() const { return mAwarenessInstance; }
     inline LodState* getLodState() const { return mLodState; }
     void getHomePos(sead::Vector3f& pos);
     void setDeleteDistance(f32 distance) { mDeleteDistanceSq = sead::Mathf::square(distance); }
@@ -402,8 +404,8 @@ protected:
     /* 0x528 */ PhysicsUserTag mPhysicsUserTag{this};
     /* 0x540 */ sead::Atomic<bool> _540 = false;
 
-    /* 0x548 */ void* _548 = nullptr;
-    /* 0x550 */ Awareness* mAwareness = nullptr;
+    /* 0x548 */ void* _548 = nullptr;  // AwarenessSourceHolder
+    /* 0x550 */ AwarenessInstance* mAwarenessInstance = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;
     /* 0x568 */ xlink::XLink* mXLink = nullptr;

@@ -5,6 +5,8 @@ target_sources(uking PRIVATE
     Attention/actAttention.cpp
     Attention/actAttention.h
 
+    Awareness/awnAwareDataList.cpp
+    Awareness/awnAwareDataList.h
     Awareness/actAwareness.cpp
     Awareness/actAwareness.h
     Awareness/actAwarenessDefs.cpp
@@ -13,6 +15,10 @@ target_sources(uking PRIVATE
     Awareness/actAwarenessInstance.h
     Awareness/actAwarenessMiscUtils.cpp
     Awareness/actAwarenessMiscUtils.h
+    Awareness/awnAwarenessSource.h
+    Awareness/awnAwarenessSource.cpp
+    Awareness/awnAwarenessSourceHolder.h
+    Awareness/awnAwarenessSourceHolder.cpp
 
 
     Profiles/actRopeBase.cpp
