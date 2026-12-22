@@ -107,6 +107,8 @@ give the target's code and why the new one does: which construct differs in the 
 why later passes do not bring them back together, and how that becomes the instructions that differed, etc.
 Trace it with the LLVM IR pass dumps.
 
+When multiple forms match, keep the most readable form according to modern coding guidelines.
+
 
 ## Finish
 
