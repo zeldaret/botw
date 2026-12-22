@@ -57,5 +57,11 @@ tools/listsym-old
 tools/decompme
 tools/decompme-old
 tools/progress
+tools/irdump
+
+# Symlinked dirs for different harnesses
+.claude
+.github/skills
+
 
 docs/build
