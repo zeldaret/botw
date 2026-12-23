@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionStopBase.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 #include "KingSystem/System/Timer.h"
 
 namespace uking::action {

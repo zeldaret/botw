@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 #include "KingSystem/Game/Area/Action/actionAreaObserveActorBase.h"
 
 namespace ksys::game {

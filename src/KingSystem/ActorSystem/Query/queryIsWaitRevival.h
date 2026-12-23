@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiQuery.h"
+#include "KingSystem/ActorSystem/actQuery.h"
 
 namespace ksys::act::ai {
 

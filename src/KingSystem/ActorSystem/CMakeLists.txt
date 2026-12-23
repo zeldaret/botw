@@ -89,6 +89,8 @@ target_sources(uking PRIVATE
     GeneralParamList/actGParamListObjectZora.h
     GeneralParamList/actGParamListTraits.h
     
+    actAction.cpp
+    actAction.h
     actActor.cpp
     actActor.h
     actActorCapture.cpp
@@ -107,14 +109,10 @@ target_sources(uking PRIVATE
     actActorParamMgr.h
     actActorTemplate.cpp
     actActorTemplate.h
-    actAiAction.cpp
-    actAiAction.h
+    actAi.cpp
+    actAi.h
     actAiActionBase.cpp
     actAiActionBase.h
-    actAiAi.cpp
-    actAiAi.h
-    actAiBehavior.cpp
-    actAiBehavior.h
     actAiClassDef.cpp
     actAiClassDef.h
     actAiInlineParam.h
@@ -122,10 +120,6 @@ target_sources(uking PRIVATE
     actAiParam.h
     actAIProgram.cpp
     actAIProgram.h
-    actAiQuery.cpp
-    actAiQuery.h
-    actAiQuerys.cpp
-    actAiQuerys.h
     actAISchedule.cpp
     actAISchedule.h
     actAnimInfo.cpp
@@ -150,6 +144,8 @@ target_sources(uking PRIVATE
     actAttPos.h
     actAwarenessResource.cpp
     actAwarenessResource.h
+    actBehavior.cpp
+    actBehavior.h
     actBoneControl.cpp
     actBoneControl.h
     actChemical.cpp
@@ -205,6 +201,10 @@ target_sources(uking PRIVATE
     actPreActorLinkGroup.h
     actPreActorMgr.cpp
     actPreActorMgr.h
+    actQuery.cpp
+    actQuery.h
+    actQuerys.cpp
+    actQuerys.h
     actRagdollBlendWeight.cpp
     actRagdollBlendWeight.h
     actRagdollConfigList.cpp

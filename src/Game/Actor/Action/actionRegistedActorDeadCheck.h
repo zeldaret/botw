@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionRegistedActorAllDeadCheckBase.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace uking::action {
 

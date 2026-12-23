@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actAi.h"
 #include "KingSystem/Game/Fauna/AI/aiDefWanderAI.h"
 
 namespace uking::ai {

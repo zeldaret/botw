@@ -165,8 +165,8 @@
 #include "KingSystem/ActorSystem/Query/queryCheckJustBeforeEventCancel.h"
 #include "KingSystem/ActorSystem/Query/queryDummyQuery.h"
 #include "KingSystem/ActorSystem/Query/queryIsWaitRevival.h"
-#include "KingSystem/ActorSystem/actAiQuery.h"
-#include "KingSystem/ActorSystem/actAiQuerys.h"
+#include "KingSystem/ActorSystem/actQuery.h"
+#include "KingSystem/ActorSystem/actQuerys.h"
 
 namespace uking {
 

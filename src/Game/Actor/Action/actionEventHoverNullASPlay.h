@@ -2,8 +2,8 @@
 
 #include "Game/Actor/Action/actionEventNullASPlay.h"
 #include "Game/Actor/actTemporaryCharacterStateChanger.h"
+#include "KingSystem/ActorSystem/actAction.h"
 #include "KingSystem/ActorSystem/actActor.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 

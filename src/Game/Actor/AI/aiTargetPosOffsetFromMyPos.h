@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/AI/aiOffsetTargetPos.h"
-#include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actAi.h"
 
 namespace uking::ai {
 
