@@ -183,7 +183,24 @@ STRIP_FROM_PATH        = ../
 # specify the list of include paths that are normally passed to the compiler
 # using the -I flag.
 
-STRIP_FROM_INC_PATH    = src/ lib/NintendoSDK/include/ lib/sead/include/ lib/agl/include/ lib/aal/include/ lib/gsys/include/ lib/EventFlow/include/ lib/xlink2/include/ lib/hkStubs/
+STRIP_FROM_INC_PATH    = ../src/ \
+                         ../lib/NintendoSDK/include/ \
+                         ../lib/nnsdk/include/ \
+                         ../lib/nnsdk/lib/gfx/include/ \
+                         ../lib/nnsdk/lib/nvn/include/ \
+                         ../lib/nnware/lib/atk/include/ \
+                         ../lib/nnware/lib/font/include/ \
+                         ../lib/nnware/lib/g3d/include/ \
+                         ../lib/nnware/lib/ui2d/include/ \
+                         ../lib/nnware/lib/vfx/include/ \
+                         ../lib/sead/include/ \
+                         ../lib/agl/include/ \
+                         ../lib/al/ \
+                         ../lib/aal/include/ \
+                         ../lib/gsys/include/ \
+                         ../lib/EventFlow/include/ \
+                         ../lib/xlink2/include/ \
+                         ../lib/hkStubs/
 
 # If the SHORT_NAMES tag is set to YES, doxygen will generate much shorter (but
 # less readable) file names. This can be useful is your file systems doesn't
