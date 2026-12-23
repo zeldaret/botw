@@ -14,7 +14,8 @@ bool EventHoverNullASPlay::init_(sead::Heap* heap) {
 void EventHoverNullASPlay::enter_(ksys::act::ai::InlineParamPack* params) {
     EventNullASPlayBase::enter_(params);
 
-    mCCAccessor.changeMotionType(mActor->getCharacterController(), ksys::act::MotionType::Hover);
+    mCharacterStateChanger.changeCharacterState(mActor->getCharacterController(),
+                                                ksys::phys::CharacterController::State::FreeMoving);
 }
 
 void EventHoverNullASPlay::leave_() {

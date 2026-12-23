@@ -28,8 +28,6 @@ target_sources(uking PRIVATE
     actActorCreator.h
     actActorEditorNode.cpp
     actActorEditorNode.h
-    actActorHeapUtil.cpp
-    actActorHeapUtil.h
     actActorLimiter.cpp
     actActorLimiter.h
     actActorLinkConstDataAccess.cpp
@@ -87,7 +85,6 @@ target_sources(uking PRIVATE
     actBaseProcMap.h
     actBaseProcMgr.cpp
     actBaseProcMgr.h
-    actCCAccessor.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
     actDebug.cpp
