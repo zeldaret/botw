@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBindAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Action/actionBindAction.h"
 
 namespace uking::action {
 
-class BindParentAction : public BindAction {
-    SEAD_RTTI_OVERRIDE(BindParentAction, BindAction)
+class BindParentAction : public ksys::game::BindAction {
+    SEAD_RTTI_OVERRIDE(BindParentAction, ksys::game::BindAction)
 public:
     explicit BindParentAction(const InitArg& arg);
     ~BindParentAction() override;

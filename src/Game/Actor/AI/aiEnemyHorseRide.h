@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Horse/AI/aiRideHorseNonPlayer.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Game/Horse/AI/aiRideHorseNonPlayer.h"
 
 namespace uking::ai {
 
-class EnemyHorseRide : public RideHorseNonPlayer {
-    SEAD_RTTI_OVERRIDE(EnemyHorseRide, RideHorseNonPlayer)
+class EnemyHorseRide : public ksys::game::RideHorseNonPlayer {
+    SEAD_RTTI_OVERRIDE(EnemyHorseRide, ksys::game::RideHorseNonPlayer)
 public:
     explicit EnemyHorseRide(const InitArg& arg);
     ~EnemyHorseRide() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Horse/Action/actionHorseEatAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseEatAction.h"
 
 namespace uking::action {
 
-class EatForSunazarashiSPC : public HorseEatAction {
-    SEAD_RTTI_OVERRIDE(EatForSunazarashiSPC, HorseEatAction)
+class EatForSunazarashiSPC : public ksys::game::HorseEatAction {
+    SEAD_RTTI_OVERRIDE(EatForSunazarashiSPC, ksys::game::HorseEatAction)
 public:
     explicit EatForSunazarashiSPC(const InitArg& arg);
     ~EatForSunazarashiSPC() override;

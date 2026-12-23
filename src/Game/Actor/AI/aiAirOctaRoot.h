@@ -1,7 +1,7 @@
 #pragma once
 
+#include "KingSystem/ActorSystem/AI/aiFork2AI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
-#include "KingSystem/ActorSystem/aiFork2AI.h"
 
 namespace uking::ai {
 

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBindAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Action/actionBindAction.h"
 
 namespace uking::action {
 
-class GiantArmorEquip : public BindAction {
-    SEAD_RTTI_OVERRIDE(GiantArmorEquip, BindAction)
+class GiantArmorEquip : public ksys::game::BindAction {
+    SEAD_RTTI_OVERRIDE(GiantArmorEquip, ksys::game::BindAction)
 public:
     explicit GiantArmorEquip(const InitArg& arg);
     ~GiantArmorEquip() override;

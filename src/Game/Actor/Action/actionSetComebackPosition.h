@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaActionBase.h"
 
 namespace uking::action {
 
-class SetComebackPosition : public AreaActionBase {
-    SEAD_RTTI_OVERRIDE(SetComebackPosition, AreaActionBase)
+class SetComebackPosition : public ksys::game::AreaActionBase {
+    SEAD_RTTI_OVERRIDE(SetComebackPosition, ksys::game::AreaActionBase)
 public:
     explicit SetComebackPosition(const InitArg& arg);
     ~SetComebackPosition() override;

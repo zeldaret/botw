@@ -1,6 +1,6 @@
 #include "Game/Actor/Query/queryIsCurrentMainFieldDungeonStage.h"
 #include <evfl/Query.h>
-#include "KingSystem/System/StageInfo.h"
+#include "KingSystem/Game/StageInfo.h"
 
 namespace uking::query {
 
@@ -10,7 +10,7 @@ IsCurrentMainFieldDungeonStage::IsCurrentMainFieldDungeonStage(const InitArg& ar
 IsCurrentMainFieldDungeonStage::~IsCurrentMainFieldDungeonStage() = default;
 
 int IsCurrentMainFieldDungeonStage::doQuery() {
-    return ksys::StageInfo::sIsMainFieldDungeon;
+    return ksys::game::StageInfo::sIsMainFieldDungeon;
 }
 
 void IsCurrentMainFieldDungeonStage::loadParams(const evfl::QueryArg& arg) {}

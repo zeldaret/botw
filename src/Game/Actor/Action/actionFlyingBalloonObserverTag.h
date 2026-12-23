@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaObserveActorAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaObserveActorAction.h"
 
 namespace uking::action {
 
-class FlyingBalloonObserverTag : public AreaObserveActorAction {
-    SEAD_RTTI_OVERRIDE(FlyingBalloonObserverTag, AreaObserveActorAction)
+class FlyingBalloonObserverTag : public ksys::game::AreaObserveActorAction {
+    SEAD_RTTI_OVERRIDE(FlyingBalloonObserverTag, ksys::game::AreaObserveActorAction)
 public:
     explicit FlyingBalloonObserverTag(const InitArg& arg);
     ~FlyingBalloonObserverTag() override;

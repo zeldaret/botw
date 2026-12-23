@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Horse/Action/actionHorseWaitAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseWaitAction.h"
 
 namespace uking::action {
 
-class HorseWaitAndLookAtNPC : public HorseWaitAction {
-    SEAD_RTTI_OVERRIDE(HorseWaitAndLookAtNPC, HorseWaitAction)
+class HorseWaitAndLookAtNPC : public ksys::game::HorseWaitAction {
+    SEAD_RTTI_OVERRIDE(HorseWaitAndLookAtNPC, ksys::game::HorseWaitAction)
 public:
     explicit HorseWaitAndLookAtNPC(const InitArg& arg);
     ~HorseWaitAndLookAtNPC() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Horse/AI/aiDefWanderAI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Game/Fauna/AI/aiDefWanderAI.h"
 
 namespace uking::ai {
 
-class PreyDefWanderAI : public DefWanderAI {
-    SEAD_RTTI_OVERRIDE(PreyDefWanderAI, DefWanderAI)
+class PreyDefWanderAI : public ksys::game::DefWanderAI {
+    SEAD_RTTI_OVERRIDE(PreyDefWanderAI, ksys::game::DefWanderAI)
 public:
     explicit PreyDefWanderAI(const InitArg& arg);
     ~PreyDefWanderAI() override;

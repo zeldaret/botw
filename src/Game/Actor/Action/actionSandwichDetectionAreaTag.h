@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaActionBase.h"
 
 namespace uking::action {
 
-class SandwichDetectionAreaTag : public AreaActionBase {
-    SEAD_RTTI_OVERRIDE(SandwichDetectionAreaTag, AreaActionBase)
+class SandwichDetectionAreaTag : public ksys::game::AreaActionBase {
+    SEAD_RTTI_OVERRIDE(SandwichDetectionAreaTag, ksys::game::AreaActionBase)
 public:
     explicit SandwichDetectionAreaTag(const InitArg& arg);
     ~SandwichDetectionAreaTag() override;

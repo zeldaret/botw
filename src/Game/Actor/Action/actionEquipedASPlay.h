@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionEquipedAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Action/actionEquipedAction.h"
 
 namespace uking::action {
 
-class EquipedASPlay : public EquipedAction {
-    SEAD_RTTI_OVERRIDE(EquipedASPlay, EquipedAction)
+class EquipedASPlay : public ksys::game::EquipedAction {
+    SEAD_RTTI_OVERRIDE(EquipedASPlay, ksys::game::EquipedAction)
 public:
     explicit EquipedASPlay(const InitArg& arg);
     ~EquipedASPlay() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionFreezedInIce.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Action/actionFreezedInIce.h"
 
 namespace uking::action {
 
-class FreezedInIceWeapon : public FreezedInIce {
-    SEAD_RTTI_OVERRIDE(FreezedInIceWeapon, FreezedInIce)
+class FreezedInIceWeapon : public ksys::game::FreezedInIce {
+    SEAD_RTTI_OVERRIDE(FreezedInIceWeapon, ksys::game::FreezedInIce)
 public:
     explicit FreezedInIceWeapon(const InitArg& arg);
     ~FreezedInIceWeapon() override;

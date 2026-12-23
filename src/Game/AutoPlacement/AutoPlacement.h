@@ -5,9 +5,9 @@
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/Game/Physics/physMaterialMask.h"
 #include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Map/mapPreActorLink.h"
-#include "KingSystem/Physics/physMaterialMask.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {

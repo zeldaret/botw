@@ -1,3 +1,8 @@
+add_subdirectory(Action)
+add_subdirectory(AI)
+add_subdirectory(Behavior)
+add_subdirectory(Query)
+
 target_sources(uking PRIVATE
     AS/ASList.h
     AS/ASList.cpp
@@ -15,10 +20,6 @@ target_sources(uking PRIVATE
     Awareness/actAwarenessMiscUtils.h
 
 
-    Profiles/actRopeBase.cpp
-    Profiles/actRopeBase.h
-    Profiles/actWeaponBase.cpp
-    Profiles/actWeaponBase.h
 
     actActor.cpp
     actActor.h
@@ -28,8 +29,6 @@ target_sources(uking PRIVATE
     actActorCreator.h
     actActorEditorNode.cpp
     actActorEditorNode.h
-    actActorLimiter.cpp
-    actActorLimiter.h
     actActorLinkConstDataAccess.cpp
     actActorLinkConstDataAccess.h
     actActorParam.cpp
@@ -91,8 +90,6 @@ target_sources(uking PRIVATE
     actDebug.h
     actDebugFinder.cpp
     actDebugFinder.h
-    actGlobalParameter.cpp
-    actGlobalParameter.h
     actIDamageManager.cpp
     actIDamageManager.h
     actInfoCommon.cpp
@@ -109,37 +106,4 @@ target_sources(uking PRIVATE
     actPhysicsUserTag.cpp
     actPhysicsUserTag.h
     actTag.h
-
-    actionDummyAction.cpp
-    actionDummyAction.h
-    aiDemoRootAI.cpp
-    aiDemoRootAI.h
-    aiDummyAi.cpp
-    aiDummyAi.h
-    aiFork2AI.cpp
-    aiFork2AI.h
-    aiFork3AI.cpp
-    aiFork3AI.h
-    aiFork4AI.cpp
-    aiFork4AI.h
-    aiFork5AI.cpp
-    aiFork5AI.h
-    aiFork6AI.cpp
-    aiFork6AI.h
-    aiForkAI.cpp
-    aiForkAI.h
-    aiRootAi.cpp
-    aiRootAi.h
-
-    behaviorDummyBehavior.cpp
-    behaviorDummyBehavior.h
-
-    queryCheckEventCancel.cpp
-    queryCheckEventCancel.h
-    queryCheckJustBeforeEventCancel.cpp
-    queryCheckJustBeforeEventCancel.h
-    queryDummyQuery.cpp
-    queryDummyQuery.h
-    queryIsWaitRevival.cpp
-    queryIsWaitRevival.h
     )

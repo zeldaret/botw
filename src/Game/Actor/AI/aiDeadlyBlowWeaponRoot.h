@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiWeaponRootAI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Game/AI/aiWeaponRootAI.h"
 
 namespace uking::ai {
 
-class DeadlyBlowWeaponRoot : public WeaponRootAI {
-    SEAD_RTTI_OVERRIDE(DeadlyBlowWeaponRoot, WeaponRootAI)
+class DeadlyBlowWeaponRoot : public ksys::game::WeaponRootAI {
+    SEAD_RTTI_OVERRIDE(DeadlyBlowWeaponRoot, ksys::game::WeaponRootAI)
 public:
     explicit DeadlyBlowWeaponRoot(const InitArg& arg);
     ~DeadlyBlowWeaponRoot() override;

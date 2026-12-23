@@ -2,14 +2,14 @@
 #include <container/seadSafeArray.h>
 #include <math/seadMathCalcCommon.h>
 #include <random/seadGlobalRandom.h>
-#include "KingSystem/ActorSystem/Profiles/actRopeBase.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actTag.h"
-#include "KingSystem/Ecosystem/ecoSystem.h"
+#include "KingSystem/Game/Ecosystem/Ecosystem.h"
+#include "KingSystem/Game/Rope/RopeBase.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
 #include "KingSystem/Map/mapPreActor.h"
@@ -501,12 +501,12 @@ bool isWolfOrBear(BaseProcLink* link) {
 
 bool isRope(Actor* actor) {
     const auto accessor = getAccessor(actor);
-    return accessor.hasProc() && accessor.isDerivedFrom<RopeBase>();
+    return accessor.hasProc() && accessor.isDerivedFrom<ksys::game::RopeBase>();
 }
 
 bool isRope(BaseProcLink* link) {
     const auto accessor = getAccessor(link);
-    return accessor.hasProc() && accessor.isDerivedFrom<RopeBase>();
+    return accessor.hasProc() && accessor.isDerivedFrom<ksys::game::RopeBase>();
 }
 
 bool isTreeOrScaffoldOrSignboard(Actor* actor) {
@@ -581,14 +581,14 @@ bool getSameGroupActorName(sead::SafeString* name, const sead::SafeString& actor
     return true;
 }
 
-bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
+bool getRandomAreaItem(sead::SafeString* item, const game::AreaItemType& type,
                        const sead::Vector3f& pos) {
-    auto* eco = eco::Ecosystem::instance();
+    auto* eco = game::Ecosystem::instance();
     if (!eco)
         return false;
 
     const int area = eco->getFieldMapArea(pos.x, pos.z);
-    eco::AreaItemSet items;
+    game::AreaItemSet items;
     eco->getAreaItems(area, type, &items);
 
     int chosen_idx = -1;
@@ -611,7 +611,7 @@ bool getRandomAreaItem(sead::SafeString* item, const eco::AreaItemType& type,
 }
 
 bool isInSatoriMountainArea(const sead::Vector3f& pos) {
-    return eco::Ecosystem::instance()->getFieldMapArea(pos.x, pos.z) == 64;
+    return game::Ecosystem::instance()->getFieldMapArea(pos.x, pos.z) == 64;
 }
 
 }  // namespace ksys::act

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaActionBase.h"
 
 namespace ksys::snd {
 
-class SoundReverbAreaTagAction : public uking::action::AreaActionBase {
-    SEAD_RTTI_OVERRIDE(SoundReverbAreaTagAction, uking::action::AreaActionBase)
+class SoundReverbAreaTagAction : public ksys::game::AreaActionBase {
+    SEAD_RTTI_OVERRIDE(SoundReverbAreaTagAction, ksys::game::AreaActionBase)
 public:
     explicit SoundReverbAreaTagAction(const InitArg& arg);
     ~SoundReverbAreaTagAction() override;

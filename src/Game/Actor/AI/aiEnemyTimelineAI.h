@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiTimelineAI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/Game/AI/aiTimelineAI.h"
 
 namespace uking::ai {
 
-class EnemyTimelineAI : public TimelineAI {
-    SEAD_RTTI_OVERRIDE(EnemyTimelineAI, TimelineAI)
+class EnemyTimelineAI : public ksys::game::TimelineAI {
+    SEAD_RTTI_OVERRIDE(EnemyTimelineAI, ksys::game::TimelineAI)
 public:
     explicit EnemyTimelineAI(const InitArg& arg);
     ~EnemyTimelineAI() override;

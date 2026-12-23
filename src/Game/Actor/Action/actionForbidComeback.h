@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaActionBase.h"
 
 namespace uking::action {
 
-class ForbidComeback : public AreaActionBase {
-    SEAD_RTTI_OVERRIDE(ForbidComeback, AreaActionBase)
+class ForbidComeback : public ksys::game::AreaActionBase {
+    SEAD_RTTI_OVERRIDE(ForbidComeback, ksys::game::AreaActionBase)
 public:
     explicit ForbidComeback(const InitArg& arg);
     ~ForbidComeback() override;

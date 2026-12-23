@@ -1,6 +1,6 @@
 #include "Game/Actor/Query/queryIsCurrentCDungeonStage.h"
 #include <evfl/Query.h>
-#include "KingSystem/System/StageInfo.h"
+#include "KingSystem/Game/StageInfo.h"
 
 namespace uking::query {
 
@@ -9,7 +9,7 @@ IsCurrentCDungeonStage::IsCurrentCDungeonStage(const InitArg& arg) : ksys::act::
 IsCurrentCDungeonStage::~IsCurrentCDungeonStage() = default;
 
 int IsCurrentCDungeonStage::doQuery() {
-    return ksys::StageInfo::sIsCDungeon;
+    return ksys::game::StageInfo::sIsCDungeon;
 }
 
 void IsCurrentCDungeonStage::loadParams(const evfl::QueryArg& arg) {}

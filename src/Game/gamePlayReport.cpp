@@ -1,11 +1,11 @@
 #include "Game/gamePlayReport.h"
 #include <math/seadVector.h>
+#include "KingSystem/Game/StageInfo.h"
 #include "KingSystem/GameData/gdtCommonFlagsUtils.h"
 #include "KingSystem/GameData/gdtManager.h"
 #include "KingSystem/GameData/gdtTriggerParam.h"
 #include "KingSystem/Quest/qstQuest.h"
 #include "KingSystem/System/ProductReporter.h"
-#include "KingSystem/System/StageInfo.h"
 
 namespace uking {
 
@@ -296,7 +296,7 @@ void PlayReport::addMapType() {
 
     add("IsHardMode"_str, ksys::gdt::getFlag_AoC_HardMode_Enabled());
 
-    const sead::SafeString& current_map = ksys::StageInfo::getCurrentMapType();
+    const sead::SafeString& current_map = ksys::game::StageInfo::getCurrentMapType();
     u32 type = 0;
 
     if (current_map == "MainField")

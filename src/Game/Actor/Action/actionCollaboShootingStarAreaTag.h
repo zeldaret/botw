@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Area/Action/actionAreaActionBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaActionBase.h"
 
 namespace uking::action {
 
-class CollaboShootingStarAreaTag : public AreaActionBase {
-    SEAD_RTTI_OVERRIDE(CollaboShootingStarAreaTag, AreaActionBase)
+class CollaboShootingStarAreaTag : public ksys::game::AreaActionBase {
+    SEAD_RTTI_OVERRIDE(CollaboShootingStarAreaTag, ksys::game::AreaActionBase)
 public:
     explicit CollaboShootingStarAreaTag(const InitArg& arg);
     ~CollaboShootingStarAreaTag() override;

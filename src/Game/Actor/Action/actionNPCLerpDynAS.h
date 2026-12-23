@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/NPC/Action/actionNPCLerpAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCLerpAction.h"
 
 namespace uking::action {
 
-class NPCLerpDynAS : public NPCLerpAction {
-    SEAD_RTTI_OVERRIDE(NPCLerpDynAS, NPCLerpAction)
+class NPCLerpDynAS : public ksys::game::NPCLerpAction {
+    SEAD_RTTI_OVERRIDE(NPCLerpDynAS, ksys::game::NPCLerpAction)
 public:
     explicit NPCLerpDynAS(const InitArg& arg);
     ~NPCLerpDynAS() override;

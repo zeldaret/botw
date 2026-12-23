@@ -77,8 +77,6 @@
 #include "Game/Actor/AI/aiBackStepAndAttack.h"
 #include "Game/Actor/AI/aiBalloonPlantNormal.h"
 #include "Game/Actor/AI/aiBarrelBomb.h"
-#include "Game/Actor/AI/aiBasicStatusRoot.h"
-#include "Game/Actor/AI/aiBattleBgmRequestFinishTag.h"
 #include "Game/Actor/AI/aiBeamExplode.h"
 #include "Game/Actor/AI/aiBeamExplodeEitherHit.h"
 #include "Game/Actor/AI/aiBeamosCarried.h"
@@ -300,7 +298,6 @@
 #include "Game/Actor/AI/aiEscapeOppositeToTargetInWater.h"
 #include "Game/Actor/AI/aiEscapeOrWaitSelect.h"
 #include "Game/Actor/AI/aiEternalPlayerTarget.h"
-#include "Game/Actor/AI/aiEventTagRootAI.h"
 #include "Game/Actor/AI/aiEventTimeRoot.h"
 #include "Game/Actor/AI/aiExceededImpulseCheck.h"
 #include "Game/Actor/AI/aiExplodeCheck.h"
@@ -682,7 +679,6 @@
 #include "Game/Actor/AI/aiOnNavFaceSelect.h"
 #include "Game/Actor/AI/aiOnRagdollSelect.h"
 #include "Game/Actor/AI/aiOneMemoryMagicBattle.h"
-#include "Game/Actor/AI/aiOptionalWeaponAI.h"
 #include "Game/Actor/AI/aiOutOfScreen.h"
 #include "Game/Actor/AI/aiPartHaveSelect.h"
 #include "Game/Actor/AI/aiPartsNoticeSelect.h"
@@ -872,7 +868,6 @@
 #include "Game/Actor/AI/aiShootingEnemyFindPlayer.h"
 #include "Game/Actor/AI/aiShootingStarRoot.h"
 #include "Game/Actor/AI/aiShutterFence.h"
-#include "Game/Actor/AI/aiSignalFlowchartRootAI.h"
 #include "Game/Actor/AI/aiSignalSendingMagneStickAcceptor.h"
 #include "Game/Actor/AI/aiSimpleASBridge.h"
 #include "Game/Actor/AI/aiSimpleEnemyNormal.h"
@@ -920,7 +915,6 @@
 #include "Game/Actor/AI/aiSleepSelect.h"
 #include "Game/Actor/AI/aiSnowBallNormal.h"
 #include "Game/Actor/AI/aiSnowOctarockBattle.h"
-#include "Game/Actor/AI/aiSoundTriggerTag.h"
 #include "Game/Actor/AI/aiSpearWeaponSelect.h"
 #include "Game/Actor/AI/aiStalEnemyBlownOff.h"
 #include "Game/Actor/AI/aiStalEnemyChasePart.h"
@@ -1073,12 +1067,10 @@
 #include "Game/Actor/AI/aiWeakPointRoot.h"
 #include "Game/Actor/AI/aiWeakStateSelecter.h"
 #include "Game/Actor/AI/aiWeaponEquipEnemyWakeUp.h"
-#include "Game/Actor/AI/aiWeaponEquipedAI.h"
 #include "Game/Actor/AI/aiWeaponHoldSelector.h"
 #include "Game/Actor/AI/aiWeaponOnetimeUse.h"
 #include "Game/Actor/AI/aiWeaponPrepareSelect.h"
 #include "Game/Actor/AI/aiWeaponRangeKindSelect.h"
-#include "Game/Actor/AI/aiWeaponRootAI.h"
 #include "Game/Actor/AI/aiWeaponSelector.h"
 #include "Game/Actor/AI/aiWeaponSubTypeSelect.h"
 #include "Game/Actor/AI/aiWeaponThrowerSelector.h"
@@ -1132,17 +1124,6 @@
 #include "Game/Actor/Camera/AI/aiCameraGameRoot.h"
 #include "Game/Actor/Camera/AI/aiCameraRoot.h"
 #include "Game/Actor/Camera/AI/aiCameraTool.h"
-#include "Game/Actor/Horse/AI/aiDefWanderAI.h"
-#include "Game/Actor/Horse/AI/aiHorseEscapeRouteRailAI.h"
-#include "Game/Actor/Horse/AI/aiHorseGoToEatAI.h"
-#include "Game/Actor/Horse/AI/aiHorseLoopTargetAndWaitAI.h"
-#include "Game/Actor/Horse/AI/aiHorseNatureSelectAI.h"
-#include "Game/Actor/Horse/AI/aiHorseRiddenAI.h"
-#include "Game/Actor/Horse/AI/aiHorseRiddenByEnemyAI.h"
-#include "Game/Actor/Horse/AI/aiHorseWanderAI.h"
-#include "Game/Actor/Horse/AI/aiRideHorseAI.h"
-#include "Game/Actor/Horse/AI/aiWildHorseDefWanderAI.h"
-#include "Game/Actor/NPC/AI/aiNPCTerrorAI.h"
 #include "Game/Actor/Player/AI/aiPlayerAttack.h"
 #include "Game/Actor/Player/AI/aiPlayerBarrierBlow.h"
 #include "Game/Actor/Player/AI/aiPlayerBeetle.h"
@@ -1163,13 +1144,32 @@
 #include "Game/Actor/Player/AI/aiPlayerSwim.h"
 #include "Game/Actor/Player/AI/aiPlayerWaterFall.h"
 #include "Game/Actor/Player/AI/aiPlayerZoraRide.h"
+#include "KingSystem/ActorSystem/AI/aiDemoRootAI.h"
+#include "KingSystem/ActorSystem/AI/aiFork2AI.h"
+#include "KingSystem/ActorSystem/AI/aiFork3AI.h"
+#include "KingSystem/ActorSystem/AI/aiFork4AI.h"
+#include "KingSystem/ActorSystem/AI/aiFork5AI.h"
+#include "KingSystem/ActorSystem/AI/aiFork6AI.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
-#include "KingSystem/ActorSystem/aiDemoRootAI.h"
-#include "KingSystem/ActorSystem/aiFork2AI.h"
-#include "KingSystem/ActorSystem/aiFork3AI.h"
-#include "KingSystem/ActorSystem/aiFork4AI.h"
-#include "KingSystem/ActorSystem/aiFork5AI.h"
-#include "KingSystem/ActorSystem/aiFork6AI.h"
+#include "KingSystem/Game/AI/aiBasicStatusRoot.h"
+#include "KingSystem/Game/AI/aiBattleBgmRequestFinishTag.h"
+#include "KingSystem/Game/AI/aiEventTagRootAI.h"
+#include "KingSystem/Game/AI/aiOptionalWeaponAI.h"
+#include "KingSystem/Game/AI/aiSignalFlowchartRootAI.h"
+#include "KingSystem/Game/AI/aiSoundTriggerTag.h"
+#include "KingSystem/Game/AI/aiWeaponEquipedAI.h"
+#include "KingSystem/Game/AI/aiWeaponRootAI.h"
+#include "KingSystem/Game/Fauna/AI/aiDefWanderAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseEscapeRouteRailAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseGoToEatAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseLoopTargetAndWaitAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseNatureSelectAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseRiddenAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseRiddenByEnemyAI.h"
+#include "KingSystem/Game/Horse/AI/aiHorseWanderAI.h"
+#include "KingSystem/Game/Horse/AI/aiRideHorseAI.h"
+#include "KingSystem/Game/Horse/AI/aiWildHorseDefWanderAI.h"
+#include "KingSystem/Game/NPC/AI/aiNPCTerrorAI.h"
 #include "KingSystem/Sound/Actor/AI/aiEnvSeEmitPointRootAI.h"
 #include "KingSystem/Sound/Actor/AI/aiSignaledSpotBgmTrigger.h"
 #include "KingSystem/Sound/Actor/AI/aiSpotBgmTrigger.h"
@@ -1216,7 +1216,7 @@ static Factory sAiFactories[] = {
     {0x086d8ca2, Factory::make<ai::EnemyShootAttackExplosives>},
     {0x087a22d5, Factory::make<ai::GroundAngleSelect>},
     {0x08a65f52, Factory::make<ai::KeeseHangOnCeil>},
-    {0x08daa8b3, Factory::make<ai::WeaponEquipedAI>},
+    {0x08daa8b3, Factory::make<ksys::game::WeaponEquipedAI>},
     {0x08ed49a2, Factory::make<ai::BeamExplodeEitherHit>},
     {0x08f3b7ea, Factory::make<ai::LynelDistanceLostCheck>},
     {0x092eec93, Factory::make<ai::AlertCreationNestOnTree>},
@@ -1307,7 +1307,7 @@ static Factory sAiFactories[] = {
     {0x19f695fb, Factory::make<ai::PracticeGuardianMiniNormal>},
     {0x19f6c13a, Factory::make<ai::Arrow>},
     {0x1a0474da, Factory::make<ai::PauseMenuPlayerRoot>},
-    {0x1a08877d, Factory::make<ai::HorseLoopTargetAndWaitAI>},
+    {0x1a08877d, Factory::make<ksys::game::HorseLoopTargetAndWaitAI>},
     {0x1a29973e, Factory::make<ai::ChmVolRateCheck>},
     {0x1a484b2c, Factory::make<ai::SiteBossSwordSeqThreeAI>},
     {0x1ab60334, Factory::make<ai::SwitchTimeLag>},
@@ -1328,7 +1328,7 @@ static Factory sAiFactories[] = {
     {0x1d526917, Factory::make<ai::WolfLinkFollowPlayerRoot>},
     {0x1d6af531, Factory::make<ai::PlayerLadder>},
     {0x1d6df7f7, Factory::make<ai::OnEnterEventModeSelect>},
-    {0x1d763d79, Factory::make<ai::HorseNatureSelectAI>},
+    {0x1d763d79, Factory::make<ksys::game::HorseNatureSelectAI>},
     {0x1dafb520, Factory::make<ai::SwarmReaction>},
     {0x1e477182, Factory::make<ai::SandwormAttackMove>},
     {0x1fa8b19c, Factory::make<ai::WeaponHoldSelector>},
@@ -1348,7 +1348,7 @@ static Factory sAiFactories[] = {
     {0x22ea4498, Factory::make<ai::PriestBossBeamExplode>},
     {0x23103496, Factory::make<ai::SunazarashiNormal>},
     {0x233e801f, Factory::make<ai::SwimEnemyNormal>},
-    {0x23833033, Factory::make<ai::RideHorseAI>},
+    {0x23833033, Factory::make<ksys::game::RideHorseAI>},
     {0x23b32a22, Factory::make<ai::GuardianMiniNoWeaponSelect>},
     {0x23da165a, Factory::make<ai::ViewWaitWithFaceView>},
     {0x246bc81a, Factory::make<ai::PlayerBeetle>},
@@ -1378,7 +1378,7 @@ static Factory sAiFactories[] = {
     {0x299246f6, Factory::make<ai::ChemicalGiantArmorRoot>},
     {0x2999dc51, Factory::make<ai::RemainsElectricBGCamera>},
     {0x29ad0899, Factory::make<ai::GuardianMiniOnNoNavMesh>},
-    {0x29b4d797, Factory::make<ai::HorseGoToEatAI>},
+    {0x29b4d797, Factory::make<ksys::game::HorseGoToEatAI>},
     {0x29df5785, Factory::make<ai::HorseRideChargeAttack>},
     {0x29e48666, Factory::make<ai::GanonShockRoot>},
     {0x29eb499d, Factory::make<ai::NPCClerkRoot>},
@@ -1485,7 +1485,7 @@ static Factory sAiFactories[] = {
     {0x414e57b5, Factory::make<ai::SwimEnemyRoam>},
     {0x415b73f2, Factory::make<ai::SunAI>},
     {0x41c23a32, Factory::make<ai::SandwormCircleMoveTarget>},
-    {0x41d1e158, Factory::make<ai::HorseRiddenAI>},
+    {0x41d1e158, Factory::make<ksys::game::HorseRiddenAI>},
     {0x420c0b8a, Factory::make<ai::SiteBossApproachRoot>},
     {0x429a2c78, Factory::make<ai::Lifted>},
     {0x42a7c944, Factory::make<ai::EnemyPursuingAttackCheck>},
@@ -1569,7 +1569,7 @@ static Factory sAiFactories[] = {
     {0x55a8f031, Factory::make<ai::SandwormRRoot>},
     {0x55e612f7, Factory::make<ai::TemperatureRandSelect>},
     {0x565e88f3, Factory::make<ai::PriestBossPhaseFourth>},
-    {0x569a6525, Factory::make<ai::BasicStatusRoot>},
+    {0x569a6525, Factory::make<ksys::game::BasicStatusRoot>},
     {0x56bf578e, Factory::make<ai::BirdDead>},
     {0x56c43349, Factory::make<ai::KorokTargetRailMove>},
     {0x57599f40, Factory::make<ai::PriestBossEyeBeamThird>},
@@ -1668,7 +1668,7 @@ static Factory sAiFactories[] = {
     {0x6b330480, Factory::make<ai::PillarCrack>},
     {0x6c8c2cb0, Factory::make<ai::SeqTwoLineReachableTargetAction>},
     {0x6cd41378, Factory::make<ai::AssassinMiddleMagicAfter>},
-    {0x6d0d0007, Factory::make<ai::WildHorseDefWanderAI>},
+    {0x6d0d0007, Factory::make<ksys::game::WildHorseDefWanderAI>},
     {0x6d17642f, Factory::make<ai::PlayerAttack>},
     {0x6d3674e6, Factory::make<ai::ChemicalStayObjectRoot>},
     {0x6d455514, Factory::make<ai::ChuchuRoot>},
@@ -1695,7 +1695,7 @@ static Factory sAiFactories[] = {
     {0x711275ee, Factory::make<ai::PriestBossNormalQuickRecover>},
     {0x713456a0, Factory::make<ai::EnemySkyArrowAttack>},
     {0x7144ee48, Factory::make<ai::EnemyPursuingBattle>},
-    {0x7164e360, Factory::make<ai::HorseEscapeRouteRailAI>},
+    {0x7164e360, Factory::make<ksys::game::HorseEscapeRouteRailAI>},
     {0x716d3b76, Factory::make<ai::GuardFrequencySelect>},
     {0x71e183e3, Factory::make<ai::PriestBossStageRotationSelector>},
     {0x720ec30e, Factory::make<ai::EnemyReturnSelect>},
@@ -1727,7 +1727,7 @@ static Factory sAiFactories[] = {
     {0x792d139c, Factory::make<ai::WaitForTargetClose>},
     {0x796b0e98, Factory::make<ai::NPCChasePlayerBlueFire>},
     {0x79b9b49c, Factory::make<ai::KakarikoKokkoTimeline>},
-    {0x7a228138, Factory::make<ai::HorseRiddenByEnemyAI>},
+    {0x7a228138, Factory::make<ksys::game::HorseRiddenByEnemyAI>},
     {0x7a298ea7, Factory::make<ai::ForestGiantChanceWait>},
     {0x7a2d60f4, Factory::make<ai::WizzrobeFindPlayer>},
     {0x7a560fc8, Factory::make<ai::OneMemoryMagicBattle>},
@@ -1769,14 +1769,14 @@ static Factory sAiFactories[] = {
     {0x81a55e23, Factory::make<ai::DuckRoot>},
     {0x825624f6, Factory::make<ai::GiantEarthReleaseAttack>},
     {0x82851707, Factory::make<ai::HangedLamp>},
-    {0x828a8f6b, Factory::make<ai::WeaponRootAI>},
+    {0x828a8f6b, Factory::make<ksys::game::WeaponRootAI>},
     {0x82ab675a, Factory::make<ai::EnemyBattle>},
     {0x83400967, Factory::make<ai::ArmorSearchKorokRoot>},
     {0x834db1e5, Factory::make<ai::StunWithDamageReaction>},
     {0x8350306c, Factory::make<ai::KokkoEscapeAI>},
     {0x83954035, Factory::make<ai::CollaborationShootingStarRoot>},
     {0x840ecf9b, Factory::make<ai::GolemNoticeWorry>},
-    {0x8420d2cd, Factory::make<ai::DefWanderAI>},
+    {0x8420d2cd, Factory::make<ksys::game::DefWanderAI>},
     {0x85015e28, Factory::make<ksys::snd::SpotBgmTrigger>},
     {0x851d52c6, Factory::make<ai::DungeonMoveTag>},
     {0x852fec32, Factory::make<ai::SiteBossReflectArrowRoot>},
@@ -1825,7 +1825,7 @@ static Factory sAiFactories[] = {
     {0x8db94031, Factory::make<ai::GroundHitSelect>},
     {0x8ded162a, Factory::make<ai::SeqAtHitAction>},
     {0x8e457d4f, Factory::make<ai::TargetActorDistanceSelect>},
-    {0x8e79d829, Factory::make<ai::HorseWanderAI>},
+    {0x8e79d829, Factory::make<ksys::game::HorseWanderAI>},
     {0x8e9053cc, Factory::make<ai::DungeonRotateTag4ElecApp>},
     {0x8e95b8ed, Factory::make<ai::GanonBeastStairState>},
     {0x8e9fda32, Factory::make<ai::EnemyRoamViewItem>},
@@ -1872,7 +1872,7 @@ static Factory sAiFactories[] = {
     {0x9709726e, Factory::make<ai::SleepBedRoot>},
     {0x972ec5eb, Factory::make<ai::BeamosCarried>},
     {0x9762fdce, Factory::make<ai::PlayerRideHorse>},
-    {0x97b99cca, Factory::make<ai::OptionalWeaponAI>},
+    {0x97b99cca, Factory::make<ksys::game::OptionalWeaponAI>},
     {0x97c7d7dd, Factory::make<ai::ViewWaitRiskAvoid>},
     {0x97e28dea, Factory::make<ai::PriestBossPhaseSecond>},
     {0x982c4ff5, Factory::make<ai::SeqIfFailAction>},
@@ -1984,7 +1984,7 @@ static Factory sAiFactories[] = {
     {0xadbfe767, Factory::make<ai::DragonItemRoot>},
     {0xae627961, Factory::make<ai::WaitAndFaceLeader>},
     {0xaec04f32, Factory::make<ai::LynelNoticeTerror>},
-    {0xaefa678f, Factory::make<ai::NPCTerrorAI>},
+    {0xaefa678f, Factory::make<ksys::game::NPCTerrorAI>},
     {0xaf5033ab, Factory::make<ai::KorokFlowerRoot>},
     {0xaf68c91b, Factory::make<ai::SeqAnimalAttack>},
     {0xaf7d90bf, Factory::make<ai::TargetTypeSelector>},
@@ -1999,7 +1999,7 @@ static Factory sAiFactories[] = {
     {0xb1d70915, Factory::make<ai::TargetPosTracking>},
     {0xb1f81e13, Factory::make<ai::PriestBossNormalMoveSelector>},
     {0xb21433ea, Factory::make<ai::PriestIronBallAttack>},
-    {0xb254eb3b, Factory::make<ai::EventTagRootAI>},
+    {0xb254eb3b, Factory::make<ksys::game::EventTagRootAI>},
     {0xb2a75482, Factory::make<ai::ForestGiantReaction>},
     {0xb2ad7723, Factory::make<ai::PreyReaction>},
     {0xb2c3a06e, Factory::make<ai::MergedDungeonPartsRoot>},
@@ -2037,7 +2037,7 @@ static Factory sAiFactories[] = {
     {0xb97ad492, Factory::make<ai::TargetPickedItem>},
     {0xb9c9946e, Factory::make<ai::EnemyRoot>},
     {0xba28751f, Factory::make<ai::WaitNearTarget>},
-    {0xba44a06b, Factory::make<ai::SoundTriggerTag>},
+    {0xba44a06b, Factory::make<ksys::game::SoundTriggerTag>},
     {0xba4b9bbb, Factory::make<ai::GolemPartsSelect>},
     {0xba85f100, Factory::make<ai::CannonBallRoot>},
     {0xba8ed57b, Factory::make<ai::WindGenerator>},
@@ -2253,7 +2253,7 @@ static Factory sAiFactories[] = {
     {0xe97748df, Factory::make<ai::TargetLastAttacker>},
     {0xe9a5817d, Factory::make<ai::LastBossThunderRoot>},
     {0xea0994f6, Factory::make<ai::TargetAngerSelect>},
-    {0xea1c70ed, Factory::make<ai::SignalFlowchartRootAI>},
+    {0xea1c70ed, Factory::make<ksys::game::SignalFlowchartRootAI>},
     {0xea7c8a41, Factory::make<ai::EnemyCutRope>},
     {0xeaa4ff4d, Factory::make<ksys::act::ai::Fork6AI>},
     {0xeaafb8eb, Factory::make<ai::GolfBallRoot>},
@@ -2286,7 +2286,7 @@ static Factory sAiFactories[] = {
     {0xf09dd115, Factory::make<ai::CameraBow>},
     {0xf0a9d7c2, Factory::make<ai::ZoraHeroRelicBattleRidePlayer>},
     {0xf0bd581b, Factory::make<ai::GolemPartRoot>},
-    {0xf0d05590, Factory::make<ai::BattleBgmRequestFinishTag>},
+    {0xf0d05590, Factory::make<ksys::game::BattleBgmRequestFinishTag>},
     {0xf0f82503, Factory::make<ai::WolfLinkReaction>},
     {0xf123e13f, Factory::make<ai::PriestBossCircleFormationShoot>},
     {0xf12963bd, Factory::make<ai::PlayerDemoRoot>},

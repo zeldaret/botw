@@ -1,0 +1,27 @@
+#pragma once
+
+#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseNavMeshMoveBase.h"
+
+namespace ksys::game {
+
+class HorseMoveToTargetAction : public HorseNavMeshMoveBase {
+    SEAD_RTTI_OVERRIDE(HorseMoveToTargetAction, HorseNavMeshMoveBase)
+public:
+    explicit HorseMoveToTargetAction(const InitArg& arg);
+
+    bool init_(sead::Heap* heap) override;
+    void enter_(ksys::act::ai::InlineParamPack* params) override;
+    void leave_() override;
+    void loadParams_() override;
+
+protected:
+    void calc_() override;
+
+    // static_param at offset 0x78
+    const bool* mIsCancelRequestedPathFirst_s{};
+    // dynamic_param at offset 0x80
+    sead::Vector3f* mTargetPos_d{};
+};
+
+}  // namespace ksys::game

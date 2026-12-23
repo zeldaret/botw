@@ -39,7 +39,6 @@
 #include "Game/Actor/Action/actionAnimalStop.h"
 #include "Game/Actor/Action/actionAnimalTurn.h"
 #include "Game/Actor/Action/actionAnimeDrivenTurn.h"
-#include "Game/Actor/Action/actionAnmArmorBindAction.h"
 #include "Game/Actor/Action/actionAnmBackMove.h"
 #include "Game/Actor/Action/actionAnmBlownOff.h"
 #include "Game/Actor/Action/actionAnmBlownOffBackward.h"
@@ -71,9 +70,6 @@
 #include "Game/Actor/Action/actionAreaFireObserve.h"
 #include "Game/Actor/Action/actionAreaLocation.h"
 #include "Game/Actor/Action/actionAreaRoot.h"
-#include "Game/Actor/Action/actionArmorBindAction.h"
-#include "Game/Actor/Action/actionArmorBindNodeAction.h"
-#include "Game/Actor/Action/actionArmorBindWithAS.h"
 #include "Game/Actor/Action/actionArrowShootHoming.h"
 #include "Game/Actor/Action/actionArrowShootMove.h"
 #include "Game/Actor/Action/actionArrowShootMoveForLargeObject.h"
@@ -155,11 +151,6 @@
 #include "Game/Actor/Action/actionBurnDamage.h"
 #include "Game/Actor/Action/actionCalcVecLengthToGameData.h"
 #include "Game/Actor/Action/actionCallOvserveActorTag.h"
-#include "Game/Actor/Action/actionCameraRotRumble.h"
-#include "Game/Actor/Action/actionCameraRumble.h"
-#include "Game/Actor/Action/actionCameraRumbleLoop.h"
-#include "Game/Actor/Action/actionCameraRumbleStop.h"
-#include "Game/Actor/Action/actionCameraRumbleStopWithDamping.h"
 #include "Game/Actor/Action/actionCameraVibrate.h"
 #include "Game/Actor/Action/actionCapturedActElectricParalyisis.h"
 #include "Game/Actor/Action/actionCapturedActFreeze.h"
@@ -225,20 +216,15 @@
 #include "Game/Actor/Action/actionDemoEnemyReset.h"
 #include "Game/Actor/Action/actionDemoFindPlayer.h"
 #include "Game/Actor/Action/actionDemoForceSetPlayerSavePosAngle.h"
-#include "Game/Actor/Action/actionDemoGetItem.h"
 #include "Game/Actor/Action/actionDemoGetItemAnimStop.h"
 #include "Game/Actor/Action/actionDemoGetWeapon.h"
 #include "Game/Actor/Action/actionDemoKokkoAngry.h"
 #include "Game/Actor/Action/actionDemoMotorcyclePutMaterials.h"
 #include "Game/Actor/Action/actionDemoNoAnimDrivenTurn.h"
-#include "Game/Actor/Action/actionDemoResetActor.h"
-#include "Game/Actor/Action/actionDemoResetBoneCtrl.h"
 #include "Game/Actor/Action/actionDemoSweep.h"
 #include "Game/Actor/Action/actionDemoTriggerToggleVisible.h"
 #include "Game/Actor/Action/actionDemoTurnToActor.h"
-#include "Game/Actor/Action/actionDemoVisibleOff.h"
 #include "Game/Actor/Action/actionDemoVisibleOn.h"
-#include "Game/Actor/Action/actionDemoVoiceTrigger.h"
 #include "Game/Actor/Action/actionDgnObjDLCSpurGearB01.h"
 #include "Game/Actor/Action/actionDgnObjDlcGondolaCreateTag.h"
 #include "Game/Actor/Action/actionDgnObj_DLC_CWRotDirSwitch.h"
@@ -279,8 +265,6 @@
 #include "Game/Actor/Action/actionDropCreateForReplace.h"
 #include "Game/Actor/Action/actionDropWeapon.h"
 #include "Game/Actor/Action/actionDrowningDeath.h"
-#include "Game/Actor/Action/actionDummyDropTable.h"
-#include "Game/Actor/Action/actionDummyTriggerAction.h"
 #include "Game/Actor/Action/actionDunegonRotateWait.h"
 #include "Game/Actor/Action/actionDungeonEntranceASPlay.h"
 #include "Game/Actor/Action/actionDungeonMove.h"
@@ -322,18 +306,14 @@
 #include "Game/Actor/Action/actionEquipDisplayCreate.h"
 #include "Game/Actor/Action/actionEquipDisplayGet.h"
 #include "Game/Actor/Action/actionEquipedASPlay.h"
-#include "Game/Actor/Action/actionEquipedAction.h"
 #include "Game/Actor/Action/actionEquipedChemicalWeapon.h"
 #include "Game/Actor/Action/actionEquipedDeadlyBlowWeapon.h"
 #include "Game/Actor/Action/actionEquipedDefaultWindWeapon.h"
-#include "Game/Actor/Action/actionEquipedOptionalWeaponAction.h"
 #include "Game/Actor/Action/actionEquipedQuiver.h"
 #include "Game/Actor/Action/actionEquipedRod.h"
-#include "Game/Actor/Action/actionEquipedWeaponChild.h"
 #include "Game/Actor/Action/actionEquipedWithScale.h"
 #include "Game/Actor/Action/actionEscape.h"
 #include "Game/Actor/Action/actionEscapeBackTurn.h"
-#include "Game/Actor/Action/actionEventAddGameDataIntAction.h"
 #include "Game/Actor/Action/actionEventAddGameDataToRupeeAction.h"
 #include "Game/Actor/Action/actionEventAppearCheckPointNum.h"
 #include "Game/Actor/Action/actionEventAppearFlyDistance.h"
@@ -457,7 +437,6 @@
 #include "Game/Actor/Action/actionFollowIgniteToSelfPos.h"
 #include "Game/Actor/Action/actionForbidComeback.h"
 #include "Game/Actor/Action/actionForbidSettingInstEventFlag.h"
-#include "Game/Actor/Action/actionForceChangeAction.h"
 #include "Game/Actor/Action/actionForceEndPlayerSlow.h"
 #include "Game/Actor/Action/actionForceGetUpFreeze.h"
 #include "Game/Actor/Action/actionForceGetUpWaterFloatFreeze.h"
@@ -633,7 +612,6 @@
 #include "Game/Actor/Action/actionFreeMoveToTargetInWataer.h"
 #include "Game/Actor/Action/actionFreeMoveToTargetWithBank.h"
 #include "Game/Actor/Action/actionFreeze.h"
-#include "Game/Actor/Action/actionFreezedInIce.h"
 #include "Game/Actor/Action/actionFreezedInIceWeapon.h"
 #include "Game/Actor/Action/actionFromCDungeonToMainField.h"
 #include "Game/Actor/Action/actionGameDataAddFloat.h"
@@ -792,7 +770,6 @@
 #include "Game/Actor/Action/actionIchigekiHeartDecrease.h"
 #include "Game/Actor/Action/actionIchigekiHeartUiClose.h"
 #include "Game/Actor/Action/actionIchigekiHeartUiOpen.h"
-#include "Game/Actor/Action/actionIdleAction.h"
 #include "Game/Actor/Action/actionIgniteGrabAndShoot.h"
 #include "Game/Actor/Action/actionIgniteThreeActorAttack.h"
 #include "Game/Actor/Action/actionIgniteToTarget.h"
@@ -824,7 +801,6 @@
 #include "Game/Actor/Action/actionKeepStandingPosture.h"
 #include "Game/Actor/Action/actionKick.h"
 #include "Game/Actor/Action/actionKillSelectActor.h"
-#include "Game/Actor/Action/actionKillUIScreenAction.h"
 #include "Game/Actor/Action/actionKokkoCreateDrop.h"
 #include "Game/Actor/Action/actionKokkoMove.h"
 #include "Game/Actor/Action/actionKokkoMoveWithJump.h"
@@ -968,7 +944,6 @@
 #include "Game/Actor/Action/actionNPCWaitFrame.h"
 #include "Game/Actor/Action/actionNPCWaitOneTimeAction.h"
 #include "Game/Actor/Action/actionNavMeshBattleWalk.h"
-#include "Game/Actor/Action/actionNavMeshConnectAction.h"
 #include "Game/Actor/Action/actionNavMeshEscape.h"
 #include "Game/Actor/Action/actionNavMeshFly.h"
 #include "Game/Actor/Action/actionNavMeshGrabLeftWalk.h"
@@ -996,7 +971,6 @@
 #include "Game/Actor/Action/actionNpcTebaFly.h"
 #include "Game/Actor/Action/actionNullASPlay.h"
 #include "Game/Actor/Action/actionObjBoardWoodTriangle01.h"
-#include "Game/Actor/Action/actionObservationPointAction.h"
 #include "Game/Actor/Action/actionOctarockBalloon.h"
 #include "Game/Actor/Action/actionOctarockBulletLExplode.h"
 #include "Game/Actor/Action/actionOctarockReloadWig.h"
@@ -1046,12 +1020,10 @@
 #include "Game/Actor/Action/actionPlayASForDemoWithSword.h"
 #include "Game/Actor/Action/actionPlayASForTimeline.h"
 #include "Game/Actor/Action/actionPlayASForTimelineWithSword.h"
-#include "Game/Actor/Action/actionPlayerActionClimb.h"
 #include "Game/Actor/Action/actionPlayerAreaInOutSendMessage.h"
 #include "Game/Actor/Action/actionPlayerBeamMove.h"
 #include "Game/Actor/Action/actionPlayerInAreaAutoEnemyForbidTag.h"
 #include "Game/Actor/Action/actionPlayerLookAtObjectNow.h"
-#include "Game/Actor/Action/actionPlayerSlippingDown.h"
 #include "Game/Actor/Action/actionPlayerStoleOpen.h"
 #include "Game/Actor/Action/actionPlayerTurnAndLookToObjectNow.h"
 #include "Game/Actor/Action/actionPlayerWarpEffectValueSetter.h"
@@ -1146,7 +1118,6 @@
 #include "Game/Actor/Action/actionSendMessage4YunBoCannon.h"
 #include "Game/Actor/Action/actionSendMessageBroadCast.h"
 #include "Game/Actor/Action/actionSendPlayerNoticeMessage.h"
-#include "Game/Actor/Action/actionSendSignalAction.h"
 #include "Game/Actor/Action/actionSendSignalForSignalFlowAct.h"
 #include "Game/Actor/Action/actionSendTargetActorRequestShareAwn.h"
 #include "Game/Actor/Action/actionSeqPunchByASEvent.h"
@@ -1208,7 +1179,6 @@
 #include "Game/Actor/Action/actionSilentKilled.h"
 #include "Game/Actor/Action/actionSimpleGrabWithAS.h"
 #include "Game/Actor/Action/actionSimpleLineBeam.h"
-#include "Game/Actor/Action/actionSimpleOpenMessageDialogAction.h"
 #include "Game/Actor/Action/actionSimpleUniqueTalk.h"
 #include "Game/Actor/Action/actionSiteBossAvoid.h"
 #include "Game/Actor/Action/actionSiteBossBowBlowOff.h"
@@ -1265,8 +1235,6 @@
 #include "Game/Actor/Action/actionSmallDamageDirectPreTargetBack.h"
 #include "Game/Actor/Action/actionSmallDamageDirectPreTargetBone.h"
 #include "Game/Actor/Action/actionSoundOcclusionTagRemainsWater.h"
-#include "Game/Actor/Action/actionSoundTrigger.h"
-#include "Game/Actor/Action/actionSoundTriggerFadeAction.h"
 #include "Game/Actor/Action/actionSpinFlyAttack.h"
 #include "Game/Actor/Action/actionSpreadToEnemy.h"
 #include "Game/Actor/Action/actionStalEnemyBlownOff.h"
@@ -1336,9 +1304,6 @@
 #include "Game/Actor/Action/actionTeleport.h"
 #include "Game/Actor/Action/actionTeleportForceApperPosition.h"
 #include "Game/Actor/Action/actionTeleportTargetFrontInAir.h"
-#include "Game/Actor/Action/actionTerrainCalcCenter.h"
-#include "Game/Actor/Action/actionTerrainHideCenter.h"
-#include "Game/Actor/Action/actionTestAction.h"
 #include "Game/Actor/Action/actionThrow.h"
 #include "Game/Actor/Action/actionThrowLeft.h"
 #include "Game/Actor/Action/actionThrowRight.h"
@@ -1371,8 +1336,6 @@
 #include "Game/Actor/Action/actionUKingEmitEffectLoopAction.h"
 #include "Game/Actor/Action/actionUnarmedAttack.h"
 #include "Game/Actor/Action/actionUnarmedLargeAttack.h"
-#include "Game/Actor/Action/actionUpdateDataByGetDemoAction.h"
-#include "Game/Actor/Action/actionUseNavMeshConnectAction.h"
 #include "Game/Actor/Action/actionVacuumedItemShootToTarget.h"
 #include "Game/Actor/Action/actionVanish.h"
 #include "Game/Actor/Action/actionViewLevelFlyMove.h"
@@ -1443,18 +1406,10 @@
 #include "Game/Actor/Action/actionWolfLinkAmiiboRegister.h"
 #include "Game/Actor/Action/actionWolfLinkAmiiboWarp.h"
 #include "Game/Actor/Action/actionWolfLinkEvent.h"
-#include "Game/Actor/Action/actionXLinkEventCreateAction.h"
 #include "Game/Actor/Action/actionXLinkEventEnable.h"
-#include "Game/Actor/Action/actionXLinkEventFadeAction.h"
-#include "Game/Actor/Action/actionXLinkEventKillAction.h"
 #include "Game/Actor/Action/actionZoraHeroRescuePlayer.h"
 #include "Game/Actor/Action/actionZoraHeroWaterFallJump.h"
 #include "Game/Actor/Action/actionZoraSurfing.h"
-#include "Game/Actor/Area/Action/actionAreaHorseSpeedLimitAction.h"
-#include "Game/Actor/Area/Action/actionAreaObserveActorAction.h"
-#include "Game/Actor/Area/Action/actionAreaOutRecreateActorAction.h"
-#include "Game/Actor/Area/Action/actionAreaRecreateActorAction.h"
-#include "Game/Actor/Area/Action/actionOwnedHorseObserveAction.h"
 #include "Game/Actor/Camera/Action/actionCameraAbyss.h"
 #include "Game/Actor/Camera/Action/actionCameraAiming.h"
 #include "Game/Actor/Camera/Action/actionCameraAiming2.h"
@@ -1502,57 +1457,6 @@
 #include "Game/Actor/Camera/Action/actionCameraWakeboard.h"
 #include "Game/Actor/Camera/Action/actionCameraWaterRemainsHowling.h"
 #include "Game/Actor/Camera/Action/actionCameraWaterfallClimb.h"
-#include "Game/Actor/Event/Action/actionEventAppearRupeeAction.h"
-#include "Game/Actor/Event/Action/actionEventAutoSaveAction.h"
-#include "Game/Actor/Event/Action/actionEventCloseMessageTipsAction.h"
-#include "Game/Actor/Event/Action/actionEventDummyAction.h"
-#include "Game/Actor/Event/Action/actionEventFlagOFFAction.h"
-#include "Game/Actor/Event/Action/actionEventFlagONAction.h"
-#include "Game/Actor/Event/Action/actionEventIncreaseFameAction.h"
-#include "Game/Actor/Event/Action/actionEventIncreaseGameDataIntAction.h"
-#include "Game/Actor/Event/Action/actionEventIncreasePorchItemAction.h"
-#include "Game/Actor/Event/Action/actionEventIncreaseRupeeAction.h"
-#include "Game/Actor/Event/Action/actionEventInitTalkAction.h"
-#include "Game/Actor/Event/Action/actionEventLoopEndAction.h"
-#include "Game/Actor/Event/Action/actionEventOffWaitRevivalAction.h"
-#include "Game/Actor/Event/Action/actionEventOnWaitRevivalAction.h"
-#include "Game/Actor/Event/Action/actionEventPlayMovieAction.h"
-#include "Game/Actor/Event/Action/actionEventPlayUiScreenAction.h"
-#include "Game/Actor/Event/Action/actionEventResetQuestAction.h"
-#include "Game/Actor/Event/Action/actionEventRollbackQuestAction.h"
-#include "Game/Actor/Event/Action/actionEventSetGameDataIntAction.h"
-#include "Game/Actor/Event/Action/actionEventSetGameDataStringAction.h"
-#include "Game/Actor/Event/Action/actionEventTalkEndAction.h"
-#include "Game/Actor/Event/Action/actionEventWaitFrameAction.h"
-#include "Game/Actor/Event/Action/actionSetQuestStepAction.h"
-#include "Game/Actor/Horse/Action/actionDefEscapeFreeMoveAction.h"
-#include "Game/Actor/Horse/Action/actionDefRandomMoveAction.h"
-#include "Game/Actor/Horse/Action/actionDefTurnAction.h"
-#include "Game/Actor/Horse/Action/actionGetOffFromHorseAction.h"
-#include "Game/Actor/Horse/Action/actionHorseEatAction.h"
-#include "Game/Actor/Horse/Action/actionHorseFallAction.h"
-#include "Game/Actor/Horse/Action/actionHorseKickBackAction.h"
-#include "Game/Actor/Horse/Action/actionHorseManeCollarSyncAction.h"
-#include "Game/Actor/Horse/Action/actionHorseManeGrabbedAction.h"
-#include "Game/Actor/Horse/Action/actionHorseMoveToTargetAction.h"
-#include "Game/Actor/Horse/Action/actionHorseRandomMoveAction.h"
-#include "Game/Actor/Horse/Action/actionHorseReinsBindAction.h"
-#include "Game/Actor/Horse/Action/actionHorseReinsDefaultAction.h"
-#include "Game/Actor/Horse/Action/actionHorseSaddleBindAction.h"
-#include "Game/Actor/Horse/Action/actionHorseSaddleDefaultAction.h"
-#include "Game/Actor/Horse/Action/actionHorseSwimAction.h"
-#include "Game/Actor/Horse/Action/actionHorseTurnAction.h"
-#include "Game/Actor/Horse/Action/actionHorseWaitAction.h"
-#include "Game/Actor/Horse/Action/actionHorseWaitForEventAction.h"
-#include "Game/Actor/Horse/Action/actionHorseWaitThrowOffAction.h"
-#include "Game/Actor/Horse/Action/actionRideHorseAction.h"
-#include "Game/Actor/Horse/Action/actionRideHorseForEventAction.h"
-#include "Game/Actor/NPC/Action/actionNPCLerpAction.h"
-#include "Game/Actor/NPC/Action/actionNPCTalkASyncAction.h"
-#include "Game/Actor/NPC/Action/actionNPCTalkNoMessageStepperAction.h"
-#include "Game/Actor/NPC/Action/actionNPCTalkToPlayerAction.h"
-#include "Game/Actor/NPC/Action/actionNPCTurnAction.h"
-#include "Game/Actor/NPC/Action/actionNPCWaitAction.h"
 #include "Game/Actor/Player/Action/actionDemoPlayerZoraRide.h"
 #include "Game/Actor/Player/Action/actionForkOnEnterDropWeaponWithSpeed.h"
 #include "Game/Actor/Player/Action/actionPlayerAnchorMove.h"
@@ -1720,14 +1624,110 @@
 #include "Game/Actor/Player/Action/actionPlayerZoraJump.h"
 #include "Game/Actor/Player/Action/actionPlayerZoraRide.h"
 #include "Game/Actor/Player/Action/actionSetPlayerDrawingSword.h"
-#include "Game/Actor/System/Action/actionEnvSetLensFlare.h"
-#include "Game/Actor/System/Action/actionSystemApplyEnvSetAction.h"
-#include "Game/Actor/System/Action/actionSystemSetWindAction.h"
+#include "KingSystem/ActorSystem/Action/actionDemoGetItem.h"
+#include "KingSystem/ActorSystem/Action/actionDemoResetActor.h"
+#include "KingSystem/ActorSystem/Action/actionDemoResetBoneCtrl.h"
+#include "KingSystem/ActorSystem/Action/actionDemoVisibleOff.h"
+#include "KingSystem/ActorSystem/Action/actionDummyAction.h"
+#include "KingSystem/ActorSystem/Action/actionDummyDropTable.h"
+#include "KingSystem/ActorSystem/Action/actionDummyTriggerAction.h"
+#include "KingSystem/ActorSystem/Action/actionForceChangeAction.h"
+#include "KingSystem/ActorSystem/Action/actionIdleAction.h"
+#include "KingSystem/ActorSystem/Action/actionSendSignalAction.h"
+#include "KingSystem/ActorSystem/Action/actionSimpleOpenMessageDialogAction.h"
+#include "KingSystem/ActorSystem/Action/actionTestAction.h"
+#include "KingSystem/ActorSystem/Action/actionUpdateDataByGetDemoAction.h"
+#include "KingSystem/ActorSystem/Action/actionXLinkEventCreateAction.h"
+#include "KingSystem/ActorSystem/Action/actionXLinkEventFadeAction.h"
+#include "KingSystem/ActorSystem/Action/actionXLinkEventKillAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
-#include "KingSystem/ActorSystem/actionDummyAction.h"
 #include "KingSystem/Effect/Actor/Action/actionEmitEffectLoopAction.h"
 #include "KingSystem/Effect/Actor/Action/actionFootStepCalcOn.h"
 #include "KingSystem/Effect/Actor/Action/actionOneTimeEffectLocaterAction.h"
+#include "KingSystem/Game/Action/actionAnmArmorBindAction.h"
+#include "KingSystem/Game/Action/actionArmorBindAction.h"
+#include "KingSystem/Game/Action/actionArmorBindNodeAction.h"
+#include "KingSystem/Game/Action/actionArmorBindWithAS.h"
+#include "KingSystem/Game/Action/actionCameraRotRumble.h"
+#include "KingSystem/Game/Action/actionCameraRumble.h"
+#include "KingSystem/Game/Action/actionCameraRumbleLoop.h"
+#include "KingSystem/Game/Action/actionCameraRumbleStop.h"
+#include "KingSystem/Game/Action/actionCameraRumbleStopWithDamping.h"
+#include "KingSystem/Game/Action/actionDemoVoiceTrigger.h"
+#include "KingSystem/Game/Action/actionEquipedAction.h"
+#include "KingSystem/Game/Action/actionEquipedOptionalWeaponAction.h"
+#include "KingSystem/Game/Action/actionEquipedWeaponChild.h"
+#include "KingSystem/Game/Action/actionEventAddGameDataIntAction.h"
+#include "KingSystem/Game/Action/actionFreezedInIce.h"
+#include "KingSystem/Game/Action/actionKillUIScreenAction.h"
+#include "KingSystem/Game/Action/actionNavMeshConnectAction.h"
+#include "KingSystem/Game/Action/actionObservationPointAction.h"
+#include "KingSystem/Game/Action/actionSoundTrigger.h"
+#include "KingSystem/Game/Action/actionSoundTriggerFadeAction.h"
+#include "KingSystem/Game/Action/actionTerrainCalcCenter.h"
+#include "KingSystem/Game/Action/actionTerrainHideCenter.h"
+#include "KingSystem/Game/Action/actionUseNavMeshConnectAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaHorseSpeedLimitAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaObserveActorAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaOutRecreateActorAction.h"
+#include "KingSystem/Game/Area/Action/actionAreaRecreateActorAction.h"
+#include "KingSystem/Game/Area/Action/actionOwnedHorseObserveAction.h"
+#include "KingSystem/Game/Event/Action/actionEventAppearRupeeAction.h"
+#include "KingSystem/Game/Event/Action/actionEventAutoSaveAction.h"
+#include "KingSystem/Game/Event/Action/actionEventCloseMessageTipsAction.h"
+#include "KingSystem/Game/Event/Action/actionEventDummyAction.h"
+#include "KingSystem/Game/Event/Action/actionEventFlagOFFAction.h"
+#include "KingSystem/Game/Event/Action/actionEventFlagONAction.h"
+#include "KingSystem/Game/Event/Action/actionEventIncreaseFameAction.h"
+#include "KingSystem/Game/Event/Action/actionEventIncreaseGameDataIntAction.h"
+#include "KingSystem/Game/Event/Action/actionEventIncreasePorchItemAction.h"
+#include "KingSystem/Game/Event/Action/actionEventIncreaseRupeeAction.h"
+#include "KingSystem/Game/Event/Action/actionEventInitTalkAction.h"
+#include "KingSystem/Game/Event/Action/actionEventLoopEndAction.h"
+#include "KingSystem/Game/Event/Action/actionEventOffWaitRevivalAction.h"
+#include "KingSystem/Game/Event/Action/actionEventOnWaitRevivalAction.h"
+#include "KingSystem/Game/Event/Action/actionEventPlayMovieAction.h"
+#include "KingSystem/Game/Event/Action/actionEventPlayUiScreenAction.h"
+#include "KingSystem/Game/Event/Action/actionEventResetQuestAction.h"
+#include "KingSystem/Game/Event/Action/actionEventRollbackQuestAction.h"
+#include "KingSystem/Game/Event/Action/actionEventSetGameDataIntAction.h"
+#include "KingSystem/Game/Event/Action/actionEventSetGameDataStringAction.h"
+#include "KingSystem/Game/Event/Action/actionEventTalkEndAction.h"
+#include "KingSystem/Game/Event/Action/actionEventWaitFrameAction.h"
+#include "KingSystem/Game/Event/Action/actionSetQuestStepAction.h"
+#include "KingSystem/Game/Fauna/Action/actionDefEscapeFreeMoveAction.h"
+#include "KingSystem/Game/Fauna/Action/actionDefRandomMoveAction.h"
+#include "KingSystem/Game/Fauna/Action/actionDefTurnAction.h"
+#include "KingSystem/Game/Horse/Action/actionGetOffFromHorseAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseEatAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseFallAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseKickBackAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseManeCollarSyncAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseManeGrabbedAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseMoveToTargetAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseRandomMoveAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseReinsBindAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseReinsDefaultAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseSaddleBindAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseSaddleDefaultAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseSwimAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseTurnAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseWaitAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseWaitForEventAction.h"
+#include "KingSystem/Game/Horse/Action/actionHorseWaitThrowOffAction.h"
+#include "KingSystem/Game/Horse/Action/actionRideHorseAction.h"
+#include "KingSystem/Game/Horse/Action/actionRideHorseForEventAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCLerpAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCTalkASyncAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCTalkNoMessageStepperAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCTalkToPlayerAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCTurnAction.h"
+#include "KingSystem/Game/NPC/Action/actionNPCWaitAction.h"
+#include "KingSystem/Game/Player/Action/actionPlayerActionClimb.h"
+#include "KingSystem/Game/Player/Action/actionPlayerSlippingDown.h"
+#include "KingSystem/Game/System/Action/actionEnvSetLensFlare.h"
+#include "KingSystem/Game/System/Action/actionSystemApplyEnvSetAction.h"
+#include "KingSystem/Game/System/Action/actionSystemSetWindAction.h"
 #include "KingSystem/Sound/Actor/Action/actionBattleDungeonBGMAction.h"
 #include "KingSystem/Sound/Actor/Action/actionCustomDuckingEndAction.h"
 #include "KingSystem/Sound/Actor/Action/actionCustomDuckingStartAction.h"
@@ -1796,7 +1796,7 @@ static Factory sActionFactories[] = {
     {0x03c34f8e, Factory::make<action::NPCMakeArtifact>},
     {0x03f24195, Factory::make<action::DownloadAlbum>},
     {0x03f688c2, Factory::make<action::ForkClothOnOffASPlay>},
-    {0x044ce1a7, Factory::make<action::SimpleOpenMessageDialogAction>},
+    {0x044ce1a7, Factory::make<ksys::act::ai::SimpleOpenMessageDialogAction>},
     {0x0487a192, Factory::make<action::SystemSleep>},
     {0x0496ceb8, Factory::make<action::OffMiss>},
     {0x04aa5460, Factory::make<action::Catch>},
@@ -1816,7 +1816,7 @@ static Factory sActionFactories[] = {
     {0x06d039eb, Factory::make<action::RemainsFireTailAttack>},
     {0x06fac188, Factory::make<action::OpenDungeonTitle>},
     {0x0741858c, Factory::make<action::Windmill_WingWithAutoAnime>},
-    {0x07520fd1, Factory::make<action::HorseSaddleBindAction>},
+    {0x07520fd1, Factory::make<ksys::game::HorseSaddleBindAction>},
     {0x077a8b90, Factory::make<action::NPCReleaseHorse>},
     {0x07c06320, Factory::make<action::BowArrowReload>},
     {0x07d3b8f3, Factory::make<action::TowingBrake>},
@@ -1849,8 +1849,8 @@ static Factory sActionFactories[] = {
     {0x0c95e55c, Factory::make<action::AreaFireObserve>},
     {0x0c9c5482, Factory::make<action::HorseWaitAndLookAtNPC>},
     {0x0cade46d, Factory::make<action::MotorcycleDisappear>},
-    {0x0cbe1b80, Factory::make<action::EventIncreaseRupeeAction>},
-    {0x0d3f9102, Factory::make<action::NPCWaitAction>},
+    {0x0cbe1b80, Factory::make<ksys::game::EventIncreaseRupeeAction>},
+    {0x0d3f9102, Factory::make<ksys::game::NPCWaitAction>},
     {0x0dcbee30, Factory::make<action::PlayerLadderUpEnd>},
     {0x0ddc79c1, Factory::make<action::ForkSetCustomWeather>},
     {0x0df3946e, Factory::make<action::DungeonMoveReset>},
@@ -1882,14 +1882,14 @@ static Factory sActionFactories[] = {
     {0x121f02f5, Factory::make<action::ChemicalPhysHitBreakBall>},
     {0x123333a2, Factory::make<action::Rebound>},
     {0x12344bba, Factory::make<action::RemainsWaterBulletShooter>},
-    {0x129871c9, Factory::make<action::DemoResetBoneCtrl>},
+    {0x129871c9, Factory::make<ksys::act::ai::DemoResetBoneCtrl>},
     {0x12b3ae04, Factory::make<action::FlyingCharacterFreeFallEx>},
     {0x12eb118b, Factory::make<action::IgniteToTarget>},
     {0x12fdb21b, Factory::make<action::NavMeshSwim>},
     {0x134e3025, Factory::make<action::PowerupRune>},
     {0x1354c4eb, Factory::make<action::PlayerClimbRest>},
     {0x13b89603, Factory::make<action::HorseMoveToSafePos>},
-    {0x13c0ff51, Factory::make<action::HorseMoveToTargetAction>},
+    {0x13c0ff51, Factory::make<ksys::game::HorseMoveToTargetAction>},
     {0x13d267df, Factory::make<action::SiteBossSwordGuardBreak>},
     {0x13dc5473, Factory::make<action::BattleCloseSlippedWalk>},
     {0x13e3643f, Factory::make<action::ForkFixedAngleVacuumShootTarget>},
@@ -1897,7 +1897,7 @@ static Factory sActionFactories[] = {
     {0x14041be8, Factory::make<action::GameDataSubFloat>},
     {0x140f2d8b, Factory::make<action::ImmediateStopOwnedHorse>},
     {0x143eb340, Factory::make<ksys::eft::EmitEffectLoopAction>},
-    {0x14441f7e, Factory::make<action::UseNavMeshConnectAction>},
+    {0x14441f7e, Factory::make<ksys::game::UseNavMeshConnectAction>},
     {0x144c0919, Factory::make<ksys::snd::EventBgmStopAction>},
     {0x145bcbee, Factory::make<ksys::snd::FrontierSpotBgmTriggerAction>},
     {0x1496a748, Factory::make<action::AnmUpDownMove>},
@@ -1912,7 +1912,7 @@ static Factory sActionFactories[] = {
     {0x16308239, Factory::make<action::ChangeFreeMovingForDemo>},
     {0x1677dc1a, Factory::make<action::ForkASTrgShootArrow>},
     {0x1680c33b, Factory::make<action::CameraEventMultiTalk>},
-    {0x177e26d9, Factory::make<action::HorseReinsBindAction>},
+    {0x177e26d9, Factory::make<ksys::game::HorseReinsBindAction>},
     {0x17aeb1b2, Factory::make<action::SetGravityFactor>},
     {0x17b5fa4f, Factory::make<action::SetMaterialVisible>},
     {0x1809cbcf, Factory::make<action::GuardianMiniFinalBeamMove>},
@@ -1978,7 +1978,7 @@ static Factory sActionFactories[] = {
     {0x20e37c35, Factory::make<action::BattleWalk>},
     {0x21396df0, Factory::make<ksys::act::ai::DummyAction>},
     {0x21405ad0, Factory::make<action::GerudoQueenWakeBoardReady>},
-    {0x216d6489, Factory::make<action::DefEscapeFreeMoveAction>},
+    {0x216d6489, Factory::make<ksys::game::DefEscapeFreeMoveAction>},
     {0x2174e1ad, Factory::make<action::PulleyChainASControl>},
     {0x21aebd96, Factory::make<action::EventSetMoonType>},
     {0x21f1f4db, Factory::make<action::Teleport>},
@@ -1993,7 +1993,7 @@ static Factory sActionFactories[] = {
     {0x230a2602, Factory::make<action::ResetRemainsMapState>},
     {0x2326a80a, Factory::make<action::EventCloudShadowOnOff>},
     {0x23546b39, Factory::make<action::SetDispHeartGauge>},
-    {0x237d7a73, Factory::make<action::PlayerActionClimb>},
+    {0x237d7a73, Factory::make<ksys::game::PlayerActionClimb>},
     {0x23aee073, Factory::make<action::CameraFinder>},
     {0x23e2a082, Factory::make<action::SwimEnemyAnmBackBlownOffFromPL>},
     {0x242402d2, Factory::make<action::ForkAlwaysRotate>},
@@ -2006,7 +2006,7 @@ static Factory sActionFactories[] = {
     {0x255ab9d5, Factory::make<action::EnemyRushAttack>},
     {0x25817612, Factory::make<ksys::eft::OneTimeEffectLocaterAction>},
     {0x2585eb82, Factory::make<action::OnetimeStopASSyncPlay>},
-    {0x25dd4bc2, Factory::make<action::SystemApplyEnvSetAction>},
+    {0x25dd4bc2, Factory::make<ksys::game::SystemApplyEnvSetAction>},
     {0x25ea26f5, Factory::make<action::EventOpenMessageTips>},
     {0x2608b3d3, Factory::make<action::EventUpdateMiniGameBestScore>},
     {0x26232a6f, Factory::make<action::BlowOffAttack>},
@@ -2018,8 +2018,8 @@ static Factory sActionFactories[] = {
     {0x26ecd8f4, Factory::make<action::MoveToHomeMtx>},
     {0x27003853, Factory::make<action::PlayerSwimJump>},
     {0x271d13db, Factory::make<ksys::act::ai::DummyAction>},
-    {0x275b7cf9, Factory::make<action::EventResetQuestAction>},
-    {0x27ce3e3b, Factory::make<action::CameraRumbleStop>},
+    {0x275b7cf9, Factory::make<ksys::game::EventResetQuestAction>},
+    {0x27ce3e3b, Factory::make<ksys::game::CameraRumbleStop>},
     {0x281da1cb, Factory::make<action::DungeonRotateGyro>},
     {0x28814fb1, Factory::make<action::OctarockBalloon>},
     {0x28946f6d, Factory::make<action::SwimNoticeTurn>},
@@ -2030,7 +2030,7 @@ static Factory sActionFactories[] = {
     {0x28da4636, Factory::make<action::PlayerTurnAndLookToObject>},
     {0x28fa5d44, Factory::make<action::HorseRideWait>},
     {0x290938f0, Factory::make<action::ForkAlwaysSetModelEffect>},
-    {0x295f1763, Factory::make<action::AreaOutRecreateActorAction>},
+    {0x295f1763, Factory::make<ksys::game::AreaOutRecreateActorAction>},
     {0x2a050903, Factory::make<action::SimpleGrabWithAS>},
     {0x2a152030, Factory::make<action::PlayerReleaseMasterSowrd>},
     {0x2a390edb, Factory::make<action::NPCSellHorse>},
@@ -2073,7 +2073,7 @@ static Factory sActionFactories[] = {
     {0x2f5426f8, Factory::make<action::WarpToScheduleAnchor>},
     {0x2f95648b, Factory::make<action::EventDisableContactLayerTrigger>},
     {0x2fb49db4, Factory::make<action::OpenMessageDialogTrig>},
-    {0x2fc26a05, Factory::make<action::IdleAction>},
+    {0x2fc26a05, Factory::make<ksys::act::ai::IdleAction>},
     {0x2fd1cded, Factory::make<action::AnmToRagdollDie>},
     {0x30164201, Factory::make<action::NavMeshLiftWalk>},
     {0x301bc34f, Factory::make<action::PlayerMove>},
@@ -2102,7 +2102,7 @@ static Factory sActionFactories[] = {
     {0x332ec626, Factory::make<action::PlayerEquipHaveMasterSword>},
     {0x332f4af1, Factory::make<action::HorseRideLookWait>},
     {0x333c1c55, Factory::make<action::EndChangeableASPlay>},
-    {0x3348a420, Factory::make<action::EventTalkEndAction>},
+    {0x3348a420, Factory::make<ksys::game::EventTalkEndAction>},
     {0x337b936b, Factory::make<action::ApplyMoveImpulse>},
     {0x339ec91c, Factory::make<action::StopEventMiniGameTime>},
     {0x33b8bb83, Factory::make<action::SetInstantTemperture>},
@@ -2113,10 +2113,10 @@ static Factory sActionFactories[] = {
     {0x34c05198, Factory::make<action::PlayerMasterSwordEquip>},
     {0x34c6500b, Factory::make<action::AddNoUseTerritoryCounter>},
     {0x3502d4bf, Factory::make<action::ThrownSpear>},
-    {0x353d1ccf, Factory::make<action::RideHorseAction>},
+    {0x353d1ccf, Factory::make<ksys::game::RideHorseAction>},
     {0x357f2f3c, Factory::make<action::MarkPositionFromGameData>},
     {0x358cc0c8, Factory::make<action::TurnIgnite>},
-    {0x35cc771d, Factory::make<action::NPCTalkToPlayerAction>},
+    {0x35cc771d, Factory::make<ksys::game::NPCTalkToPlayerAction>},
     {0x35d4cac7, Factory::make<action::ExpandChemicalField>},
     {0x35d6d1c2, Factory::make<action::SystemHideChase>},
     {0x35fc4c7a, Factory::make<action::EventUnregisterFromGetCounter>},
@@ -2127,9 +2127,9 @@ static Factory sActionFactories[] = {
     {0x36a7844a, Factory::make<action::SwimEnemyAnmBackBlownOffToPL>},
     {0x36bde4ac, Factory::make<action::ForkTimer>},
     {0x36c1ca18, Factory::make<action::ForkDynActorNoTargetSelf>},
-    {0x36def645, Factory::make<action::EventFlagONAction>},
+    {0x36def645, Factory::make<ksys::game::EventFlagONAction>},
     {0x3712841d, Factory::make<action::ChangeChoiceNumMsgFor3DShop>},
-    {0x37713188, Factory::make<action::CameraRotRumble>},
+    {0x37713188, Factory::make<ksys::game::CameraRotRumble>},
     {0x37947fb3, Factory::make<action::MoveByAnimeDrivenToTarget>},
     {0x379617c9, Factory::make<action::GameDataCopyInt>},
     {0x37b0c7d0, Factory::make<action::RideHorse>},
@@ -2153,7 +2153,7 @@ static Factory sActionFactories[] = {
     {0x3b16587e, Factory::make<action::GuardBackWalk>},
     {0x3b1998d0, Factory::make<action::Hover>},
     {0x3b1f1d78, Factory::make<action::PlayerDamage>},
-    {0x3b3064eb, Factory::make<action::ArmorBindAction>},
+    {0x3b3064eb, Factory::make<ksys::game::ArmorBindAction>},
     {0x3b461a9a, Factory::make<action::ForkAITreeVariableMove>},
     {0x3b7da9c1, Factory::make<action::ForkWeaponShockWaveCheckValue>},
     {0x3b861183, Factory::make<action::DragonFixPlacement>},
@@ -2162,11 +2162,11 @@ static Factory sActionFactories[] = {
     {0x3bf4b634, Factory::make<action::BattleCloseMove>},
     {0x3c22c0fe, Factory::make<action::MotorcycleWaitUntilFellOver>},
     {0x3c63b17f, Factory::make<action::EventEquipLastSetItem>},
-    {0x3ccd8713, Factory::make<action::HorseSaddleDefaultAction>},
+    {0x3ccd8713, Factory::make<ksys::game::HorseSaddleDefaultAction>},
     {0x3ccf7d45, Factory::make<action::ShutterOpen>},
-    {0x3ce0a49c, Factory::make<action::ForceChangeAction>},
+    {0x3ce0a49c, Factory::make<ksys::act::ai::ForceChangeAction>},
     {0x3d5b0e1a, Factory::make<action::NPCRegisterAndReceiveHorse>},
-    {0x3d687443, Factory::make<action::HorseRandomMoveAction>},
+    {0x3d687443, Factory::make<ksys::game::HorseRandomMoveAction>},
     {0x3d6a59d9, Factory::make<action::GameDataAddFloat>},
     {0x3dbe79b1, Factory::make<action::Delete>},
     {0x3e101e4e, Factory::make<action::SubAnmBlownOff>},
@@ -2189,7 +2189,7 @@ static Factory sActionFactories[] = {
     {0x3f757911, Factory::make<action::FreeMoveToTargetWithBank>},
     {0x3f844ed5, Factory::make<action::RopeNormal>},
     {0x3f9992b5, Factory::make<action::PriestBossClonesSpawnForDemo>},
-    {0x3fc73563, Factory::make<action::CameraRumbleLoop>},
+    {0x3fc73563, Factory::make<ksys::game::CameraRumbleLoop>},
     {0x4001218c, Factory::make<action::PlayerTalk>},
     {0x400451d6, Factory::make<action::GanonThrowMultiIce>},
     {0x406c280d, Factory::make<action::Attack>},
@@ -2201,7 +2201,7 @@ static Factory sActionFactories[] = {
     {0x41b86a0c, Factory::make<action::CameraEventPlayerHideOn>},
     {0x421f0cac, Factory::make<action::PlayASForAnimalUnit>},
     {0x424aae1f, Factory::make<action::CameraEventIdling>},
-    {0x425b7611, Factory::make<action::HorseFallAction>},
+    {0x425b7611, Factory::make<ksys::game::HorseFallAction>},
     {0x425e1b88, Factory::make<action::PlayerDestinationTurnStarter>},
     {0x428b3632, Factory::make<action::GetItemGet>},
     {0x4291ef07, Factory::make<action::RailMove>},
@@ -2225,7 +2225,7 @@ static Factory sActionFactories[] = {
     {0x43fe5af4, Factory::make<action::ZoraHeroWaterFallJump>},
     {0x44077e5b, Factory::make<action::SiteBossSwordCreateIronPile>},
     {0x442c3e0f, Factory::make<action::WaitForFrame>},
-    {0x444025b3, Factory::make<action::HorseReinsDefaultAction>},
+    {0x444025b3, Factory::make<ksys::game::HorseReinsDefaultAction>},
     {0x444779c1, Factory::make<action::LastBossPreNormalWarp>},
     {0x4453562a, Factory::make<action::KokkoCreateDrop>},
     {0x446bd1c2, Factory::make<action::GetUpLinear>},
@@ -2242,7 +2242,7 @@ static Factory sActionFactories[] = {
     {0x45cdaf6a, Factory::make<action::LynelSpinAttack>},
     {0x45df3a4d, Factory::make<action::OnetimeHoverASPlay>},
     {0x460d90f8, Factory::make<action::DoubleAttack>},
-    {0x4642c62f, Factory::make<action::EventIncreasePorchItemAction>},
+    {0x4642c62f, Factory::make<ksys::game::EventIncreasePorchItemAction>},
     {0x464b924f, Factory::make<action::AreaBase>},
     {0x46abedc9, Factory::make<action::NoDeleteCurrentActor>},
     {0x46eb97f9, Factory::make<action::GiantPunchWithAddEntitySensor>},
@@ -2292,11 +2292,11 @@ static Factory sActionFactories[] = {
     {0x4e70445d, Factory::make<action::AnmDrivenHoverTurn>},
     {0x4e7a71bb, Factory::make<action::RemainsWaterChaseBulletFall>},
     {0x4ea8447d, Factory::make<action::ClosePouchAddStockNum>},
-    {0x4f1104fe, Factory::make<action::EventCloseMessageTipsAction>},
+    {0x4f1104fe, Factory::make<ksys::game::EventCloseMessageTipsAction>},
     {0x4f3e6c77, Factory::make<action::BackWalk>},
     {0x4f3fd327, Factory::make<action::HoverNoticeTurn>},
     {0x4f72a1e1, Factory::make<action::FishOnGround>},
-    {0x4f8bc01e, Factory::make<action::EventFlagOFFAction>},
+    {0x4f8bc01e, Factory::make<ksys::game::EventFlagOFFAction>},
     {0x4fa140f4, Factory::make<action::Notice>},
     {0x4ff7a4b4, Factory::make<action::FollowDungeonRotate>},
     {0x504ee40a, Factory::make<action::ForkGanonAscendingCreateManage>},
@@ -2307,7 +2307,7 @@ static Factory sActionFactories[] = {
     {0x5117d105, Factory::make<action::ForkGelDisableBodyRot>},
     {0x5119e346, Factory::make<action::GiantArmorBurned>},
     {0x5182eb6f, Factory::make<action::CheckExistenceOfParticipant>},
-    {0x51a96ee8, Factory::make<action::CameraRumbleStopWithDamping>},
+    {0x51a96ee8, Factory::make<ksys::game::CameraRumbleStopWithDamping>},
     {0x51ab68dd, Factory::make<action::BurnDamage>},
     {0x51acf764, Factory::make<ksys::act::ai::DummyAction>},
     {0x520e29d9, Factory::make<action::PreAttack>},
@@ -2326,7 +2326,7 @@ static Factory sActionFactories[] = {
     {0x53eeeff6, Factory::make<action::PriestBossBlownOff>},
     {0x53f15cd9, Factory::make<action::BattleCloseExplosivesGuardRun>},
     {0x54247d09, Factory::make<action::ChangeWeaponEquipState>},
-    {0x544d5551, Factory::make<action::EquipedAction>},
+    {0x544d5551, Factory::make<ksys::game::EquipedAction>},
     {0x54670953, Factory::make<action::PlayerWarpEffectValueSetter>},
     {0x546df4bd, Factory::make<action::NPCBuyItem>},
     {0x5476aff5, Factory::make<action::ShelterFromRain>},
@@ -2345,17 +2345,17 @@ static Factory sActionFactories[] = {
     {0x55d66225, Factory::make<action::PlayerGrabReady>},
     {0x55f97c09, Factory::make<action::HorseRideCancelCommand>},
     {0x56165495, Factory::make<ksys::snd::SceneSoundStartDuckingAction>},
-    {0x5655dcaa, Factory::make<action::ObservationPointAction>},
+    {0x5655dcaa, Factory::make<ksys::game::ObservationPointAction>},
     {0x5682c769, Factory::make<action::ForkLynelDrawWeaponASPlay>},
     {0x56e905e3, Factory::make<action::PlayerDestinationTurnRefActor>},
     {0x56f0dbc0, Factory::make<action::AnmBackMove>},
     {0x56fa00b3, Factory::make<action::AirWallAction>},
     {0x57185d1b, Factory::make<action::CameraEventGameOver>},
     {0x57334ab0, Factory::make<action::Msg2CameraReset>},
-    {0x5763c00b, Factory::make<action::EventPlayUiScreenAction>},
+    {0x5763c00b, Factory::make<ksys::game::EventPlayUiScreenAction>},
     {0x577207f7, Factory::make<action::ForceSystemFadeOut>},
     {0x577c26cd, Factory::make<action::AnmDrivenHover>},
-    {0x57859b8b, Factory::make<action::SoundTriggerFadeAction>},
+    {0x57859b8b, Factory::make<ksys::game::SoundTriggerFadeAction>},
     {0x579d5c90, Factory::make<action::SetPlayerStateToUnequipAndWait>},
     {0x57bb8e4a, Factory::make<action::CameraEventTalkManualCtrlRet>},
     {0x57bda5d7, Factory::make<action::ChuchuDissappearEscape>},
@@ -2366,7 +2366,7 @@ static Factory sActionFactories[] = {
     {0x595bfb19, Factory::make<action::BattleCloseWalk>},
     {0x59922a73, Factory::make<action::DamagedTurn>},
     {0x59eefb9e, Factory::make<action::GanonChemicalPillarAttack>},
-    {0x5a03b37f, Factory::make<action::NPCLerpAction>},
+    {0x5a03b37f, Factory::make<ksys::game::NPCLerpAction>},
     {0x5a0de88e, Factory::make<action::WarpPlayerToActor>},
     {0x5a12123f, Factory::make<action::PlayerCaught>},
     {0x5a1499cf, Factory::make<action::RemainsWaterChaseBulletMove>},
@@ -2377,7 +2377,7 @@ static Factory sActionFactories[] = {
     {0x5a784f8b, Factory::make<action::CameraEventConnectTypeSpecify>},
     {0x5abb47dc, Factory::make<action::PlayerWallDashUp>},
     {0x5ac913c5, Factory::make<action::ForkStalEnemyForceDamage>},
-    {0x5ad037af, Factory::make<action::CameraRumble>},
+    {0x5ad037af, Factory::make<ksys::game::CameraRumble>},
     {0x5b0e0255, Factory::make<action::BackseatKorokWait>},
     {0x5b627032, Factory::make<action::Fall>},
     {0x5bc0770f, Factory::make<action::WindCutter>},
@@ -2396,7 +2396,7 @@ static Factory sActionFactories[] = {
     {0x5d97129c, Factory::make<action::GuardianMiniGuardSideWalk>},
     {0x5da77234, Factory::make<action::PlayerSwimDamage>},
     {0x5df7cde2, Factory::make<action::SiteBossSwordWhirlSlash>},
-    {0x5e39ae4f, Factory::make<action::RideHorseForEventAction>},
+    {0x5e39ae4f, Factory::make<ksys::game::RideHorseForEventAction>},
     {0x5e589043, Factory::make<action::SiteBossLswordTornadoAttack>},
     {0x5e9fe40e, Factory::make<action::AreaActorObserveByActorTag>},
     {0x5f0b95f8, Factory::make<action::FlyMove>},
@@ -2404,10 +2404,10 @@ static Factory sActionFactories[] = {
     {0x5f15d79a, Factory::make<action::EventSetAddFogOff>},
     {0x5f1d9e2f, Factory::make<action::CameraHorseLockOnEmpty>},
     {0x5f34cd32, Factory::make<action::DungeonMoveAlwaysVibrateCam>},
-    {0x5f667941, Factory::make<action::GetOffFromHorseAction>},
+    {0x5f667941, Factory::make<ksys::game::GetOffFromHorseAction>},
     {0x5f668031, Factory::make<action::ControllerRumble>},
     {0x5f73eb37, Factory::make<action::NearHomePosTeleport>},
-    {0x5f7ca911, Factory::make<action::EventDummyAction>},
+    {0x5f7ca911, Factory::make<ksys::game::EventDummyAction>},
     {0x5f7e00c0, Factory::make<action::OneTimeWaterFloatStopASPlay>},
     {0x5f9a1a32, Factory::make<action::HorseRideOneTimeASPlay>},
     {0x5faa1a3d, Factory::make<action::ForkSimpleGrab>},
@@ -2423,7 +2423,7 @@ static Factory sActionFactories[] = {
     {0x61c2a06c, Factory::make<action::PlayerNavMeshMove>},
     {0x61cfc809, Factory::make<action::SetComebackPosition>},
     {0x6230668a, Factory::make<action::GuardWithAS>},
-    {0x6265dbf6, Factory::make<action::HorseManeCollarSyncAction>},
+    {0x6265dbf6, Factory::make<ksys::game::HorseManeCollarSyncAction>},
     {0x62875c49, Factory::make<action::SlideMoveViewTarget>},
     {0x6287fcc8, Factory::make<action::HorseRideSearch>},
     {0x62d0201d, Factory::make<action::PlayerIceBreak>},
@@ -2440,7 +2440,7 @@ static Factory sActionFactories[] = {
     {0x6526ee50, Factory::make<action::EventAddGameDataToRupeeAction>},
     {0x6551a8d5, Factory::make<action::ForkDisableContactOnAtHitPlayer>},
     {0x65efb640, Factory::make<action::MoveToTargetCurve>},
-    {0x65f50488, Factory::make<action::EventSetGameDataIntAction>},
+    {0x65f50488, Factory::make<ksys::game::EventSetGameDataIntAction>},
     {0x661d08f3, Factory::make<action::NPCWait>},
     {0x6665fdef, Factory::make<action::GanonThrowFireBall>},
     {0x667efbac, Factory::make<ksys::snd::EventBgmStartAndKeepAction>},
@@ -2467,7 +2467,7 @@ static Factory sActionFactories[] = {
     {0x6913815c, Factory::make<action::FallAttackWithAtAttr>},
     {0x695ba880, Factory::make<action::GrabRight>},
     {0x6984acd3, Factory::make<action::AnimalLegTurnAutoSpeed>},
-    {0x69b48258, Factory::make<action::EventIncreaseGameDataIntAction>},
+    {0x69b48258, Factory::make<ksys::game::EventIncreaseGameDataIntAction>},
     {0x69d78913, Factory::make<action::CameraEventMovePosFlow>},
     {0x69e9dc04, Factory::make<action::IsMorphEndASPlay>},
     {0x6a527e9b, Factory::make<action::SSMagneStickAcceptorAccept>},
@@ -2477,23 +2477,23 @@ static Factory sActionFactories[] = {
     {0x6b29c632, Factory::make<action::ElectricParalysis>},
     {0x6b483b1d, Factory::make<action::ForkCapsuleWindFollow>},
     {0x6b5006ae, Factory::make<action::BeamosStaticBeam>},
-    {0x6bc67f79, Factory::make<action::SoundTrigger>},
+    {0x6bc67f79, Factory::make<ksys::game::SoundTrigger>},
     {0x6bda7b04, Factory::make<action::Appear>},
     {0x6c1d5de2, Factory::make<action::AnimalNoCheckMove>},
     {0x6c7561f9, Factory::make<action::EatAndHeal>},
     {0x6c76465e, Factory::make<action::GanonBeastDamageASPlay>},
-    {0x6cc2c1e0, Factory::make<action::DemoResetActor>},
+    {0x6cc2c1e0, Factory::make<ksys::act::ai::DemoResetActor>},
     {0x6cee009d, Factory::make<action::SetChemicalWeaponPower>},
     {0x6d40816a, Factory::make<action::ShootArrow>},
     {0x6d4f3f32, Factory::make<action::ActorInfoToGameDataFloat>},
     {0x6d6129d3, Factory::make<action::WaterFloatBase>},
     {0x6d96bbf6, Factory::make<action::ForkOnEnterWeaponUse>},
     {0x6dac04dc, Factory::make<action::PlayerHangWallCatch>},
-    {0x6e2ec850, Factory::make<action::DemoVisibleOff>},
+    {0x6e2ec850, Factory::make<ksys::act::ai::DemoVisibleOff>},
     {0x6e3793f8, Factory::make<action::ForkNeckRotateDynPosBasic>},
     {0x6e53f7f1, Factory::make<action::ForkSetComebackPosition>},
     {0x6e7f3f16, Factory::make<action::EventSetYfogRatio>},
-    {0x6e820689, Factory::make<action::HorseTurnAction>},
+    {0x6e820689, Factory::make<ksys::game::HorseTurnAction>},
     {0x6ec8937d, Factory::make<action::NPCDeliverHorse>},
     {0x6ed33cc8, Factory::make<action::Guard>},
     {0x6ef59d7c, Factory::make<action::SideWalk>},
@@ -2532,22 +2532,22 @@ static Factory sActionFactories[] = {
     {0x7284ff7b, Factory::make<action::NPCNameHorse>},
     {0x72a45aba, Factory::make<action::PlayerAtnMove>},
     {0x72b397cf, Factory::make<action::ChangeScheduleAnchor>},
-    {0x72b9b7f4, Factory::make<action::EquipedWeaponChild>},
-    {0x72d11e97, Factory::make<action::EventLoopEndAction>},
+    {0x72b9b7f4, Factory::make<ksys::game::EquipedWeaponChild>},
+    {0x72d11e97, Factory::make<ksys::game::EventLoopEndAction>},
     {0x73047fa5, Factory::make<action::PlayerCutHorseJumpLand>},
-    {0x73664194, Factory::make<action::HorseEatAction>},
+    {0x73664194, Factory::make<ksys::game::HorseEatAction>},
     {0x7380112a, Factory::make<action::MimicFreeze>},
     {0x73df6d4c, Factory::make<ksys::act::ai::DummyAction>},
     {0x73e6fb3b, Factory::make<ksys::act::ai::DummyAction>},
     {0x73fec15b, Factory::make<ksys::snd::SpotBgmTriggerAction>},
     {0x740366f6, Factory::make<action::LynelNavMeshMove>},
-    {0x74137cda, Factory::make<action::TerrainHideCenter>},
+    {0x74137cda, Factory::make<ksys::game::TerrainHideCenter>},
     {0x741491d4, Factory::make<action::DragonPlayASForDemo>},
     {0x74225ab1, Factory::make<ksys::snd::EventBgmCtrlAction>},
     {0x7473cc6c, Factory::make<action::HoverPredictVacuumShoot>},
     {0x74c03a75, Factory::make<action::RemainElectricCannonBeamFire>},
-    {0x74e7f82e, Factory::make<action::OwnedHorseObserveAction>},
-    {0x75600b0c, Factory::make<action::AreaRecreateActorAction>},
+    {0x74e7f82e, Factory::make<ksys::game::OwnedHorseObserveAction>},
+    {0x75600b0c, Factory::make<ksys::game::AreaRecreateActorAction>},
     {0x7563db74, Factory::make<action::BowChildReflectBullet>},
     {0x7576da7c, Factory::make<action::WillBallAvoidCenterDist>},
     {0x75ac128c, Factory::make<action::BeltConveyor>},
@@ -2564,10 +2564,10 @@ static Factory sActionFactories[] = {
     {0x771914b1, Factory::make<action::NPCInfoOnNamedHorse>},
     {0x772521ef, Factory::make<action::PlayerLand>},
     {0x776f59aa, Factory::make<action::GelEnemyFreeze>},
-    {0x7792f0bf, Factory::make<action::XLinkEventCreateAction>},
+    {0x7792f0bf, Factory::make<ksys::act::ai::XLinkEventCreateAction>},
     {0x77ace40f, Factory::make<action::NPCReceiveHorse>},
     {0x77ba9c9d, Factory::make<action::SwitchWindmill>},
-    {0x77c6ae77, Factory::make<action::XLinkEventFadeAction>},
+    {0x77c6ae77, Factory::make<ksys::act::ai::XLinkEventFadeAction>},
     {0x77dc3c61, Factory::make<action::SetupGetDemoModeNumUi>},
     {0x77f2619b, Factory::make<action::ForkFlyToTargetDirect>},
     {0x78057ff5, Factory::make<action::PlayerSideStep>},
@@ -2614,14 +2614,14 @@ static Factory sActionFactories[] = {
     {0x7e2ebca2, Factory::make<action::PlayerHoldUpDRC>},
     {0x7e3a89a8, Factory::make<action::RecoverMasterSword>},
     {0x7e5ba346, Factory::make<action::LookAtTarget>},
-    {0x7e5dc4bf, Factory::make<action::HorseManeGrabbedAction>},
+    {0x7e5dc4bf, Factory::make<ksys::game::HorseManeGrabbedAction>},
     {0x7eb5d4c9, Factory::make<action::MotorcycleRiddenByPlayer>},
     {0x7ef8b698, Factory::make<action::TargetCircleWalk>},
     {0x7f1e4c5c, Factory::make<action::CameraLockOnAimingAt>},
     {0x7f421259, Factory::make<action::DgnObj_DLC_CWRotDirSwitchOff>},
     {0x7f4daa94, Factory::make<action::HoverTurn>},
     {0x7f93f356, Factory::make<action::HoldArrowTurn>},
-    {0x7f9dd9b9, Factory::make<action::XLinkEventKillAction>},
+    {0x7f9dd9b9, Factory::make<ksys::act::ai::XLinkEventKillAction>},
     {0x7fa9fbac, Factory::make<action::CameraEventTalkManualCtrl>},
     {0x7fafff4a, Factory::make<action::PlayerSlideLand>},
     {0x7fea5577, Factory::make<action::DungeonRotateShuttle>},
@@ -2636,7 +2636,7 @@ static Factory sActionFactories[] = {
     {0x80878554, Factory::make<action::NPCChangeBoots>},
     {0x80c5022e, Factory::make<action::NPCDyeShopReception>},
     {0x80dcc787, Factory::make<action::ForkChemicalChuchuAttack>},
-    {0x80e9ba9b, Factory::make<action::EventWaitFrameAction>},
+    {0x80e9ba9b, Factory::make<ksys::game::EventWaitFrameAction>},
     {0x80ecfdbd, Factory::make<action::NPCTravelerRest>},
     {0x8116e81e, Factory::make<action::BackStep>},
     {0x81262d8a, Factory::make<action::EventPlayUiStaffRoll>},
@@ -2648,7 +2648,7 @@ static Factory sActionFactories[] = {
     {0x8223009f, Factory::make<action::PlayerSuperBlow>},
     {0x8232f317, Factory::make<action::DemoMotorcyclePutMaterials>},
     {0x824b576d, Factory::make<action::ThrowRight>},
-    {0x8251b1ee, Factory::make<action::HorseWaitThrowOffAction>},
+    {0x8251b1ee, Factory::make<ksys::game::HorseWaitThrowOffAction>},
     {0x82598eec, Factory::make<action::FloatWait>},
     {0x8271e064, Factory::make<action::EventPlayUiActorName>},
     {0x8272b4c1, Factory::make<action::IchigekiHeartUiClose>},
@@ -2666,7 +2666,7 @@ static Factory sActionFactories[] = {
     {0x836d65b1, Factory::make<action::WizzrobeVisibleWalk>},
     {0x8374743f, Factory::make<action::Puddle>},
     {0x838d3a1a, Factory::make<action::SwitchElectricOff>},
-    {0x838f0a6c, Factory::make<action::ArmorBindNodeAction>},
+    {0x838f0a6c, Factory::make<ksys::game::ArmorBindNodeAction>},
     {0x83cac1a7, Factory::make<action::ReflectThrown>},
     {0x8453eed2, Factory::make<action::NPCInfoOffHorse>},
     {0x8461bcae, Factory::make<action::PreductVacuumBurstShoot>},
@@ -2687,7 +2687,7 @@ static Factory sActionFactories[] = {
     {0x860e956a, Factory::make<action::JumpAttack>},
     {0x8626b5eb, Factory::make<action::WillBallAttack>},
     {0x86423cc1, Factory::make<action::ForkAlwaysRotDownGr>},
-    {0x871e0bba, Factory::make<action::TerrainCalcCenter>},
+    {0x871e0bba, Factory::make<ksys::game::TerrainCalcCenter>},
     {0x8733c282, Factory::make<action::ForkWaitGroundHit>},
     {0x876b01f1, Factory::make<ksys::snd::SceneSoundCtrlAction>},
     {0x877d9db7, Factory::make<action::Msg2CameraResetInterpolate>},
@@ -2749,7 +2749,7 @@ static Factory sActionFactories[] = {
     {0x8ebeace6, Factory::make<action::SiteBossShieldBashAttack>},
     {0x8ebf06bb, Factory::make<action::SetTargetFrameMtx>},
     {0x8ed07212, Factory::make<action::SwarmFlyMove>},
-    {0x8edbc0e3, Factory::make<action::TestAction>},
+    {0x8edbc0e3, Factory::make<ksys::act::ai::TestAction>},
     {0x8edcce42, Factory::make<action::GuardianMiniGuardBreak>},
     {0x8efb7bd1, Factory::make<action::TimeredNeckSpin>},
     {0x8f12d233, Factory::make<action::SiteBossCreateIceSplinter>},
@@ -2782,7 +2782,7 @@ static Factory sActionFactories[] = {
     {0x933bc222, Factory::make<action::EventPickOutFromPorch>},
     {0x935dcd31, Factory::make<action::EventAutoSaveAtGameClear>},
     {0x93775dfc, Factory::make<action::PlayASForTimeline>},
-    {0x938c6d07, Factory::make<action::SendSignalAction>},
+    {0x938c6d07, Factory::make<ksys::act::ai::SendSignalAction>},
     {0x93ffcb9d, Factory::make<action::ForkMultiSleep>},
     {0x9462484b, Factory::make<action::ResetPlayerPullSwordStartLife>},
     {0x948cb143, Factory::make<action::RemoveSensor>},
@@ -2797,16 +2797,16 @@ static Factory sActionFactories[] = {
     {0x9686c733, Factory::make<action::ForceOffMagneGrabbed>},
     {0x968e0f2e, Factory::make<action::ForceSetPlayerRestartPosAngle>},
     {0x96c1bd74, Factory::make<action::ThrownAndBreak>},
-    {0x96e6400a, Factory::make<action::HorseWaitAction>},
+    {0x96e6400a, Factory::make<ksys::game::HorseWaitAction>},
     {0x9762fdce, Factory::make<action::PlayerRideHorse>},
     {0x97fd2311, Factory::make<action::BecomeSpeaker>},
     {0x9821c01e, Factory::make<action::PriestBossSideMove>},
     {0x98240374, Factory::make<action::PlayerSetWakeUpMtx>},
     {0x986a5ec3, Factory::make<action::BindActionUseParentPickInfo>},
-    {0x9872763b, Factory::make<action::EventOffWaitRevivalAction>},
+    {0x9872763b, Factory::make<ksys::game::EventOffWaitRevivalAction>},
     {0x9877a51d, Factory::make<action::CameraAiming2>},
-    {0x987c60df, Factory::make<action::EventInitTalkAction>},
-    {0x98814290, Factory::make<action::EventRollbackQuestAction>},
+    {0x987c60df, Factory::make<ksys::game::EventInitTalkAction>},
+    {0x98814290, Factory::make<ksys::game::EventRollbackQuestAction>},
     {0x989b3eeb, Factory::make<action::PlayerHorseGetOffInDemo>},
     {0x98b73cb9, Factory::make<action::Move2HomePos>},
     {0x98d4b4d4, Factory::make<action::AnimalASPlayWithLegTurn>},
@@ -2983,7 +2983,7 @@ static Factory sActionFactories[] = {
     {0xadad0c7e, Factory::make<action::GanonStunRecover>},
     {0xae0eddc6, Factory::make<action::PlayerTurnInner>},
     {0xae20c4a7, Factory::make<action::HideShootArrow>},
-    {0xae27c382, Factory::make<action::EventAppearRupeeAction>},
+    {0xae27c382, Factory::make<ksys::game::EventAppearRupeeAction>},
     {0xae64d78a, Factory::make<action::LookAtTheFront>},
     {0xae690b48, Factory::make<action::NpcSwimMove>},
     {0xae77e6a0, Factory::make<action::ReloadArrow>},
@@ -3008,12 +3008,12 @@ static Factory sActionFactories[] = {
     {0xb101ef3f, Factory::make<action::FollowDungeonRotateASPlay>},
     {0xb175e321, Factory::make<action::DgnObj_DLC_CWRotDirSwitch>},
     {0xb1b2761c, Factory::make<action::NavMeshGuardWalk>},
-    {0xb1c0bc02, Factory::make<action::EquipedOptionalWeaponAction>},
+    {0xb1c0bc02, Factory::make<ksys::game::EquipedOptionalWeaponAction>},
     {0xb1d780e8, Factory::make<action::PlayerStepMove>},
     {0xb1dd0a24, Factory::make<action::EventMiniGameTimeMove>},
     {0xb22dc2df, Factory::make<action::ForkGanonBeastAppearHolyWall>},
     {0xb2877bf2, Factory::make<action::SiteBossSwordShieldRepair>},
-    {0xb2910296, Factory::make<action::HorseSwimAction>},
+    {0xb2910296, Factory::make<ksys::game::HorseSwimAction>},
     {0xb2b12a9f, Factory::make<action::MarkPosition>},
     {0xb2ea80f1, Factory::make<action::EventDisappearGolfCount>},
     {0xb2f75a36, Factory::make<action::GanonBeastBeamMove>},
@@ -3029,11 +3029,11 @@ static Factory sActionFactories[] = {
     {0xb3c56b62, Factory::make<action::DisappearDeathCounter>},
     {0xb4282c3c, Factory::make<action::EventFadeOut>},
     {0xb442fb30, Factory::make<action::BikeWarpEffectValueSetter>},
-    {0xb445d326, Factory::make<action::DefTurnAction>},
+    {0xb445d326, Factory::make<ksys::game::DefTurnAction>},
     {0xb451a457, Factory::make<action::BackStepToTargetPos>},
     {0xb453e03a, Factory::make<action::PlayASForDemoPreMove>},
     {0xb462b872, Factory::make<action::BowChildCreate>},
-    {0xb464d0b2, Factory::make<action::EventOnWaitRevivalAction>},
+    {0xb464d0b2, Factory::make<ksys::game::EventOnWaitRevivalAction>},
     {0xb4b34cec, Factory::make<action::NPCInfoOnHorse>},
     {0xb4bfac9a, Factory::make<action::ForkNoWeaponAttackDirectParam>},
     {0xb4e6c768, Factory::make<action::GanonBeamMove>},
@@ -3049,7 +3049,7 @@ static Factory sActionFactories[] = {
     {0xb673c0af, Factory::make<action::NpcTebaFly>},
     {0xb6828a27, Factory::make<action::PullOut>},
     {0xb6b75cbc, Factory::make<action::ForkLodTimer>},
-    {0xb6bc0561, Factory::make<action::EventAddGameDataIntAction>},
+    {0xb6bc0561, Factory::make<ksys::game::EventAddGameDataIntAction>},
     {0xb6dbc430, Factory::make<action::BackToRailFromLava>},
     {0xb6fb6394, Factory::make<ksys::snd::GroupAllowEmitAction>},
     {0xb7514257, Factory::make<action::PlayerSleep>},
@@ -3058,8 +3058,8 @@ static Factory sActionFactories[] = {
     {0xb7896e94, Factory::make<action::EventOpenGetWeaponDemo>},
     {0xb7c7a48a, Factory::make<action::BattleHover>},
     {0xb7fd55a9, Factory::make<action::CameraEventPlayerHideOff>},
-    {0xb81385ca, Factory::make<action::EventAutoSaveAction>},
-    {0xb85f7ae0, Factory::make<action::SetQuestStepAction>},
+    {0xb81385ca, Factory::make<ksys::game::EventAutoSaveAction>},
+    {0xb85f7ae0, Factory::make<ksys::game::SetQuestStepAction>},
     {0xb8b9706a, Factory::make<action::LastBossPostNormalWarp>},
     {0xb8bb3c45, Factory::make<action::CameraEventReserveConnectTime>},
     {0xb8ea3ed8, Factory::make<action::ControlBombEffect>},
@@ -3103,7 +3103,7 @@ static Factory sActionFactories[] = {
     {0xbee7703b, Factory::make<action::Kick>},
     {0xbf0bbaec, Factory::make<action::Msg2CameraKeepState>},
     {0xbf729064, Factory::make<action::RequestOpenPopUpHelp>},
-    {0xbf9aa06f, Factory::make<action::DummyTriggerAction>},
+    {0xbf9aa06f, Factory::make<ksys::act::ai::DummyTriggerAction>},
     {0xbfa2f834, Factory::make<action::PlayerSelfCamera>},
     {0xc0463781, Factory::make<action::HuntingDead>},
     {0xc04cb3fe, Factory::make<action::PriestBossAimBeamWithAS>},
@@ -3158,12 +3158,12 @@ static Factory sActionFactories[] = {
     {0xc6621225, Factory::make<action::AppearFullPouchInfo>},
     {0xc6c07c10, Factory::make<action::SiteBossCreateChildDevice>},
     {0xc6d986e9, Factory::make<action::SetCookItemInDemo>},
-    {0xc6dc1594, Factory::make<action::NPCTalkASyncAction>},
+    {0xc6dc1594, Factory::make<ksys::game::NPCTalkASyncAction>},
     {0xc6ec6f65, Factory::make<action::ForceRagdollOffWaterFloatFreeze>},
-    {0xc70b74f0, Factory::make<action::AreaHorseSpeedLimitAction>},
+    {0xc70b74f0, Factory::make<ksys::game::AreaHorseSpeedLimitAction>},
     {0xc71510cc, Factory::make<action::NPCRegisterHorse>},
     {0xc75690aa, Factory::make<action::Thrown>},
-    {0xc7746d75, Factory::make<action::HorseWaitForEventAction>},
+    {0xc7746d75, Factory::make<ksys::game::HorseWaitForEventAction>},
     {0xc781f5d3, Factory::make<action::FollowAttack>},
     {0xc795ffb9, Factory::make<action::BlownOff>},
     {0xc7be23d7, Factory::make<action::HoldArrowBackWalk>},
@@ -3183,9 +3183,9 @@ static Factory sActionFactories[] = {
     {0xca8c45d4, Factory::make<action::ForkAlwaysColTgOff>},
     {0xca8d6e99, Factory::make<action::PlayerSlide>},
     {0xcab8b6cf, Factory::make<action::PlayerCutNormal>},
-    {0xcae04352, Factory::make<action::SystemSetWindAction>},
+    {0xcae04352, Factory::make<ksys::game::SystemSetWindAction>},
     {0xcae9275e, Factory::make<action::PlayerWallJump>},
-    {0xcaf2cd85, Factory::make<action::NavMeshConnectAction>},
+    {0xcaf2cd85, Factory::make<ksys::game::NavMeshConnectAction>},
     {0xcb25d4e4, Factory::make<action::SystemHide>},
     {0xcb29352a, Factory::make<action::PlayerCutTurn>},
     {0xcb413248, Factory::make<action::ChargeChemicalWeaponPower>},
@@ -3220,7 +3220,7 @@ static Factory sActionFactories[] = {
     {0xcf9668e0, Factory::make<action::CameraEventLook>},
     {0xcf9de6fc, Factory::make<action::DragonReleaseGrudgeForDemo>},
     {0xcfa27955, Factory::make<action::ForkOnLeaveChildDelete>},
-    {0xcfbc2745, Factory::make<action::AreaObserveActorAction>},
+    {0xcfbc2745, Factory::make<ksys::game::AreaObserveActorAction>},
     {0xcfdff2d9, Factory::make<action::CapturedActKnockBack>},
     {0xd01804c9, Factory::make<action::OctarockReloadWig>},
     {0xd0335713, Factory::make<action::PlayerDisplayWait>},
@@ -3229,7 +3229,7 @@ static Factory sActionFactories[] = {
     {0xd0b6039b, Factory::make<action::DgnObj_DLC_CogWheel_Reject>},
     {0xd1214ca0, Factory::make<action::GiantBattleCloseWalk>},
     {0xd14dd745, Factory::make<action::WaitHeartDemo>},
-    {0xd155606d, Factory::make<action::NPCTalkNoMessageStepperAction>},
+    {0xd155606d, Factory::make<ksys::game::NPCTalkNoMessageStepperAction>},
     {0xd157613a, Factory::make<action::PutFromParent>},
     {0xd16c93a5, Factory::make<action::AdvanceTime>},
     {0xd17ed752, Factory::make<action::UnarmedLargeAttack>},
@@ -3256,11 +3256,11 @@ static Factory sActionFactories[] = {
     {0xd3fe311c, Factory::make<action::AppearNumKorokNuts>},
     {0xd4bb707c, Factory::make<action::WaitForASTriggerEvent>},
     {0xd507150f, Factory::make<action::AnmBlownOffBackward>},
-    {0xd524bb07, Factory::make<action::EventPlayMovieAction>},
+    {0xd524bb07, Factory::make<ksys::game::EventPlayMovieAction>},
     {0xd560b356, Factory::make<ksys::snd::SceneSoundNotifyTalkAction>},
     {0xd584dab3, Factory::make<action::GuardianMiniGuardWait>},
     {0xd589a506, Factory::make<action::WolfLinkEvent>},
-    {0xd595067c, Factory::make<action::DemoGetItem>},
+    {0xd595067c, Factory::make<ksys::act::ai::DemoGetItem>},
     {0xd5a30142, Factory::make<action::StopChargeChemicalWeaponPower>},
     {0xd5a89f09, Factory::make<action::EnemyChangeWeapon>},
     {0xd5f14354, Factory::make<action::EventSetDynamic>},
@@ -3268,7 +3268,7 @@ static Factory sActionFactories[] = {
     {0xd61d2f75, Factory::make<action::CameraEventFocusDistSetting>},
     {0xd6355a2b, Factory::make<action::ForkAnimDriveMove>},
     {0xd6558f67, Factory::make<action::ShowPhoto>},
-    {0xd6dd3630, Factory::make<action::FreezedInIce>},
+    {0xd6dd3630, Factory::make<ksys::game::FreezedInIce>},
     {0xd7015df9, Factory::make<action::GrabRightTurn>},
     {0xd722afbd, Factory::make<action::ForkOnEnterCharCtrlInvalid>},
     {0xd78b62f2, Factory::make<action::StartHeartDemo>},
@@ -3285,7 +3285,7 @@ static Factory sActionFactories[] = {
     {0xda50af7d, Factory::make<action::EventMiniGameFinish>},
     {0xda52ed83, Factory::make<action::CameraMagneCatch>},
     {0xda6779b8, Factory::make<ksys::act::ai::DummyAction>},
-    {0xda78f890, Factory::make<action::PlayerSlippingDown>},
+    {0xda78f890, Factory::make<ksys::game::PlayerSlippingDown>},
     {0xda94569d, Factory::make<action::GuardBreak>},
     {0xdad1c21e, Factory::make<action::NPCWaitDynFrame>},
     {0xdae44b61, Factory::make<action::GanonChangeState>},
@@ -3305,7 +3305,7 @@ static Factory sActionFactories[] = {
     {0xdcbee83c, Factory::make<action::HorseFollow>},
     {0xdcc66832, Factory::make<action::DungeonEntranceASPlay>},
     {0xdccd1986, Factory::make<action::InvisibleKorokWait>},
-    {0xdced0e86, Factory::make<action::AnmArmorBindAction>},
+    {0xdced0e86, Factory::make<ksys::game::AnmArmorBindAction>},
     {0xdd068ae0, Factory::make<action::BowChildDeviceGaleArrow>},
     {0xdd0829a8, Factory::make<action::GuardianMiniBeamMove>},
     {0xdd0ca6bd, Factory::make<action::DRCAppNoUseTag>},
@@ -3322,7 +3322,7 @@ static Factory sActionFactories[] = {
     {0xded6a2ab, Factory::make<action::SiteBossBowBlowOff>},
     {0xdefdb460, Factory::make<action::NPCCloseHorseCustom>},
     {0xdf2881b9, Factory::make<action::AreaBottomTag>},
-    {0xdf29f478, Factory::make<action::EnvSetLensFlare>},
+    {0xdf29f478, Factory::make<ksys::game::EnvSetLensFlare>},
     {0xdf2b7595, Factory::make<ksys::snd::SoundShieldingAreaTagAction>},
     {0xdf30f896, Factory::make<action::WarpPlayer>},
     {0xdf5d37c1, Factory::make<action::PlayerDestinationTurn>},
@@ -3336,7 +3336,7 @@ static Factory sActionFactories[] = {
     {0xe08d97a1, Factory::make<action::TurnWithAS>},
     {0xe0cc54b6, Factory::make<action::PlayerSquatWait>},
     {0xe0e4f9b3, Factory::make<action::SiteBossSwordSlowMove>},
-    {0xe0ec2dc7, Factory::make<action::EventIncreaseFameAction>},
+    {0xe0ec2dc7, Factory::make<ksys::game::EventIncreaseFameAction>},
     {0xe0f453c7, Factory::make<action::SetCurrentDungeonClearFlag>},
     {0xe0fbd4f6, Factory::make<action::ForkTurnASHold>},
     {0xe127a502, Factory::make<action::CloseClockTime>},
@@ -3358,12 +3358,12 @@ static Factory sActionFactories[] = {
     {0xe346024a, Factory::make<action::BattleCloseGuardRun>},
     {0xe35e39f1, Factory::make<action::CurseRRematchCount>},
     {0xe3688091, Factory::make<action::WaitForKeyInput>},
-    {0xe3897445, Factory::make<action::DummyDropTable>},
+    {0xe3897445, Factory::make<ksys::act::ai::DummyDropTable>},
     {0xe392fcb5, Factory::make<action::AnimalNavMeshMove>},
     {0xe3dcea22, Factory::make<action::EquipedQuiver>},
     {0xe42497af, Factory::make<action::CameraEventAnimFlowForMapTower>},
     {0xe4386cd4, Factory::make<action::GetUp>},
-    {0xe47490d9, Factory::make<action::HorseKickBackAction>},
+    {0xe47490d9, Factory::make<ksys::game::HorseKickBackAction>},
     {0xe4c147bb, Factory::make<action::DragonFollow>},
     {0xe51698e6, Factory::make<action::DragonItemInCarryBox>},
     {0xe538922f, Factory::make<action::BattleCloseMeanderRun>},
@@ -3373,7 +3373,7 @@ static Factory sActionFactories[] = {
     {0xe6583a68, Factory::make<action::ForkBoneControlFrontGround>},
     {0xe6a3fa62, Factory::make<action::ArrowShootMoveForLargeObject>},
     {0xe6ac0af4, Factory::make<action::TeachPlayerInAreaForRefActor>},
-    {0xe6b1cb80, Factory::make<action::KillUIScreenAction>},
+    {0xe6b1cb80, Factory::make<ksys::game::KillUIScreenAction>},
     {0xe6c6ba07, Factory::make<action::GrabLeft>},
     {0xe6dfde2b, Factory::make<action::KokkoThrown>},
     {0xe6e14a68, Factory::make<action::LoadSaveDataFromGameOver>},
@@ -3424,7 +3424,7 @@ static Factory sActionFactories[] = {
     {0xed12aa5f, Factory::make<action::ForceEndPlayerSlow>},
     {0xed4eec19, Factory::make<action::LyzalfosFlame>},
     {0xed574a23, Factory::make<action::ForkWaitCloseGanonShoutMsgClose>},
-    {0xed59af6e, Factory::make<action::UpdateDataByGetDemoAction>},
+    {0xed59af6e, Factory::make<ksys::act::ai::UpdateDataByGetDemoAction>},
     {0xed5ebacd, Factory::make<action::MotorcycleAppear>},
     {0xee0f068f, Factory::make<action::HorseRideLoopAttack>},
     {0xee264ba9, Factory::make<action::SimpleUniqueTalk>},
@@ -3461,10 +3461,10 @@ static Factory sActionFactories[] = {
     {0xf3e6605a, Factory::make<action::EquipedWithScale>},
     {0xf42374e9, Factory::make<action::SetPlayerDrawingSword>},
     {0xf43a6237, Factory::make<action::CameraEventOverwriteNear>},
-    {0xf46c1c4d, Factory::make<action::EventSetGameDataStringAction>},
+    {0xf46c1c4d, Factory::make<ksys::game::EventSetGameDataStringAction>},
     {0xf46d8f9b, Factory::make<action::RegistedActorBroadCastMessage>},
     {0xf491be0c, Factory::make<action::BackStepAttack>},
-    {0xf55bd781, Factory::make<action::NPCTurnAction>},
+    {0xf55bd781, Factory::make<ksys::game::NPCTurnAction>},
     {0xf583d47a, Factory::make<action::PlayerWaterFall>},
     {0xf59829a7, Factory::make<action::SwarmGullMove>},
     {0xf5c1ee88, Factory::make<action::ForkOnEnterDropWeaponWithSpeed>},
@@ -3472,7 +3472,7 @@ static Factory sActionFactories[] = {
     {0xf60cba4c, Factory::make<action::WarpPLToPosAndResetGimmick>},
     {0xf62fcf37, Factory::make<action::FloatDrownDeath>},
     {0xf6767cb0, Factory::make<action::WindControlLength>},
-    {0xf6a2b2c6, Factory::make<action::ArmorBindWithAS>},
+    {0xf6a2b2c6, Factory::make<ksys::game::ArmorBindWithAS>},
     {0xf6bb42ba, Factory::make<action::ThrowWeaponByBodyCenter>},
     {0xf6e5e0c9, Factory::make<action::OnCliffTurn>},
     {0xf6fb4f35, Factory::make<action::GiantEnemyWalk>},
@@ -3512,7 +3512,7 @@ static Factory sActionFactories[] = {
     {0xfc98124d, Factory::make<action::OctarockBulletLExplode>},
     {0xfcafb0ac, Factory::make<action::UKingEmitEffectLoopAction>},
     {0xfd2106e7, Factory::make<action::GanonWeaponNearAttack>},
-    {0xfd2eb2f0, Factory::make<action::DemoVoiceTrigger>},
+    {0xfd2eb2f0, Factory::make<ksys::game::DemoVoiceTrigger>},
     {0xfd5dbda0, Factory::make<action::PlayerSwimWait>},
     {0xfd7107e3, Factory::make<action::NPCDyeShopSelectMaterial>},
     {0xfd74ffc3, Factory::make<action::ForkASTrgDeleteEquip>},
@@ -3533,7 +3533,7 @@ static Factory sActionFactories[] = {
     {0xff5b91eb, Factory::make<action::OpenPouchAddStockNum>},
     {0xff5d48c7, Factory::make<action::EmitElectricWaterBall>},
     {0xff738094, Factory::make<action::WaterSurfaceModelOnly>},
-    {0xffb34108, Factory::make<action::DefRandomMoveAction>},
+    {0xffb34108, Factory::make<ksys::game::DefRandomMoveAction>},
     {0xffb93fbf, Factory::make<action::PlayerWeaponThrow>},
     {0xffc6a393, Factory::make<action::LinearFlyAttack>},
 };

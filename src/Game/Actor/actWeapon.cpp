@@ -2,10 +2,10 @@
 #include <random/seadGlobalRandom.h>
 #include "Game/UI/uiPauseMenuDataMgr.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
-#include "KingSystem/ActorSystem/actGlobalParameter.h"
 #include "KingSystem/ActorSystem/actInfoCommon.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
+#include "KingSystem/Game/GlobalParameter.h"
 #include "KingSystem/GameData/gdtCommonFlagsUtils.h"
 #include "KingSystem/Resource/Actor/resResourceGParamList.h"
 #include "KingSystem/Resource/GeneralParamList/resGParamListObjectGlobal.h"
@@ -271,9 +271,9 @@ bool WeaponModifierInfo::pickRandomModifierAmiibo(const WeaponModifierRanges& ra
             setModifierFloat(WeaponModifier::AddRapidFire, ranges.addRapidFireMin);
         return true;
     case WeaponModifier::AddSurfMaster: {
-        if (!ksys::act::GlobalParameter::instance())
+        if (!ksys::game::GlobalParameter::instance())
             return true;
-        auto* param = ksys::act::GlobalParameter::instance()->getGlobalParam();
+        auto* param = ksys::game::GlobalParameter::instance()->getGlobalParam();
         if (param && param->mShieldSurfMasterFrictionRatio.ref() > 0.0) {
             setModifierFloat(WeaponModifier::AddSurfMaster,
                              param->mShieldSurfMasterFrictionRatio.ref());
@@ -367,9 +367,9 @@ bool WeaponModifierInfo::pickRandomModifier(const WeaponModifierRanges& ranges) 
         return true;
     }
     case WeaponModifier::AddSurfMaster: {
-        if (!ksys::act::GlobalParameter::instance())
+        if (!ksys::game::GlobalParameter::instance())
             return true;
-        auto* param = ksys::act::GlobalParameter::instance()->getGlobalParam();
+        auto* param = ksys::game::GlobalParameter::instance()->getGlobalParam();
         if (param && param->mShieldSurfMasterFrictionRatio.ref() > 0.0) {
             setModifierFloat(WeaponModifier::AddSurfMaster,
                              param->mShieldSurfMasterFrictionRatio.ref());
