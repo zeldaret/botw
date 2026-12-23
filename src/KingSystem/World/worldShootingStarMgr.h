@@ -31,7 +31,7 @@ public:
     bool isStarPositionValid();
     static void setShootingStarHours(int start, int end, int hr_unk);
     static void resetStarPosition();
-    static void resetStarProperty();
+    static void resetTargetPos();
 
     s32 mFallHour = 0;
     s32 mFallMinute = 0;
