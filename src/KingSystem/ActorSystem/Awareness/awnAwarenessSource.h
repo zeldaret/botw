@@ -101,7 +101,9 @@ public:
     sead::Matrix34f mMtx{};
     sead::Vector3f mPos{};
     sead::Vector3f _94{};
-    sead::Vector3f _a0{};
+    float _a0;
+    float mTerrorLevel;  //_a4;
+    float _a8;
     float _ac;
 };
 

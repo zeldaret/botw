@@ -2,18 +2,33 @@
 
 #include <math/seadMatrix.h>
 #include <math/seadVector.h>
+#include <mc/seadJobQueue.h>
 #include <prim/seadRuntimeTypeInfo.h>
+#include "Game/Actor/actNoticedActorLinks.h"
 #include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
 #include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
 #include "KingSystem/ActorSystem/Awareness/awnAwarenessSource.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actMessageSender.h"
 #include "KingSystem/Utils/Thread/MessageTransceiverId.h"
 
+#include "checkSize.h"
+namespace ksys::awn {
+class AwarenessFilter;
+}
 namespace ksys::act {
 class AwarenessInstance;
-}
+}  // namespace ksys::act
+namespace uking::act {
+class NoticedActorLinks;
+}  // namespace uking::act
+
+struct ChangeMeStruct {
+    int _0;
+    u8 _4;
+};
 
 // NoticeResponse
 // Worked from EnemyNormal
@@ -80,11 +95,15 @@ KSYS_CHECK_SIZE_NX150(MessageReceiverAttackerNotice, 0x88);
 
 void resetEnemyTarget(ksys::act::Actor* actor);
 
-ksys::act::BaseProcLink* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
+void sendMessageToLinkedActorsByTag(ksys::act::Actor* actor, uking::act::MessageSender* msg,
+                                    const char* tag);
+
+uking::act::NoticedActorLinks* getEnemyOrNpcNoticedActorLinks(ksys::act::Actor* actor);
 
 void removeNoticedActorLinkFlagsFromAll(ksys::act::BaseProcLink* actor, u32 flags);
 
-void addNoticedActorLink(ksys::act::BaseProcLink* actor, ksys::act::BaseProcLink* base, int flag);
+void addNoticedActorLink(uking::act::NoticedActorLinks* links, ksys::act::BaseProcLink* base,
+                         int flag);
 
 sead::Vector3f* getEnemyTargetPos(ksys::act::Actor* actor);
 
@@ -92,7 +111,18 @@ ksys::act::BaseProcLink* getEnemyTargetLinkOrEmpty(ksys::act::Actor* actor);
 
 bool isDamageReactionBlockingCombatMaybe(ksys::act::Actor* actor);
 
+void removeNoticedActorLinkFlagsFromAll(uking::act::NoticedActorLinks* links, int flag);
+
 class EnemyNormal : public ksys::act::ai::Ai {
+    class MessageSenderPos : public uking::act::MessageSender {
+    public:
+        MessageSenderPos();
+        virtual ~MessageSenderPos() = default;
+        sead::Vector3f pos;
+        sead::JobQueueLock mLock;
+        void* getUserData() override;
+    };
+
     SEAD_RTTI_OVERRIDE(EnemyNormal, ksys::act::ai::Ai)
 public:
     explicit EnemyNormal(const InitArg& arg);
@@ -112,6 +142,8 @@ public:
     ksys::awn::AwarenessSource* findAwarenessSourceForNoticeKind(bool state, int type, int _4,
                                                                  u16* flags);
     bool tryGetCurrentTargetInfoByKind(TargetInfo* info, int type, NoticeResponse* notice);
+
+    bool getSoundTargetInfo(TargetInfo* info);
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
@@ -178,33 +210,34 @@ public:
     virtual bool isOutsideTerritory(sead::Vector3f* pos, ksys::act::BaseProcLink* link, bool flag);
     virtual bool isInTerritory(sead::Vector3f* pos, ksys::act::BaseProcLink* link);  // 46
                                                                                      // 47
-    virtual void* findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware, int* par);
-    virtual void getTerritoryCenterPos(sead::Vector3f& pos);  // 48
-    virtual void getNoticeResponse();                         // 49
-    virtual void getNoticeResponseOnChidEnd();                // 50
-    virtual bool isInNoticeState();                           // 51
-    virtual int getNoticeType(int index);                     // 52
-    virtual int getNumNoticeTypes();                          // 53
-    virtual bool isWaiting();                                 // 54
-    virtual bool isGivingUpOrLost();                          // 55
-    virtual bool findNoticeTarget();                          // 56
-    virtual void setNoticeTarget();                           // 57
-    virtual void onNoticeTargetSet();                         // 58
-    virtual void updateChildTarget();                         // 59
-    virtual void getNextStateOnChildEnd();                    // 60
-    virtual void getNextStateOnChildChange();                 // 61
-    virtual void applyNextStateFlags();                       // 62
-    virtual bool overrideNextState();                         // 63
-    virtual void resetTarget();                               // 64
-    virtual bool allocTargetInfoMaybe(sead::Heap* heap);      // 65
-    virtual void findNoticeableSound();                       // 66
-    virtual void findNoticeTargetCandidate();                 // 67
-    virtual void findTerrorSource();                          // 68
-    virtual void changeToAttackReaction(TargetInfo* info);    // 69
-    virtual bool shouldGiveUpMaybe();                         // 70
-    virtual void findAttackReactionTarget();                  // 71
-    virtual void findInitialTarget();                         // 72
-    virtual bool shouldIgnoreNoticeMessages();                // 73
+    virtual void* findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware,
+                                                ksys::awn::AwarenessFilter* filter);
+    virtual void getTerritoryCenterPos(sead::Vector3f& pos);    // 48
+    virtual void getNoticeResponse();                           // 49
+    virtual void getNoticeResponseOnChidEnd();                  // 50
+    virtual bool isInNoticeState();                             // 51
+    virtual int getNoticeType(int index);                       // 52
+    virtual int getNumNoticeTypes();                            // 53
+    virtual bool isWaiting();                                   // 54
+    virtual bool isGivingUpOrLost();                            // 55
+    virtual bool findNoticeTarget();                            // 56
+    virtual void setNoticeTarget();                             // 57
+    virtual void onNoticeTargetSet();                           // 58
+    virtual void updateChildTarget();                           // 59
+    virtual void getNextStateOnChildEnd();                      // 60
+    virtual void getNextStateOnChildChange();                   // 61
+    virtual void applyNextStateFlags(ChangeMeStruct* notice);   // 62 Argument may be incorrect
+    virtual bool overrideNextState();                           // 63
+    virtual void resetTarget();                                 // 64
+    virtual bool allocTargetInfoMaybe(sead::Heap* heap);        // 65
+    virtual bool findNoticeableSound();                         // 66
+    virtual void findNoticeTargetCandidate();                   // 67
+    virtual bool findTerrorSource(TargetInfo* info, int flag);  // 68
+    virtual void changeToAttackReaction(TargetInfo* info);      // 69
+    virtual bool shouldGiveUpMaybe();                           // 70
+    virtual void findAttackReactionTarget();                    // 71
+    virtual void findInitialTarget();                           // 72
+    virtual bool shouldIgnoreNoticeMessages();                  // 73
 
 protected:
     // aitree_variable at offset 0x38
@@ -267,7 +300,9 @@ protected:
     int _1f8;                                           // 1f8
     int _1fc;                                           // 1fc
     MessageReceiverAttackerNotice mRecvAttackerNotice;  // 200
-    u8 pad_288[208];                                    // 288
+    u8 pad_288[88];                                     // 288
+    MessageSenderPos mMsgSendPos;                       // 2e0
+    u8 pad_308[80];                                     // 308
     float mSoundLostTimer_358;                          // 358
     float mSoundLostTimer_35c;                          // 35c
     float _360;                                         // 360

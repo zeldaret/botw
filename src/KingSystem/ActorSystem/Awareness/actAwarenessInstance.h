@@ -9,8 +9,6 @@
 
 namespace ksys::awn {
 
-class AwareDataList;
-
 class AwarenessSensor {
     SEAD_RTTI_BASE(AwarenessSensor)
 
@@ -54,8 +52,18 @@ public:
     u8* getAlertFlags() override;
 };
 
+class AwarenessTerrorSensor : public AwarenessSensor {
+public:
+    AwarenessTerrorSensor() = default;
+    ~AwarenessTerrorSensor() = default;
+
+    u8 _50[0x60 - 0x50];
+    u8* getAlertFlags() override;
+};
+
 KSYS_CHECK_SIZE_NX150(AwarenessSensor, 0x50);
 KSYS_CHECK_SIZE_NX150(AwarenessSightSensor, 0xe0);
+KSYS_CHECK_SIZE_NX150(AwarenessTerrorSensor, 0x60);
 
 // AwarenessInstance 0x8
 // AwarenessSightSensor   (subclass) 0xe0
@@ -79,10 +87,13 @@ public:
 
     u8 _8[0x260 - 0x8];
     awn::AwarenessSightSensor* mAwarenessSightSensor;  // 260
+    u8 _268[8];
+    awn::AwarenessTerrorSensor* mAwarenessTerrorSensor;  // 270
+    u8 _278[8];
     // awn::AwarenessHearingSensor *mAwarenessHearingSensor // 268
     // awn::AwarenessTerrorSensor *mAwarenessTerrorSensor // 270
     // awn::AwarenessWorrySensor *mAwarenessWorrySensor // 278
-    u8 _268[0x334 - 0x268];
+    u8 _280[0x334 - 0x280];
     s8 _334;
     u32 _338;
 

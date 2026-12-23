@@ -20,7 +20,7 @@ bool AwareDataList::allocBuffer(int count, sead::Heap* heap) {
 
 void AwareDataList::resetMaybe() {}
 
-void* AwareDataList::at(int index) {
+AwarenessSource* AwareDataList::at(int index) {
     return mArray.at(index);
 }
 

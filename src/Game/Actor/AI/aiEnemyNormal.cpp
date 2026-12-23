@@ -1,10 +1,16 @@
 
 #include "Game/Actor/AI/aiEnemyNormal.h"
 #include <random/seadGlobalRandom.h>
+#include "Game/Actor/Player/actPlayerInfo.h"
+#include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
 #include "KingSystem/ActorSystem/actAiInlineParam.h"
 #include "KingSystem/ActorSystem/aiRootAi.h"
 #include "KingSystem/System/Timer.h"
+
+namespace ksys::act {
+class NoticedActorLinks;
+}
 
 namespace uking::ai {
 
@@ -49,6 +55,125 @@ void EnemyNormal::loadParams_() {
     getMapUnitParam(&mTerritoryArea_m, "TerritoryArea");
     getAITreeVariable(&mPlayerSoundSealRefCount_a, "PlayerSoundSealRefCount");
     getAITreeVariable(&mSealNoPlayerAwnRequestCount_a, "SealNoPlayerAwnRequestCount");
+}
+
+// NON_MATHCING
+bool EnemyNormal::findTerrorSource(TargetInfo* info, int flag) {
+    auto aware = mActor->getAwarenessInstance();
+    ksys::awn::AwarenessSource* item = nullptr;
+    if (aware) {
+        if (!((flag + 9) & 0x10)) {
+            if (!aware->mAwarenessTerrorSensor) {
+                return false;
+            }
+            auto list = &aware->mAwarenessTerrorSensor->mAwareDataList;
+            if (list->size() < 1) {
+                return false;
+            }
+            item = list->at(0);
+        } else {
+            ksys::awn::IsNotTerrorSourceActorFilter filter;
+            if (!aware->mAwarenessTerrorSensor) {
+                item = nullptr;
+            } else {
+                item = aware->mAwarenessTerrorSensor->mAwareDataList.findNext(
+                    (ksys::awn::AwarenessFilter*)&filter);
+            }
+        }
+    }
+    if (item && *mNoticeTerrorLevel_s <= item->mTerrorLevel) {
+        info->mBaseProcLink = &item->mBaseProcLink;
+        info->mPos = item->mPos;
+        info->mMtx = item->mMtx;
+        return true;
+    }
+    return false;
+}
+
+void EnemyNormal::recordNoticePosAndNotifyLinkedActorsIfNearHome(sead::Vector3f& notice_pos) {
+    sead::Vector3f pos;
+    mActor->getHomePos(pos);
+    auto mtx = mActor->getMtx();
+    float dx = pos.x - mtx.m[0][3];
+    float dz = pos.z - mtx.m[2][3];
+    float dist = sqrt(dx * dx + dz * dz);
+    if (dist < *mHomePosRadius_s) {
+        mMsgSendPos.mLock.lock();
+        mMsgSendPos.pos = notice_pos;
+        mMsgSendPos.mLock.unlock();
+        sendMessageToLinkedActorsByTag(mActor, &mMsgSendPos, mFortressTag_s.cstr());
+    }
+}
+
+bool EnemyNormal::getSoundTargetInfo(TargetInfo* info) {
+    if (!findNoticeableSound()) {
+        if (mTimer_368 > 0.0 || !mRecvEnemyNotice.mReceived || mRecvEnemyNotice._58 != 1) {
+            return false;
+        }
+        auto links = getEnemyOrNpcNoticedActorLinks(mActor);
+        ksys::act::BaseProcLink* link = &mRecvEnemyNotice.mBaseProcLink_38[0];
+        if (links && links->hasLinkWithFlags(*link, 4, 0)) {
+            return false;
+        }
+        info->mBaseProcLink = link;
+        info->mPos = mRecvEnemyNotice._60;
+        ksys::act::ActorLinkConstDataAccess access;
+        ksys::act::acquireActor(link, &access);
+        info->mMtx = access.getActorMtx();
+    }
+    return true;
+}
+
+void EnemyNormal::clearOutsideTerritoryFlagMaybe() {
+    if (mFlagsEN & 4) {
+        if (!uking::act::PlayerInfo::instance()) {
+            mSubTerritoryArea = 0.0;
+            mFlagsEN &= ~4;
+        } else {
+            auto link = &uking::act::PlayerInfo::instance()->getPlayerLink();
+            sead::Vector3f pos;
+            mActor->getMtx().getTranslation(pos);
+            if (isInTerritory(&pos, link)) {
+                ksys::act::ActorLinkConstDataAccess access;
+                ksys::act::acquireActor(link, &access);
+                sead::Vector3f pos;
+                access.getActorMtx().getTranslation(pos);
+                if (isInTerritory(&pos, link)) {
+                    mSubTerritoryArea = 0.0;
+                    mFlagsEN &= ~4;
+                }
+            }
+        }
+    }
+}
+
+void EnemyNormal::applyNextStateFlags(ChangeMeStruct* notice) {
+    uking::act::NoticedActorLinks* links;
+    if ((links = getEnemyOrNpcNoticedActorLinks(mActor))) {
+        removeNoticedActorLinkFlagsFromAll(links, 8);
+    }
+    u8* flags = &notice->_4;
+    if (*flags & 1) {
+        mFlagsEN |= 4;
+        if (*mTerritoryArea > 2 * *mSubsTerritoryArea_s) {
+            mSubTerritoryArea = -*mSubsTerritoryArea_s;
+        } else {
+            mSubTerritoryArea = *mTerritoryArea * -0.5;
+        }
+        flags = &notice->_4;
+    }
+    if (*flags & 2) {
+        mRecvEnemyNotice.mReceived = false;
+        mRecvEnemyNotice.mBaseProcLink.reset();
+        (&mRecvEnemyNotice)->resetPayload();
+        if (!mRecvAttackerNotice.mReceived && (mFlagsEN & 2) == 0) {
+            mFlagsEN |= 2;
+            auto lodState = mActor->getLodState();
+            if (lodState) {
+                lodState->setFlag14(0x2000000);
+            }
+        }
+    }
 }
 
 bool EnemyNormal::isWaiting() {
@@ -98,7 +223,7 @@ void EnemyNormal::changeToTerrorNotice(TargetInfo* info) {
 }
 
 void EnemyNormal::changeToSoundNoticeState(TargetInfo* info) {
-    ksys::act::BaseProcLink* actor;
+    uking::act::NoticedActorLinks* actor;
     mFlagsEN = mFlagsEN & ~0x8;
     if (!ksys::act::isPlayerProfile(info->mBaseProcLink) &&
         (actor = getEnemyOrNpcNoticedActorLinks(mActor))) {
@@ -315,13 +440,14 @@ int EnemyNormal::getNoticeType(int index) {
     return NoticeTypes[index];
 }
 
-void* EnemyNormal::findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware, int* par3) {
+void* EnemyNormal::findAwarenessEntryInTerritory(ksys::act::AwarenessInstance* aware,
+                                                 ksys::awn::AwarenessFilter* filter) {
     ksys::awn::AwarenessSource* item;
     while (true) {
         if (!aware->mAwarenessSightSensor) {
             break;
         }
-        if (!(item = aware->mAwarenessSightSensor->mAwareDataList.findNext(par3))) {
+        if (!(item = aware->mAwarenessSightSensor->mAwareDataList.findNext(filter))) {
             break;
         }
         if (!isOutsideTerritory(&item->mPos, &item->mBaseProcLink, 0)) {
@@ -409,5 +535,3 @@ void MessageReceiverEnemyNotice::resetPayload() {
 }
 
 }  // namespace uking::ai
-
-namespace ksys::awn {}  // namespace ksys::awn

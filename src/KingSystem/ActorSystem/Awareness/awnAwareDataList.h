@@ -7,6 +7,29 @@
 
 namespace ksys::awn {
 
+class AwarenessFilter {
+public:
+    AwarenessFilter() = default;
+    virtual ~AwarenessFilter() = default;
+
+    virtual bool isMatch(AwarenessSource* item) = 0;
+
+    int _8 = -1;
+    int _c;
+    void* _10 = 0;
+    void* _18 = 0;
+    void* mAwarenessInstance = 0;  // 20
+};
+
+// This is in the incorrect place
+class IsNotTerrorSourceActorFilter : public AwarenessFilter {
+public:
+    IsNotTerrorSourceActorFilter() = default;
+    virtual ~IsNotTerrorSourceActorFilter() = default;
+
+    bool isMatch(AwarenessSource* item) override;
+};
+
 // Should this be a subclass of sead::ObjArray
 class AwareDataList {
 public:
@@ -16,11 +39,13 @@ public:
     void resetMaybe();
     bool allocBuffer(int count, sead::Heap* heap);
     void freeBuffer();
-    void* at(int index);
+    AwarenessSource* at(int index);
     void add();
     void insert(s32 index, const AwarenessSource& item);
 
-    AwarenessSource* findNext(int* par3);
+    inline int size() const { return mArray.size(); }
+
+    AwarenessSource* findNext(AwarenessFilter* filter);
 
     sead::ObjArray<AwarenessSource> mArray;
 };

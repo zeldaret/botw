@@ -128,6 +128,8 @@ public:
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
 
+    bool checkActorFlag2Prev(u32 flag) const;
+
 private:
     Actor* getActor() const;
 
