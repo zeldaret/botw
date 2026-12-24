@@ -1,24 +1,24 @@
-#include "Game/Actor/Action/actionAvoidingCloseMoveBase.h"
+#include "Game/Actor/Action/actionAvoidCloseMoveBase.h"
 
 namespace uking::action {
 
-AvoidingCloseMoveBase::AvoidingCloseMoveBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+AvoidCloseMoveBase::AvoidCloseMoveBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-AvoidingCloseMoveBase::~AvoidingCloseMoveBase() = default;
+AvoidCloseMoveBase::~AvoidCloseMoveBase() = default;
 
-bool AvoidingCloseMoveBase::init_(sead::Heap* heap) {
+bool AvoidCloseMoveBase::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
-void AvoidingCloseMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void AvoidCloseMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }
 
-void AvoidingCloseMoveBase::leave_() {
+void AvoidCloseMoveBase::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-void AvoidingCloseMoveBase::loadParams_() {
+void AvoidCloseMoveBase::loadParams_() {
     getStaticParam(&mWeaponIdx_s, "WeaponIdx");
     getStaticParam(&mSpeed_s, "Speed");
     getStaticParam(&mRotSpd_s, "RotSpd");
@@ -28,7 +28,7 @@ void AvoidingCloseMoveBase::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
-void AvoidingCloseMoveBase::calc_() {
+void AvoidCloseMoveBase::calc_() {
     ksys::act::ai::Action::calc_();
 }
 

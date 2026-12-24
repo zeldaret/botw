@@ -191,12 +191,12 @@ target_sources(uking PRIVATE
   actionAttackPartBind.h
   actionAttackWithAS.cpp
   actionAttackWithAS.h
-  actionAvoidingCloseMoveActionBase.cpp
-  actionAvoidingCloseMoveActionBase.h
-  actionAvoidingCloseMoveActionWithAcc.cpp
-  actionAvoidingCloseMoveActionWithAcc.h
-  actionAvoidingCloseMoveBase.cpp
-  actionAvoidingCloseMoveBase.h
+  actionAvoidCloseMove.cpp
+  actionAvoidCloseMove.h
+  actionAvoidCloseMoveAcc.cpp
+  actionAvoidCloseMoveAcc.h
+  actionAvoidCloseMoveBase.cpp
+  actionAvoidCloseMoveBase.h
   actionAwarenessShareOnePartsASPlay.cpp
   actionAwarenessShareOnePartsASPlay.h
   actionBackFlip.cpp

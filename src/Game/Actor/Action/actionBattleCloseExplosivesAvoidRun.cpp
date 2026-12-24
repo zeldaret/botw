@@ -16,7 +16,7 @@ void BattleCloseExplosivesAvoidRun::leave_() {
 }
 
 void BattleCloseExplosivesAvoidRun::loadParams_() {
-    AvoidingCloseMoveActionBase::loadParams_();
+    AvoidCloseMove::loadParams_();
     getStaticParam(&mDamageIgnoreDist_s, "DamageIgnoreDist");
 }
 

@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class AvoidingCloseMoveBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(AvoidingCloseMoveBase, ksys::act::ai::Action)
+class AvoidCloseMoveBase : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(AvoidCloseMoveBase, ksys::act::ai::Action)
 public:
-    explicit AvoidingCloseMoveBase(const InitArg& arg);
-    ~AvoidingCloseMoveBase() override;
+    explicit AvoidCloseMoveBase(const InitArg& arg);
+    ~AvoidCloseMoveBase() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

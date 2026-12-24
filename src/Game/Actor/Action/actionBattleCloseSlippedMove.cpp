@@ -2,29 +2,28 @@
 
 namespace uking::action {
 
-BattleCloseSlippedMove::BattleCloseSlippedMove(const InitArg& arg)
-    : AvoidingCloseMoveActionWithAcc(arg) {}
+BattleCloseSlippedMove::BattleCloseSlippedMove(const InitArg& arg) : AvoidCloseMoveAcc(arg) {}
 
 BattleCloseSlippedMove::~BattleCloseSlippedMove() = default;
 
 bool BattleCloseSlippedMove::init_(sead::Heap* heap) {
-    return AvoidingCloseMoveActionWithAcc::init_(heap);
+    return AvoidCloseMoveAcc::init_(heap);
 }
 
 void BattleCloseSlippedMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    AvoidingCloseMoveActionWithAcc::enter_(params);
+    AvoidCloseMoveAcc::enter_(params);
 }
 
 void BattleCloseSlippedMove::leave_() {
-    AvoidingCloseMoveActionWithAcc::leave_();
+    AvoidCloseMoveAcc::leave_();
 }
 
 void BattleCloseSlippedMove::loadParams_() {
-    AvoidingCloseMoveActionWithAcc::loadParams_();
+    AvoidCloseMoveAcc::loadParams_();
 }
 
 void BattleCloseSlippedMove::calc_() {
-    AvoidingCloseMoveActionWithAcc::calc_();
+    AvoidCloseMoveAcc::calc_();
 }
 
 }  // namespace uking::action

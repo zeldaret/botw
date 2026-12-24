@@ -17,7 +17,7 @@ void BattleCloseGuardWalk::leave_() {
 }
 
 void BattleCloseGuardWalk::loadParams_() {
-    AvoidingCloseMoveActionBase::loadParams_();
+    AvoidCloseMove::loadParams_();
 }
 
 void BattleCloseGuardWalk::calc_() {

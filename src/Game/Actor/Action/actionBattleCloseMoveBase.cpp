@@ -2,22 +2,22 @@
 
 namespace uking::action {
 
-BattleCloseMoveBase::BattleCloseMoveBase(const InitArg& arg) : AvoidingCloseMoveActionBase(arg) {}
+BattleCloseMoveBase::BattleCloseMoveBase(const InitArg& arg) : AvoidCloseMove(arg) {}
 
 bool BattleCloseMoveBase::init_(sead::Heap* heap) {
-    return AvoidingCloseMoveActionBase::init_(heap);
+    return AvoidCloseMove::init_(heap);
 }
 
 void BattleCloseMoveBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    AvoidingCloseMoveActionBase::enter_(params);
+    AvoidCloseMove::enter_(params);
 }
 
 void BattleCloseMoveBase::leave_() {
-    AvoidingCloseMoveActionBase::leave_();
+    AvoidCloseMove::leave_();
 }
 
 void BattleCloseMoveBase::calc_() {
-    AvoidingCloseMoveActionBase::calc_();
+    AvoidCloseMove::calc_();
 }
 
 }  // namespace uking::action

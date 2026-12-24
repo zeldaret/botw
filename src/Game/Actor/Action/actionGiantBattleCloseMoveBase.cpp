@@ -19,7 +19,7 @@ void GiantBattleCloseMoveBase::leave_() {
 }
 
 void GiantBattleCloseMoveBase::loadParams_() {
-    AvoidingCloseMoveActionBase::loadParams_();
+    AvoidCloseMove::loadParams_();
     getStaticParam(&mVibrationPower_s, "VibrationPower");
 }
 

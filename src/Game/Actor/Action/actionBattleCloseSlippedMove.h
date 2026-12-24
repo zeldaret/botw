@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionAvoidingCloseMoveActionWithAcc.h"
+#include "Game/Actor/Action/actionAvoidCloseMoveAcc.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class BattleCloseSlippedMove : public AvoidingCloseMoveActionWithAcc {
-    SEAD_RTTI_OVERRIDE(BattleCloseSlippedMove, AvoidingCloseMoveActionWithAcc)
+class BattleCloseSlippedMove : public AvoidCloseMoveAcc {
+    SEAD_RTTI_OVERRIDE(BattleCloseSlippedMove, AvoidCloseMoveAcc)
 public:
     explicit BattleCloseSlippedMove(const InitArg& arg);
     ~BattleCloseSlippedMove() override;
