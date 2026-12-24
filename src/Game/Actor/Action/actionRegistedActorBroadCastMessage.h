@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRegistedActorSetActionBase.h"
+#include "Game/Actor/Action/actionRegistedActorUnitAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class RegistedActorBroadCastMessage : public RegistedActorSetActionBase {
-    SEAD_RTTI_OVERRIDE(RegistedActorBroadCastMessage, RegistedActorSetActionBase)
+class RegistedActorBroadCastMessage : public RegistedActorUnitAction {
+    SEAD_RTTI_OVERRIDE(RegistedActorBroadCastMessage, RegistedActorUnitAction)
 public:
     explicit RegistedActorBroadCastMessage(const InitArg& arg);
     ~RegistedActorBroadCastMessage() override;

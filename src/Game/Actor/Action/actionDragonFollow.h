@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionAppearFollowChallenge.h"
+#include "Game/Actor/Action/actionAoCChallengeRing.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class DragonFollow : public AppearFollowChallenge {
-    SEAD_RTTI_OVERRIDE(DragonFollow, AppearFollowChallenge)
+class DragonFollow : public AoCChallengeRing {
+    SEAD_RTTI_OVERRIDE(DragonFollow, AoCChallengeRing)
 public:
     explicit DragonFollow(const InitArg& arg);
     ~DragonFollow() override;

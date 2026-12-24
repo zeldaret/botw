@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionASPlayRotateTurnToTarget.h"
+#include "Game/Actor/Action/actionASPlayRotateToTarget.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class FollowIgniteToBonePos : public ASPlayRotateTurnToTarget {
-    SEAD_RTTI_OVERRIDE(FollowIgniteToBonePos, ASPlayRotateTurnToTarget)
+class FollowIgniteToBonePos : public ASPlayRotateToTarget {
+    SEAD_RTTI_OVERRIDE(FollowIgniteToBonePos, ASPlayRotateToTarget)
 public:
     explicit FollowIgniteToBonePos(const InitArg& arg);
     ~FollowIgniteToBonePos() override;

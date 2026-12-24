@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionEnemyFortressChatLookBase.h"
+#include "Game/Actor/Action/actionEnemyFortressChatSendMessageBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class EnemyFortressChatTurn : public EnemyFortressChatLookBase {
-    SEAD_RTTI_OVERRIDE(EnemyFortressChatTurn, EnemyFortressChatLookBase)
+class EnemyFortressChatTurn : public EnemyFortressChatSendMessageBase {
+    SEAD_RTTI_OVERRIDE(EnemyFortressChatTurn, EnemyFortressChatSendMessageBase)
 public:
     explicit EnemyFortressChatTurn(const InitArg& arg);
     ~EnemyFortressChatTurn() override;

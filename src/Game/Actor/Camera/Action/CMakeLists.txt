@@ -105,8 +105,8 @@ target_sources(uking PRIVATE
   actionCameraShieldSurfing.h
   actionCameraTail.cpp
   actionCameraTail.h
-  actionCameraTrackBase.cpp
-  actionCameraTrackBase.h
+  actionCameraTarget.cpp
+  actionCameraTarget.h
   actionCameraWakeboard.cpp
   actionCameraWakeboard.h
   actionCameraWaterfallClimb.cpp

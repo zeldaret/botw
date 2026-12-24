@@ -3,29 +3,29 @@
 namespace uking::action {
 
 GiantOneHandAttackWithLegTurn::GiantOneHandAttackWithLegTurn(const InitArg& arg)
-    : OneHandActionWithLegTurn(arg) {}
+    : OneHandAttackWithLegTurn(arg) {}
 
 GiantOneHandAttackWithLegTurn::~GiantOneHandAttackWithLegTurn() = default;
 
 bool GiantOneHandAttackWithLegTurn::init_(sead::Heap* heap) {
-    return OneHandActionWithLegTurn::init_(heap);
+    return OneHandAttackWithLegTurn::init_(heap);
 }
 
 void GiantOneHandAttackWithLegTurn::enter_(ksys::act::ai::InlineParamPack* params) {
-    OneHandActionWithLegTurn::enter_(params);
+    OneHandAttackWithLegTurn::enter_(params);
 }
 
 void GiantOneHandAttackWithLegTurn::leave_() {
-    OneHandActionWithLegTurn::leave_();
+    OneHandAttackWithLegTurn::leave_();
 }
 
 void GiantOneHandAttackWithLegTurn::loadParams_() {
-    OneHandActionWithLegTurn::loadParams_();
+    OneHandAttackWithLegTurn::loadParams_();
     // FIXME: CALL sub_71007050F0 @ 0x71007050f0
 }
 
 void GiantOneHandAttackWithLegTurn::calc_() {
-    OneHandActionWithLegTurn::calc_();
+    OneHandAttackWithLegTurn::calc_();
 }
 
 }  // namespace uking::action

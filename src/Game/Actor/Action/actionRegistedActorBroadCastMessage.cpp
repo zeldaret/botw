@@ -3,28 +3,28 @@
 namespace uking::action {
 
 RegistedActorBroadCastMessage::RegistedActorBroadCastMessage(const InitArg& arg)
-    : RegistedActorSetActionBase(arg) {}
+    : RegistedActorUnitAction(arg) {}
 
 RegistedActorBroadCastMessage::~RegistedActorBroadCastMessage() = default;
 
 bool RegistedActorBroadCastMessage::init_(sead::Heap* heap) {
-    return RegistedActorSetActionBase::init_(heap);
+    return RegistedActorUnitAction::init_(heap);
 }
 
 void RegistedActorBroadCastMessage::enter_(ksys::act::ai::InlineParamPack* params) {
-    RegistedActorSetActionBase::enter_(params);
+    RegistedActorUnitAction::enter_(params);
 }
 
 void RegistedActorBroadCastMessage::leave_() {
-    RegistedActorSetActionBase::leave_();
+    RegistedActorUnitAction::leave_();
 }
 
 void RegistedActorBroadCastMessage::loadParams_() {
-    RegistedActorSetActionBase::loadParams_();
+    RegistedActorUnitAction::loadParams_();
 }
 
 void RegistedActorBroadCastMessage::calc_() {
-    RegistedActorSetActionBase::calc_();
+    RegistedActorUnitAction::calc_();
 }
 
 }  // namespace uking::action

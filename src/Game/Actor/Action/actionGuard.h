@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionKnockBackHitImpactForce.h"
+#include "Game/Actor/Action/actionKnockBackBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class Guard : public KnockBackHitImpactForce {
-    SEAD_RTTI_OVERRIDE(Guard, KnockBackHitImpactForce)
+class Guard : public KnockBackBase {
+    SEAD_RTTI_OVERRIDE(Guard, KnockBackBase)
 public:
     explicit Guard(const InitArg& arg);
 

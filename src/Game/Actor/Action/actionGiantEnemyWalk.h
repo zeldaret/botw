@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionGiantEnemyMoveWithVibration.h"
+#include "Game/Actor/Action/actionGiantEnemyMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class GiantEnemyWalk : public GiantEnemyMoveWithVibration {
-    SEAD_RTTI_OVERRIDE(GiantEnemyWalk, GiantEnemyMoveWithVibration)
+class GiantEnemyWalk : public GiantEnemyMoveBase {
+    SEAD_RTTI_OVERRIDE(GiantEnemyWalk, GiantEnemyMoveBase)
 public:
     explicit GiantEnemyWalk(const InitArg& arg);
     ~GiantEnemyWalk() override;

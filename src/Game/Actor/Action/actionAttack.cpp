@@ -2,25 +2,25 @@
 
 namespace uking::action {
 
-Attack::Attack(const InitArg& arg) : StoppingAttackBase(arg) {}
+Attack::Attack(const InitArg& arg) : StopWeaponAttackBase(arg) {}
 
 Attack::~Attack() = default;
 
 void Attack::enter_(ksys::act::ai::InlineParamPack* params) {
-    StoppingAttackBase::enter_(params);
+    StopWeaponAttackBase::enter_(params);
 }
 
 void Attack::leave_() {
-    StoppingAttackBase::leave_();
+    StopWeaponAttackBase::leave_();
 }
 
 void Attack::loadParams_() {
-    StoppingAttackBase::loadParams_();
+    StopWeaponAttackBase::loadParams_();
     getStaticParam(&mASName_s, "ASName");
 }
 
 void Attack::calc_() {
-    StoppingAttackBase::calc_();
+    StopWeaponAttackBase::calc_();
 }
 
 }  // namespace uking::action

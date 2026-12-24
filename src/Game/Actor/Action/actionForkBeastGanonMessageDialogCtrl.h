@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionForkBasicMessageDialogCtrl.h"
+#include "Game/Actor/Action/actionForkAutoCloseMessageDialogCtrl.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class ForkBeastGanonMessageDialogCtrl : public ForkBasicMessageDialogCtrl {
-    SEAD_RTTI_OVERRIDE(ForkBeastGanonMessageDialogCtrl, ForkBasicMessageDialogCtrl)
+class ForkBeastGanonMessageDialogCtrl : public ForkAutoCloseMessageDialogCtrl {
+    SEAD_RTTI_OVERRIDE(ForkBeastGanonMessageDialogCtrl, ForkAutoCloseMessageDialogCtrl)
 public:
     explicit ForkBeastGanonMessageDialogCtrl(const InitArg& arg);
     ~ForkBeastGanonMessageDialogCtrl() override;

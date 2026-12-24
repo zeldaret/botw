@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionWillBallBase.h"
+#include "Game/Actor/Action/actionWillBallMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class WillBallAttack : public WillBallBase {
-    SEAD_RTTI_OVERRIDE(WillBallAttack, WillBallBase)
+class WillBallAttack : public WillBallMove {
+    SEAD_RTTI_OVERRIDE(WillBallAttack, WillBallMove)
 public:
     explicit WillBallAttack(const InitArg& arg);
     ~WillBallAttack() override;

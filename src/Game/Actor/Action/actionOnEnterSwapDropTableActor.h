@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionOnEnterSwapDropTable.h"
+#include "Game/Actor/Action/actionOnEnterSwapActorFromDropTable.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class OnEnterSwapDropTableActor : public OnEnterSwapDropTable {
-    SEAD_RTTI_OVERRIDE(OnEnterSwapDropTableActor, OnEnterSwapDropTable)
+class OnEnterSwapDropTableActor : public OnEnterSwapActorFromDropTable {
+    SEAD_RTTI_OVERRIDE(OnEnterSwapDropTableActor, OnEnterSwapActorFromDropTable)
 public:
     explicit OnEnterSwapDropTableActor(const InitArg& arg);
     ~OnEnterSwapDropTableActor() override;

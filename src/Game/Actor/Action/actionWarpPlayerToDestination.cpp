@@ -2,24 +2,24 @@
 
 namespace uking::action {
 
-WarpPlayerToDestination::WarpPlayerToDestination(const InitArg& arg) : DestPlayerWarpBase(arg) {}
+WarpPlayerToDestination::WarpPlayerToDestination(const InitArg& arg) : DemoWarpPlayerBase(arg) {}
 
 WarpPlayerToDestination::~WarpPlayerToDestination() = default;
 
 bool WarpPlayerToDestination::init_(sead::Heap* heap) {
-    return DestPlayerWarpBase::init_(heap);
+    return DemoWarpPlayerBase::init_(heap);
 }
 
 void WarpPlayerToDestination::enter_(ksys::act::ai::InlineParamPack* params) {
-    DestPlayerWarpBase::enter_(params);
+    DemoWarpPlayerBase::enter_(params);
 }
 
 void WarpPlayerToDestination::leave_() {
-    DestPlayerWarpBase::leave_();
+    DemoWarpPlayerBase::leave_();
 }
 
 void WarpPlayerToDestination::loadParams_() {
-    DestPlayerWarpBase::loadParams_();
+    DemoWarpPlayerBase::loadParams_();
     getDynamicParam(&mDestinationX_d, "DestinationX");
     getDynamicParam(&mDestinationY_d, "DestinationY");
     getDynamicParam(&mDestinationZ_d, "DestinationZ");
@@ -27,7 +27,7 @@ void WarpPlayerToDestination::loadParams_() {
 }
 
 void WarpPlayerToDestination::calc_() {
-    DestPlayerWarpBase::calc_();
+    DemoWarpPlayerBase::calc_();
 }
 
 }  // namespace uking::action

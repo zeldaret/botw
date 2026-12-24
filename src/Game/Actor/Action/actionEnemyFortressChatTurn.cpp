@@ -2,29 +2,30 @@
 
 namespace uking::action {
 
-EnemyFortressChatTurn::EnemyFortressChatTurn(const InitArg& arg) : EnemyFortressChatLookBase(arg) {}
+EnemyFortressChatTurn::EnemyFortressChatTurn(const InitArg& arg)
+    : EnemyFortressChatSendMessageBase(arg) {}
 
 EnemyFortressChatTurn::~EnemyFortressChatTurn() = default;
 
 bool EnemyFortressChatTurn::init_(sead::Heap* heap) {
-    return EnemyFortressChatLookBase::init_(heap);
+    return EnemyFortressChatSendMessageBase::init_(heap);
 }
 
 void EnemyFortressChatTurn::enter_(ksys::act::ai::InlineParamPack* params) {
-    EnemyFortressChatLookBase::enter_(params);
+    EnemyFortressChatSendMessageBase::enter_(params);
 }
 
 void EnemyFortressChatTurn::leave_() {
-    EnemyFortressChatLookBase::leave_();
+    EnemyFortressChatSendMessageBase::leave_();
 }
 
 void EnemyFortressChatTurn::loadParams_() {
-    EnemyFortressChatLookBase::loadParams_();
+    EnemyFortressChatSendMessageBase::loadParams_();
     getDynamicParam(&mTargetActor_d, "TargetActor");
 }
 
 void EnemyFortressChatTurn::calc_() {
-    EnemyFortressChatLookBase::calc_();
+    EnemyFortressChatSendMessageBase::calc_();
 }
 
 }  // namespace uking::action

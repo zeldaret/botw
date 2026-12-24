@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionEquipHornUseBase.h"
+#include "Game/Actor/Action/actionEquipWeaponUse.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class HornUse : public EquipHornUseBase {
-    SEAD_RTTI_OVERRIDE(HornUse, EquipHornUseBase)
+class HornUse : public EquipWeaponUse {
+    SEAD_RTTI_OVERRIDE(HornUse, EquipWeaponUse)
 public:
     explicit HornUse(const InitArg& arg);
     ~HornUse() override;

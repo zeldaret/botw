@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionTurnGiantAttack.h"
+#include "Game/Actor/Action/actionTurnByASEvent.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class AttackWithAS : public TurnGiantAttack {
-    SEAD_RTTI_OVERRIDE(AttackWithAS, TurnGiantAttack)
+class AttackWithAS : public TurnByASEvent {
+    SEAD_RTTI_OVERRIDE(AttackWithAS, TurnByASEvent)
 public:
     explicit AttackWithAS(const InitArg& arg);
     ~AttackWithAS() override;

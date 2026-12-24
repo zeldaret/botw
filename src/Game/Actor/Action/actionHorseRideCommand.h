@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionHorseRideOneTimeCommandBase.h"
+#include "Game/Actor/Action/actionHorseRideOneTimeLookASPlay.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class HorseRideCommand : public HorseRideOneTimeCommandBase {
-    SEAD_RTTI_OVERRIDE(HorseRideCommand, HorseRideOneTimeCommandBase)
+class HorseRideCommand : public HorseRideOneTimeLookASPlay {
+    SEAD_RTTI_OVERRIDE(HorseRideCommand, HorseRideOneTimeLookASPlay)
 public:
     explicit HorseRideCommand(const InitArg& arg);
     ~HorseRideCommand() override;

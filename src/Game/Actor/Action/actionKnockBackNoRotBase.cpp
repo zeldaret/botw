@@ -2,14 +2,14 @@
 
 namespace uking::action {
 
-KnockBackNoRotBase::KnockBackNoRotBase(const InitArg& arg) : KnockBackHitImpactForce(arg) {}
+KnockBackNoRotBase::KnockBackNoRotBase(const InitArg& arg) : KnockBackBase(arg) {}
 
 void KnockBackNoRotBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    KnockBackHitImpactForce::enter_(params);
+    KnockBackBase::enter_(params);
 }
 
 void KnockBackNoRotBase::calc_() {
-    KnockBackHitImpactForce::calc_();
+    KnockBackBase::calc_();
 }
 
 }  // namespace uking::action

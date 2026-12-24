@@ -19,7 +19,7 @@ void AnmDamage::leave_() {
 }
 
 void AnmDamage::loadParams_() {
-    KnockBackHitImpactForce::loadParams_();
+    KnockBackBase::loadParams_();
     getStaticParam(&mAS_s, "AS");
 }
 

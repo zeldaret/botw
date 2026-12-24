@@ -19,7 +19,7 @@ void ForkKnockBackNoRot::leave_() {
 }
 
 void ForkKnockBackNoRot::loadParams_() {
-    KnockBackHitImpactForce::loadParams_();
+    KnockBackBase::loadParams_();
 }
 
 void ForkKnockBackNoRot::calc_() {

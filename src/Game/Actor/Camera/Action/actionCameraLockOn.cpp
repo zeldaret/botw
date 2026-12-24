@@ -2,6 +2,6 @@
 
 namespace uking::action {
 
-CameraLockOn::CameraLockOn(const InitArg& arg) : CameraTrackBase(arg) {}
+CameraLockOn::CameraLockOn(const InitArg& arg) : CameraTarget(arg) {}
 
 }  // namespace uking::action

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionDisappearAndEscapeBase.h"
+#include "Game/Actor/Action/actionDisappear.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class ChuchuDissappearEscape : public DisappearAndEscapeBase {
-    SEAD_RTTI_OVERRIDE(ChuchuDissappearEscape, DisappearAndEscapeBase)
+class ChuchuDissappearEscape : public Disappear {
+    SEAD_RTTI_OVERRIDE(ChuchuDissappearEscape, Disappear)
 public:
     explicit ChuchuDissappearEscape(const InitArg& arg);
     ~ChuchuDissappearEscape() override;

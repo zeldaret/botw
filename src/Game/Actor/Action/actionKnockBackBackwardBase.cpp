@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-KnockBackBackwardBase::KnockBackBackwardBase(const InitArg& arg) : KnockBackHitImpactForce(arg) {}
+KnockBackBackwardBase::KnockBackBackwardBase(const InitArg& arg) : KnockBackBase(arg) {}
 
 KnockBackBackwardBase::~KnockBackBackwardBase() = default;
 
 bool KnockBackBackwardBase::init_(sead::Heap* heap) {
-    return KnockBackHitImpactForce::init_(heap);
+    return KnockBackBase::init_(heap);
 }
 
 void KnockBackBackwardBase::enter_(ksys::act::ai::InlineParamPack* params) {
-    KnockBackHitImpactForce::enter_(params);
+    KnockBackBase::enter_(params);
 }
 
 void KnockBackBackwardBase::leave_() {
-    KnockBackHitImpactForce::leave_();
+    KnockBackBase::leave_();
 }
 
 void KnockBackBackwardBase::loadParams_() {
-    KnockBackHitImpactForce::loadParams_();
+    KnockBackBase::loadParams_();
 }
 
 void KnockBackBackwardBase::calc_() {
-    KnockBackHitImpactForce::calc_();
+    KnockBackBase::calc_();
 }
 
 }  // namespace uking::action

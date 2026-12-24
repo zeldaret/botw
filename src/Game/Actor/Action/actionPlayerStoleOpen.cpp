@@ -2,10 +2,10 @@
 
 namespace uking::action {
 
-PlayerStoleOpen::PlayerStoleOpen(const InitArg& arg) : BindPlayerNodeEx(arg) {}
+PlayerStoleOpen::PlayerStoleOpen(const InitArg& arg) : BindPlayerNodeOpen(arg) {}
 
 void PlayerStoleOpen::enter_(ksys::act::ai::InlineParamPack* params) {
-    BindPlayerNodeEx::enter_(params);
+    BindPlayerNodeOpen::enter_(params);
 }
 
 void PlayerStoleOpen::loadParams_() {
@@ -14,7 +14,7 @@ void PlayerStoleOpen::loadParams_() {
 }
 
 void PlayerStoleOpen::calc_() {
-    BindPlayerNodeEx::calc_();
+    BindPlayerNodeOpen::calc_();
 }
 
 }  // namespace uking::action

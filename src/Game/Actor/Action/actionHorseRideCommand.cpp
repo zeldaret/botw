@@ -2,29 +2,29 @@
 
 namespace uking::action {
 
-HorseRideCommand::HorseRideCommand(const InitArg& arg) : HorseRideOneTimeCommandBase(arg) {}
+HorseRideCommand::HorseRideCommand(const InitArg& arg) : HorseRideOneTimeLookASPlay(arg) {}
 
 HorseRideCommand::~HorseRideCommand() = default;
 
 bool HorseRideCommand::init_(sead::Heap* heap) {
-    return HorseRideOneTimeCommandBase::init_(heap);
+    return HorseRideOneTimeLookASPlay::init_(heap);
 }
 
 void HorseRideCommand::enter_(ksys::act::ai::InlineParamPack* params) {
-    HorseRideOneTimeCommandBase::enter_(params);
+    HorseRideOneTimeLookASPlay::enter_(params);
 }
 
 void HorseRideCommand::leave_() {
-    HorseRideOneTimeCommandBase::leave_();
+    HorseRideOneTimeLookASPlay::leave_();
 }
 
 void HorseRideCommand::loadParams_() {
-    HorseRideOneTimeCommandBase::loadParams_();
+    HorseRideOneTimeLookASPlay::loadParams_();
     getStaticParam(&mCommandTiming_s, "CommandTiming");
 }
 
 void HorseRideCommand::calc_() {
-    HorseRideOneTimeCommandBase::calc_();
+    HorseRideOneTimeLookASPlay::calc_();
 }
 
 }  // namespace uking::action

@@ -3,29 +3,29 @@
 namespace uking::action {
 
 OnEnterSwapDropTableActor::OnEnterSwapDropTableActor(const InitArg& arg)
-    : OnEnterSwapDropTable(arg) {}
+    : OnEnterSwapActorFromDropTable(arg) {}
 
 OnEnterSwapDropTableActor::~OnEnterSwapDropTableActor() = default;
 
 bool OnEnterSwapDropTableActor::init_(sead::Heap* heap) {
-    return OnEnterSwapDropTable::init_(heap);
+    return OnEnterSwapActorFromDropTable::init_(heap);
 }
 
 void OnEnterSwapDropTableActor::enter_(ksys::act::ai::InlineParamPack* params) {
-    OnEnterSwapDropTable::enter_(params);
+    OnEnterSwapActorFromDropTable::enter_(params);
 }
 
 void OnEnterSwapDropTableActor::leave_() {
-    OnEnterSwapDropTable::leave_();
+    OnEnterSwapActorFromDropTable::leave_();
 }
 
 void OnEnterSwapDropTableActor::loadParams_() {
-    OnEnterSwapDropTable::loadParams_();
+    OnEnterSwapActorFromDropTable::loadParams_();
     getStaticParam(&mDieType_s, "DieType");
 }
 
 void OnEnterSwapDropTableActor::calc_() {
-    OnEnterSwapDropTable::calc_();
+    OnEnterSwapActorFromDropTable::calc_();
 }
 
 }  // namespace uking::action

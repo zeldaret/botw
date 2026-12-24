@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionDestPlayerWarpBase.h"
+#include "Game/Actor/Action/actionDemoWarpPlayerBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class WarpPlayerToDestination : public DestPlayerWarpBase {
-    SEAD_RTTI_OVERRIDE(WarpPlayerToDestination, DestPlayerWarpBase)
+class WarpPlayerToDestination : public DemoWarpPlayerBase {
+    SEAD_RTTI_OVERRIDE(WarpPlayerToDestination, DemoWarpPlayerBase)
 public:
     explicit WarpPlayerToDestination(const InitArg& arg);
     ~WarpPlayerToDestination() override;
