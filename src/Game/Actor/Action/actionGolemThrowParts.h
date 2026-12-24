@@ -5,11 +5,11 @@
 
 namespace uking::action {
 
-class GolemThrowPartsBase : public OnetimeStopBase {
-    SEAD_RTTI_OVERRIDE(GolemThrowPartsBase, OnetimeStopBase)
+class GolemThrowParts : public OnetimeStopBase {
+    SEAD_RTTI_OVERRIDE(GolemThrowParts, OnetimeStopBase)
 public:
-    explicit GolemThrowPartsBase(const InitArg& arg);
-    ~GolemThrowPartsBase() override;
+    explicit GolemThrowParts(const InitArg& arg);
+    ~GolemThrowParts() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

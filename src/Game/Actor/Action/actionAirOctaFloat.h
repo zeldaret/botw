@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionAirOctaMoveBase.h"
+#include "Game/Actor/Action/actionAirOctaMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class AirOctaFloat : public AirOctaMoveBase {
-    SEAD_RTTI_OVERRIDE(AirOctaFloat, AirOctaMoveBase)
+class AirOctaFloat : public AirOctaMove {
+    SEAD_RTTI_OVERRIDE(AirOctaFloat, AirOctaMove)
 public:
     explicit AirOctaFloat(const InitArg& arg);
     ~AirOctaFloat() override;

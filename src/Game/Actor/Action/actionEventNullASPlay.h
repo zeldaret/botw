@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class EventNullASPlayBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(EventNullASPlayBase, ksys::act::ai::Action)
+class EventNullASPlay : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(EventNullASPlay, ksys::act::ai::Action)
 public:
-    explicit EventNullASPlayBase(const InitArg& arg);
-    ~EventNullASPlayBase() override;
+    explicit EventNullASPlay(const InitArg& arg);
+    ~EventNullASPlay() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

@@ -1,25 +1,25 @@
-#include "Game/Actor/Action/actionEventNullASPlayBase.h"
+#include "Game/Actor/Action/actionEventNullASPlay.h"
 
 namespace uking::action {
 
-EventNullASPlayBase::EventNullASPlayBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+EventNullASPlay::EventNullASPlay(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-EventNullASPlayBase::~EventNullASPlayBase() = default;
+EventNullASPlay::~EventNullASPlay() = default;
 
-bool EventNullASPlayBase::init_(sead::Heap* heap) {
+bool EventNullASPlay::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
-void EventNullASPlayBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void EventNullASPlay::enter_(ksys::act::ai::InlineParamPack* params) {
     playAS(mASName_d.cstr(), *mIsIgnoreSame_d, *mASSlot_d, *mSequenceBank_d, -1.0);
     mFlags.set(ksys::act::ai::Action::Flag::Changeable);
 }
 
-void EventNullASPlayBase::leave_() {
+void EventNullASPlay::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-void EventNullASPlayBase::loadParams_() {
+void EventNullASPlay::loadParams_() {
     getDynamicParam(&mASSlot_d, "ASSlot");
     getDynamicParam(&mSequenceBank_d, "SequenceBank");
     getDynamicParam(&mIsIgnoreSame_d, "IsIgnoreSame");
@@ -27,7 +27,7 @@ void EventNullASPlayBase::loadParams_() {
     getDynamicParam(&mASName_d, "ASName");
 }
 
-void EventNullASPlayBase::calc_() {
+void EventNullASPlay::calc_() {
     if (!isFailed() && isFinishedAS(*mASSlot_d, *mSequenceBank_d)) {
         setFinished();
     }

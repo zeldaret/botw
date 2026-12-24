@@ -1,24 +1,24 @@
-#include "Game/Actor/Action/actionGolemThrowPartsBase.h"
+#include "Game/Actor/Action/actionGolemThrowParts.h"
 
 namespace uking::action {
 
-GolemThrowPartsBase::GolemThrowPartsBase(const InitArg& arg) : OnetimeStopBase(arg) {}
+GolemThrowParts::GolemThrowParts(const InitArg& arg) : OnetimeStopBase(arg) {}
 
-GolemThrowPartsBase::~GolemThrowPartsBase() = default;
+GolemThrowParts::~GolemThrowParts() = default;
 
-bool GolemThrowPartsBase::init_(sead::Heap* heap) {
+bool GolemThrowParts::init_(sead::Heap* heap) {
     return OnetimeStopBase::init_(heap);
 }
 
-void GolemThrowPartsBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void GolemThrowParts::enter_(ksys::act::ai::InlineParamPack* params) {
     OnetimeStopBase::enter_(params);
 }
 
-void GolemThrowPartsBase::leave_() {
+void GolemThrowParts::leave_() {
     OnetimeStopBase::leave_();
 }
 
-void GolemThrowPartsBase::loadParams_() {
+void GolemThrowParts::loadParams_() {
     StopBase::loadParams_();
     getStaticParam(&mASName_s, "ASName");
     getStaticParam(&mTgtBodyName_s, "TgtBodyName");
@@ -28,7 +28,7 @@ void GolemThrowPartsBase::loadParams_() {
     getAITreeVariable(&mGolemChemicalController_a, "GolemChemicalController");
 }
 
-void GolemThrowPartsBase::calc_() {
+void GolemThrowParts::calc_() {
     OnetimeStopBase::calc_();
 }
 

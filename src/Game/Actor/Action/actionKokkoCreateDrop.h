@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionCreateDropBase.h"
+#include "Game/Actor/Action/actionCreateDrop.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class KokkoCreateDrop : public CreateDropBase {
-    SEAD_RTTI_OVERRIDE(KokkoCreateDrop, CreateDropBase)
+class KokkoCreateDrop : public CreateDrop {
+    SEAD_RTTI_OVERRIDE(KokkoCreateDrop, CreateDrop)
 public:
     explicit KokkoCreateDrop(const InitArg& arg);
     ~KokkoCreateDrop() override;

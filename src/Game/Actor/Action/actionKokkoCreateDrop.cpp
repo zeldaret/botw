@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-KokkoCreateDrop::KokkoCreateDrop(const InitArg& arg) : CreateDropBase(arg) {}
+KokkoCreateDrop::KokkoCreateDrop(const InitArg& arg) : CreateDrop(arg) {}
 
 KokkoCreateDrop::~KokkoCreateDrop() = default;
 
 bool KokkoCreateDrop::init_(sead::Heap* heap) {
-    return CreateDropBase::init_(heap);
+    return CreateDrop::init_(heap);
 }
 
 void KokkoCreateDrop::enter_(ksys::act::ai::InlineParamPack* params) {
-    CreateDropBase::enter_(params);
+    CreateDrop::enter_(params);
 }
 
 void KokkoCreateDrop::leave_() {
-    CreateDropBase::leave_();
+    CreateDrop::leave_();
 }
 
 void KokkoCreateDrop::loadParams_() {
-    CreateDropBase::loadParams_();
+    CreateDrop::loadParams_();
 }
 
 void KokkoCreateDrop::calc_() {
-    CreateDropBase::calc_();
+    CreateDrop::calc_();
 }
 
 }  // namespace uking::action

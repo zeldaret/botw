@@ -1,24 +1,24 @@
-#include "Game/Actor/Action/actionMultiVacuumBase.h"
+#include "Game/Actor/Action/actionMultiVacuum.h"
 
 namespace uking::action {
 
-MultiVacuumBase::MultiVacuumBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+MultiVacuum::MultiVacuum(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-MultiVacuumBase::~MultiVacuumBase() = default;
+MultiVacuum::~MultiVacuum() = default;
 
-bool MultiVacuumBase::init_(sead::Heap* heap) {
+bool MultiVacuum::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
-void MultiVacuumBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void MultiVacuum::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }
 
-void MultiVacuumBase::leave_() {
+void MultiVacuum::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-void MultiVacuumBase::loadParams_() {
+void MultiVacuum::loadParams_() {
     getStaticParam(&mTime_s, "Time");
     getStaticParam(&mAddTimeVacuuming_s, "AddTimeVacuuming");
     getStaticParam(&mAddTimeNearVacuuming_s, "AddTimeNearVacuuming");
@@ -37,7 +37,7 @@ void MultiVacuumBase::loadParams_() {
     getStaticParam(&mVacuumPosOffset_s, "VacuumPosOffset");
 }
 
-void MultiVacuumBase::calc_() {
+void MultiVacuum::calc_() {
     ksys::act::ai::Action::calc_();
 }
 

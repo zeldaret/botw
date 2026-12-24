@@ -3,29 +3,29 @@
 namespace uking::action {
 
 MultiVacuumRotScaleTimeByDist::MultiVacuumRotScaleTimeByDist(const InitArg& arg)
-    : MultiVacuumRotBase(arg) {}
+    : MultiVacuumRot(arg) {}
 
 MultiVacuumRotScaleTimeByDist::~MultiVacuumRotScaleTimeByDist() = default;
 
 bool MultiVacuumRotScaleTimeByDist::init_(sead::Heap* heap) {
-    return MultiVacuumRotBase::init_(heap);
+    return MultiVacuumRot::init_(heap);
 }
 
 void MultiVacuumRotScaleTimeByDist::enter_(ksys::act::ai::InlineParamPack* params) {
-    MultiVacuumRotBase::enter_(params);
+    MultiVacuumRot::enter_(params);
 }
 
 void MultiVacuumRotScaleTimeByDist::leave_() {
-    MultiVacuumRotBase::leave_();
+    MultiVacuumRot::leave_();
 }
 
 void MultiVacuumRotScaleTimeByDist::loadParams_() {
-    MultiVacuumRotBase::loadParams_();
+    MultiVacuumRot::loadParams_();
     getStaticParam(&mMaxTimeDist_s, "MaxTimeDist");
 }
 
 void MultiVacuumRotScaleTimeByDist::calc_() {
-    MultiVacuumRotBase::calc_();
+    MultiVacuumRot::calc_();
 }
 
 }  // namespace uking::action

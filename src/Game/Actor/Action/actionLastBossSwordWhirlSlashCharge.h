@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class LastBossSwordWhirlSlashChargeBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(LastBossSwordWhirlSlashChargeBase, ksys::act::ai::Action)
+class LastBossSwordWhirlSlashCharge : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(LastBossSwordWhirlSlashCharge, ksys::act::ai::Action)
 public:
-    explicit LastBossSwordWhirlSlashChargeBase(const InitArg& arg);
-    ~LastBossSwordWhirlSlashChargeBase() override;
+    explicit LastBossSwordWhirlSlashCharge(const InitArg& arg);
+    ~LastBossSwordWhirlSlashCharge() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

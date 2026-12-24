@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class MultiVacuumBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(MultiVacuumBase, ksys::act::ai::Action)
+class MultiVacuum : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(MultiVacuum, ksys::act::ai::Action)
 public:
-    explicit MultiVacuumBase(const InitArg& arg);
-    ~MultiVacuumBase() override;
+    explicit MultiVacuum(const InitArg& arg);
+    ~MultiVacuum() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

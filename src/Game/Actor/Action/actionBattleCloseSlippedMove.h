@@ -1,14 +1,15 @@
 #pragma once
 
+#include "Game/Actor/Action/actionAvoidingCloseMoveActionWithAcc.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class CreateDropBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(CreateDropBase, ksys::act::ai::Action)
+class BattleCloseSlippedMove : public AvoidingCloseMoveActionWithAcc {
+    SEAD_RTTI_OVERRIDE(BattleCloseSlippedMove, AvoidingCloseMoveActionWithAcc)
 public:
-    explicit CreateDropBase(const InitArg& arg);
-    ~CreateDropBase() override;
+    explicit BattleCloseSlippedMove(const InitArg& arg);
+    ~BattleCloseSlippedMove() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

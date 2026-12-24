@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class GelJumpBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(GelJumpBase, ksys::act::ai::Action)
+class GelJump : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(GelJump, ksys::act::ai::Action)
 public:
-    explicit GelJumpBase(const InitArg& arg);
-    ~GelJumpBase() override;
+    explicit GelJump(const InitArg& arg);
+    ~GelJump() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

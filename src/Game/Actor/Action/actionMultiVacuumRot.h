@@ -1,15 +1,15 @@
 #pragma once
 
-#include "Game/Actor/Action/actionMultiVacuumBase.h"
+#include "Game/Actor/Action/actionMultiVacuum.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class MultiVacuumRotBase : public MultiVacuumBase {
-    SEAD_RTTI_OVERRIDE(MultiVacuumRotBase, MultiVacuumBase)
+class MultiVacuumRot : public MultiVacuum {
+    SEAD_RTTI_OVERRIDE(MultiVacuumRot, MultiVacuum)
 public:
-    explicit MultiVacuumRotBase(const InitArg& arg);
-    ~MultiVacuumRotBase() override;
+    explicit MultiVacuumRot(const InitArg& arg);
+    ~MultiVacuumRot() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

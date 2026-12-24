@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class DemoApplyDamageBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(DemoApplyDamageBase, ksys::act::ai::Action)
+class DemoApplyDamage : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(DemoApplyDamage, ksys::act::ai::Action)
 public:
-    explicit DemoApplyDamageBase(const InitArg& arg);
-    ~DemoApplyDamageBase() override;
+    explicit DemoApplyDamage(const InitArg& arg);
+    ~DemoApplyDamage() override;
 
     bool init_(sead::Heap* heap) override;
     void loadParams_() override;

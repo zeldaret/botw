@@ -1,24 +1,24 @@
-#include "Game/Actor/Action/actionGelJumpBase.h"
+#include "Game/Actor/Action/actionGelJump.h"
 
 namespace uking::action {
 
-GelJumpBase::GelJumpBase(const InitArg& arg) : ksys::act::ai::Action(arg) {}
+GelJump::GelJump(const InitArg& arg) : ksys::act::ai::Action(arg) {}
 
-GelJumpBase::~GelJumpBase() = default;
+GelJump::~GelJump() = default;
 
-bool GelJumpBase::init_(sead::Heap* heap) {
+bool GelJump::init_(sead::Heap* heap) {
     return ksys::act::ai::Action::init_(heap);
 }
 
-void GelJumpBase::enter_(ksys::act::ai::InlineParamPack* params) {
+void GelJump::enter_(ksys::act::ai::InlineParamPack* params) {
     ksys::act::ai::Action::enter_(params);
 }
 
-void GelJumpBase::leave_() {
+void GelJump::leave_() {
     ksys::act::ai::Action::leave_();
 }
 
-void GelJumpBase::loadParams_() {
+void GelJump::loadParams_() {
     getStaticParam(&mJumpNum_s, "JumpNum");
     getStaticParam(&mMoveBoneRotRatio_s, "MoveBoneRotRatio");
     getStaticParam(&mMoveBoneRotSpeedMin_s, "MoveBoneRotSpeedMin");
@@ -29,7 +29,7 @@ void GelJumpBase::loadParams_() {
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 
-void GelJumpBase::calc_() {
+void GelJump::calc_() {
     ksys::act::ai::Action::calc_();
 }
 

@@ -1,14 +1,14 @@
 #pragma once
 
-#include "Game/Actor/Action/actionEventNullASPlayBase.h"
+#include "Game/Actor/Action/actionEventNullASPlay.h"
 #include "Game/Actor/actTemporaryCharacterStateChanger.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class EventHoverNullASPlay : public EventNullASPlayBase {
-    SEAD_RTTI_OVERRIDE(EventHoverNullASPlay, EventNullASPlayBase)
+class EventHoverNullASPlay : public EventNullASPlay {
+    SEAD_RTTI_OVERRIDE(EventHoverNullASPlay, EventNullASPlay)
 public:
     explicit EventHoverNullASPlay(const InitArg& arg);
     ~EventHoverNullASPlay() override;

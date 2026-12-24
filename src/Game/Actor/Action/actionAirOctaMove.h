@@ -4,11 +4,11 @@
 
 namespace uking::action {
 
-class AirOctaMoveBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(AirOctaMoveBase, ksys::act::ai::Action)
+class AirOctaMove : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(AirOctaMove, ksys::act::ai::Action)
 public:
-    explicit AirOctaMoveBase(const InitArg& arg);
-    ~AirOctaMoveBase() override;
+    explicit AirOctaMove(const InitArg& arg);
+    ~AirOctaMove() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

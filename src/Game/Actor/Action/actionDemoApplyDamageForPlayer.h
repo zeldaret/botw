@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionDemoApplyDamageBase.h"
+#include "Game/Actor/Action/actionDemoApplyDamage.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class DemoApplyDamageForPlayer : public DemoApplyDamageBase {
-    SEAD_RTTI_OVERRIDE(DemoApplyDamageForPlayer, DemoApplyDamageBase)
+class DemoApplyDamageForPlayer : public DemoApplyDamage {
+    SEAD_RTTI_OVERRIDE(DemoApplyDamageForPlayer, DemoApplyDamage)
 public:
     explicit DemoApplyDamageForPlayer(const InitArg& arg);
     ~DemoApplyDamageForPlayer() override;
