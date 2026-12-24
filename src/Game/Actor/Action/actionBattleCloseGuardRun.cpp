@@ -2,12 +2,12 @@
 
 namespace uking::action {
 
-BattleCloseGuardRun::BattleCloseGuardRun(const InitArg& arg) : BattleCloseMoveAction(arg) {}
+BattleCloseGuardRun::BattleCloseGuardRun(const InitArg& arg) : BattleCloseMoveBase(arg) {}
 
 BattleCloseGuardRun::~BattleCloseGuardRun() = default;
 
 void BattleCloseGuardRun::enter_(ksys::act::ai::InlineParamPack* params) {
-    BattleCloseMoveAction::enter_(params);
+    BattleCloseMoveBase::enter_(params);
 }
 
 }  // namespace uking::action

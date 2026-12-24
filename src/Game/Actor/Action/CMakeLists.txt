@@ -1,8 +1,4 @@
 target_sources(uking PRIVATE
-  actionActionEx.cpp
-  actionActionEx.h
-  actionActionWithAS.cpp
-  actionActionWithAS.h
   actionActivateAttackSensor.cpp
   actionActivateAttackSensor.h
   actionActorInfoToGameDataFloat.cpp
@@ -23,8 +19,8 @@ target_sources(uking PRIVATE
   actionAirOctaFloat.h
   actionAirOctaMgr.cpp
   actionAirOctaMgr.h
-  actionAirOctaMoveBase.cpp
-  actionAirOctaMoveBase.h
+  actionAirOctaMove.cpp
+  actionAirOctaMove.h
   actionAirOctaNoticeTurn.cpp
   actionAirOctaNoticeTurn.h
   actionAirOctaReactionKorog.cpp
@@ -103,20 +99,18 @@ target_sources(uking PRIVATE
   actionAnmDrivenMoveAttack.h
   actionAnmDrivenSpeedBackWalk.cpp
   actionAnmDrivenSpeedBackWalk.h
-  actionAnmKnockBackShock.cpp
-  actionAnmKnockBackShock.h
   actionAnmTimingBackWalk.cpp
   actionAnmTimingBackWalk.h
   actionAnmToRagdollDie.cpp
   actionAnmToRagdollDie.h
   actionAnmUpDownMove.cpp
   actionAnmUpDownMove.h
+  actionAoCChallengeRing.cpp
+  actionAoCChallengeRing.h
   actionAppear.cpp
   actionAppear.h
   actionAppearDeathCounter.cpp
   actionAppearDeathCounter.h
-  actionAppearFollowChallenge.cpp
-  actionAppearFollowChallenge.h
   actionAppearFullPouchInfo.cpp
   actionAppearFullPouchInfo.h
   actionAppearGameOver.cpp
@@ -171,8 +165,8 @@ target_sources(uking PRIVATE
   actionAscendingCurrentFixedSize.h
   actionAscendingCurrentShieldable.cpp
   actionAscendingCurrentShieldable.h
-  actionASPlayRotateTurnToTarget.cpp
-  actionASPlayRotateTurnToTarget.h
+  actionASPlayRotateToTarget.cpp
+  actionASPlayRotateToTarget.h
   actionASPlaySimpleAnmDriven.cpp
   actionASPlaySimpleAnmDriven.h
   actionAssassinBossIronBallAppear.cpp
@@ -197,12 +191,12 @@ target_sources(uking PRIVATE
   actionAttackPartBind.h
   actionAttackWithAS.cpp
   actionAttackWithAS.h
-  actionAvoidingCloseMoveActionBase.cpp
-  actionAvoidingCloseMoveActionBase.h
-  actionAvoidingCloseMoveActionWithAcc.cpp
-  actionAvoidingCloseMoveActionWithAcc.h
-  actionAvoidingCloseMoveBase.cpp
-  actionAvoidingCloseMoveBase.h
+  actionAvoidCloseMove.cpp
+  actionAvoidCloseMove.h
+  actionAvoidCloseMoveAcc.cpp
+  actionAvoidCloseMoveAcc.h
+  actionAvoidCloseMoveBase.cpp
+  actionAvoidCloseMoveBase.h
   actionAwarenessShareOnePartsASPlay.cpp
   actionAwarenessShareOnePartsASPlay.h
   actionBackFlip.cpp
@@ -217,8 +211,8 @@ target_sources(uking PRIVATE
   actionBackStepAttack.h
   actionBackStepBase.cpp
   actionBackStepBase.h
-  actionBackStepToTarget.cpp
-  actionBackStepToTarget.h
+  actionBackStepFromTarget.cpp
+  actionBackStepFromTarget.h
   actionBackStepToTargetPos.cpp
   actionBackStepToTargetPos.h
   actionBackSwim.cpp
@@ -243,8 +237,8 @@ target_sources(uking PRIVATE
   actionBasicSignalChangeDamping.h
   actionBasicSignalEnemyForceNotice.cpp
   actionBasicSignalEnemyForceNotice.h
-  actionBasicSignalEnemyNotice.cpp
-  actionBasicSignalEnemyNotice.h
+  actionBasicSignalEvent.cpp
+  actionBasicSignalEvent.h
   actionBasicSignalForbidTag.cpp
   actionBasicSignalForbidTag.h
   actionBattleCloseDangerAvoidRun.cpp
@@ -267,10 +261,10 @@ target_sources(uking PRIVATE
   actionBattleCloseMeanderRun.h
   actionBattleCloseMove.cpp
   actionBattleCloseMove.h
-  actionBattleCloseMoveAction.cpp
-  actionBattleCloseMoveAction.h
-  actionBattleCloseSlippedMoveBase.cpp
-  actionBattleCloseSlippedMoveBase.h
+  actionBattleCloseMoveBase.cpp
+  actionBattleCloseMoveBase.h
+  actionBattleCloseSlippedMove.cpp
+  actionBattleCloseSlippedMove.h
   actionBattleCloseSlippedWalk.cpp
   actionBattleCloseSlippedWalk.h
   actionBattleCloseWalk.cpp
@@ -315,8 +309,8 @@ target_sources(uking PRIVATE
   actionBindParentAction.h
   actionBindPlayerNodeBase.cpp
   actionBindPlayerNodeBase.h
-  actionBindPlayerNodeEx.cpp
-  actionBindPlayerNodeEx.h
+  actionBindPlayerNodeOpen.cpp
+  actionBindPlayerNodeOpen.h
   actionBirdEscape.cpp
   actionBirdEscape.h
   actionBlownOff.cpp
@@ -449,8 +443,8 @@ target_sources(uking PRIVATE
   actionCreateAndReplaceAssassin.h
   actionCreateDragonChallengeXLink.cpp
   actionCreateDragonChallengeXLink.h
-  actionCreateDropBase.cpp
-  actionCreateDropBase.h
+  actionCreateDrop.cpp
+  actionCreateDrop.h
   actionCreateEpona.cpp
   actionCreateEpona.h
   actionCreateGanonChemicalPillar.cpp
@@ -477,8 +471,8 @@ target_sources(uking PRIVATE
   actionDeleteInGround.h
   actionDeletePorchItemIncludeEquip.cpp
   actionDeletePorchItemIncludeEquip.h
-  actionDemoApplyDamageBase.cpp
-  actionDemoApplyDamageBase.h
+  actionDemoApplyDamage.cpp
+  actionDemoApplyDamage.h
   actionDemoApplyDamageForPlayer.cpp
   actionDemoApplyDamageForPlayer.h
   actionDemoBeastGanonGrudgeDrop.cpp
@@ -513,10 +507,10 @@ target_sources(uking PRIVATE
   actionDemoTurnToActor.h
   actionDemoVisibleOn.cpp
   actionDemoVisibleOn.h
-  actionDestPlayerWarpBase.cpp
-  actionDestPlayerWarpBase.h
-  actionDestPointMoveBase.cpp
-  actionDestPointMoveBase.h
+  actionDemoWarpPlayerBase.cpp
+  actionDemoWarpPlayerBase.h
+  actionDestPosMoveBase.cpp
+  actionDestPosMoveBase.h
   actionDgnObj_DLC_CogWheel_ASPlay.cpp
   actionDgnObj_DLC_CogWheel_ASPlay.h
   actionDgnObj_DLC_CogWheel_Reject.cpp
@@ -547,8 +541,8 @@ target_sources(uking PRIVATE
   actionDirectToWindDirection.h
   actionDisableAutoSavePausing.cpp
   actionDisableAutoSavePausing.h
-  actionDisappearAndEscapeBase.cpp
-  actionDisappearAndEscapeBase.h
+  actionDisappear.cpp
+  actionDisappear.h
   actionDisappearDeathCounter.cpp
   actionDisappearDeathCounter.h
   actionDisappearNumDungeonClearSeal.cpp
@@ -667,8 +661,8 @@ target_sources(uking PRIVATE
   actionEnemyChangeWeapon.h
   actionEnemyFortressChatCall.cpp
   actionEnemyFortressChatCall.h
-  actionEnemyFortressChatLookBase.cpp
-  actionEnemyFortressChatLookBase.h
+  actionEnemyFortressChatSendMessageBase.cpp
+  actionEnemyFortressChatSendMessageBase.h
   actionEnemyFortressChatSpeak.cpp
   actionEnemyFortressChatSpeak.h
   actionEnemyFortressChatTalk.cpp
@@ -707,8 +701,8 @@ target_sources(uking PRIVATE
   actionEquipedRod.h
   actionEquipedWithScale.cpp
   actionEquipedWithScale.h
-  actionEquipHornUseBase.cpp
-  actionEquipHornUseBase.h
+  actionEquipWeaponUse.cpp
+  actionEquipWeaponUse.h
   actionEscape.cpp
   actionEscape.h
   actionEscapeBackTurn.cpp
@@ -785,8 +779,8 @@ target_sources(uking PRIVATE
   actionEventMiniGameTimeMove.h
   actionEventMiniGameTimerWrite.cpp
   actionEventMiniGameTimerWrite.h
-  actionEventNullASPlayBase.cpp
-  actionEventNullASPlayBase.h
+  actionEventNullASPlay.cpp
+  actionEventNullASPlay.h
   actionEventOpenGetDemo.cpp
   actionEventOpenGetDemo.h
   actionEventOpenGetWeaponDemo.cpp
@@ -1003,8 +997,6 @@ target_sources(uking PRIVATE
   actionForceSystemFadeOut.h
   actionForestGiantWakeUp.cpp
   actionForestGiantWakeUp.h
-  actionFork.cpp
-  actionFork.h
   actionForkAddCalcScaleMapUnit.cpp
   actionForkAddCalcScaleMapUnit.h
   actionForkAddLinearImpulse.cpp
@@ -1097,8 +1089,8 @@ target_sources(uking PRIVATE
   actionForkASTrgWeaponDrop.h
   actionForkAttackWithWeaponOrWithout.cpp
   actionForkAttackWithWeaponOrWithout.h
-  actionForkBasicMessageDialogCtrl.cpp
-  actionForkBasicMessageDialogCtrl.h
+  actionForkAutoCloseMessageDialogCtrl.cpp
+  actionForkAutoCloseMessageDialogCtrl.h
   actionForkBattleNodeForAttackGround.cpp
   actionForkBattleNodeForAttackGround.h
   actionForkBeastGanonMessageDialogCtrl.cpp
@@ -1129,10 +1121,10 @@ target_sources(uking PRIVATE
   actionForkDrawWeaponAtEnter.h
   actionForkDropGiantNecklace.cpp
   actionForkDropGiantNecklace.h
-  actionForkDropWeapon.cpp
-  actionForkDropWeapon.h
   actionForkDropWeaponWithSpeed.cpp
   actionForkDropWeaponWithSpeed.h
+  actionForkDropWeaponWithSpeedBase.cpp
+  actionForkDropWeaponWithSpeedBase.h
   actionForkDrownTimer.cpp
   actionForkDrownTimer.h
   actionForkDynActorNoTargetSelf.cpp
@@ -1287,6 +1279,8 @@ target_sources(uking PRIVATE
   actionForkSetCustomPallete.h
   actionForkSetCustomWeather.cpp
   actionForkSetCustomWeather.h
+  actionForkSetEndState.cpp
+  actionForkSetEndState.h
   actionForkSetJustAvoid.cpp
   actionForkSetJustAvoid.h
   actionForkSetJustAvoidFromBone.cpp
@@ -1329,10 +1323,10 @@ target_sources(uking PRIVATE
   actionForkToggleWeaponXLinkSleep.h
   actionForkTrgEmitChmFieldBase.cpp
   actionForkTrgEmitChmFieldBase.h
-  actionForkTurn.cpp
-  actionForkTurn.h
   actionForkTurnASHold.cpp
   actionForkTurnASHold.h
+  actionForkTurnBase.cpp
+  actionForkTurnBase.h
   actionForkVacuumShootToTarget.cpp
   actionForkVacuumShootToTarget.h
   actionForkWaitCloseGanonShoutMsgClose.cpp
@@ -1439,18 +1433,18 @@ target_sources(uking PRIVATE
   actionGelEnemyFreeze.h
   actionGelEnemySystemHideChase.cpp
   actionGelEnemySystemHideChase.h
-  actionGelJumpBase.cpp
-  actionGelJumpBase.h
+  actionGelJump.cpp
+  actionGelJump.h
   actionGelJumpTackle.cpp
   actionGelJumpTackle.h
   actionGerudoQueenWakeBoardReady.cpp
   actionGerudoQueenWakeBoardReady.h
   actionGetCapturedActor.cpp
   actionGetCapturedActor.h
-  actionGetItem.cpp
-  actionGetItem.h
   actionGetItemAnotherActor.cpp
   actionGetItemAnotherActor.h
+  actionGetItemBase.cpp
+  actionGetItemBase.h
   actionGetItemGet.cpp
   actionGetItemGet.h
   actionGetItemIntoBag.cpp
@@ -1477,10 +1471,10 @@ target_sources(uking PRIVATE
   actionGiantArmorElectric.h
   actionGiantArmorEquip.cpp
   actionGiantArmorEquip.h
-  actionGiantBattleCloseAction.cpp
-  actionGiantBattleCloseAction.h
   actionGiantBattleCloseMove.cpp
   actionGiantBattleCloseMove.h
+  actionGiantBattleCloseMoveBase.cpp
+  actionGiantBattleCloseMoveBase.h
   actionGiantBattleCloseWalk.cpp
   actionGiantBattleCloseWalk.h
   actionGiantCatchTreeWeapon.cpp
@@ -1489,14 +1483,14 @@ target_sources(uking PRIVATE
   actionGiantDoubleGroundPunch.h
   actionGiantDownSwingAttack.cpp
   actionGiantDownSwingAttack.h
-  actionGiantEnemyMoveWithVibration.cpp
-  actionGiantEnemyMoveWithVibration.h
+  actionGiantEnemyMoveBase.cpp
+  actionGiantEnemyMoveBase.h
   actionGiantEnemyWalk.cpp
   actionGiantEnemyWalk.h
   actionGiantHandClapToTarget.cpp
   actionGiantHandClapToTarget.h
-  actionGiantNavMeshMoveWithVibration.cpp
-  actionGiantNavMeshMoveWithVibration.h
+  actionGiantNavMeshMoveBase.cpp
+  actionGiantNavMeshMoveBase.h
   actionGiantNavMeshWalk.cpp
   actionGiantNavMeshWalk.h
   actionGiantOneHandAttackWithLegTurn.cpp
@@ -1515,8 +1509,8 @@ target_sources(uking PRIVATE
   actionGolemDieFromRagdoll.h
   actionGolemRepairParts.cpp
   actionGolemRepairParts.h
-  actionGolemThrowPartsBase.cpp
-  actionGolemThrowPartsBase.h
+  actionGolemThrowParts.cpp
+  actionGolemThrowParts.h
   actionGolemThrowPartsToTarget.cpp
   actionGolemThrowPartsToTarget.h
   actionGoronHeroDescendentAppear.cpp
@@ -1665,8 +1659,8 @@ target_sources(uking PRIVATE
   actionHorseRideMoveToCommand.h
   actionHorseRideOneTimeASPlay.cpp
   actionHorseRideOneTimeASPlay.h
-  actionHorseRideOneTimeCommandBase.cpp
-  actionHorseRideOneTimeCommandBase.h
+  actionHorseRideOneTimeLookASPlay.cpp
+  actionHorseRideOneTimeLookASPlay.h
   actionHorseRideOneTimeViewASPlay.cpp
   actionHorseRideOneTimeViewASPlay.h
   actionHorseRideSearch.cpp
@@ -1713,8 +1707,8 @@ target_sources(uking PRIVATE
   actionIchigekiHeartUiClose.h
   actionIchigekiHeartUiOpen.cpp
   actionIchigekiHeartUiOpen.h
-  actionIgniteActorReloadBase.cpp
-  actionIgniteActorReloadBase.h
+  actionIgniteCarriedActor.cpp
+  actionIgniteCarriedActor.h
   actionIgnitedThrown.cpp
   actionIgnitedThrown.h
   actionIgniteGrabAndShoot.cpp
@@ -1767,10 +1761,10 @@ target_sources(uking PRIVATE
   actionJumpMove.h
   actionJumpTackle.cpp
   actionJumpTackle.h
-  actionJumpTo.cpp
-  actionJumpTo.h
   actionJumpToTarget.cpp
   actionJumpToTarget.h
+  actionJumpToTargetBase.cpp
+  actionJumpToTargetBase.h
   actionJumpToTargetFromWater.cpp
   actionJumpToTargetFromWater.h
   actionKeepPosInWater.cpp
@@ -1781,8 +1775,14 @@ target_sources(uking PRIVATE
   actionKick.h
   actionKillSelectActor.cpp
   actionKillSelectActor.h
-  actionKnockBackHitImpactForce.cpp
-  actionKnockBackHitImpactForce.h
+  actionKnockBackBackwardBase.cpp
+  actionKnockBackBackwardBase.h
+  actionKnockBackBase.cpp
+  actionKnockBackBase.h
+  actionKnockBackNoRotBase.cpp
+  actionKnockBackNoRotBase.h
+  actionKnockBackShock.cpp
+  actionKnockBackShock.h
   actionKokkoCreateDrop.cpp
   actionKokkoCreateDrop.h
   actionKokkoMove.cpp
@@ -1837,14 +1837,12 @@ target_sources(uking PRIVATE
   actionLastBossRandomHighWarp.h
   actionLastBossStun.cpp
   actionLastBossStun.h
-  actionLastBossSwordWhirlSlashChargeBase.cpp
-  actionLastBossSwordWhirlSlashChargeBase.h
+  actionLastBossSwordWhirlSlashCharge.cpp
+  actionLastBossSwordWhirlSlashCharge.h
   actionLastBossThunderAppear.cpp
   actionLastBossThunderAppear.h
   actionLastBossThunderSign.cpp
   actionLastBossThunderSign.h
-  actionLevelFlyLook.cpp
-  actionLevelFlyLook.h
   actionLevelFlyLookDownToTgtHeight.cpp
   actionLevelFlyLookDownToTgtHeight.h
   actionLevelFlyLookRisingToTgtHeight.cpp
@@ -1857,6 +1855,8 @@ target_sources(uking PRIVATE
   actionLevelFlyRise.h
   actionLevelFlyRiseLookingTarget.cpp
   actionLevelFlyRiseLookingTarget.h
+  actionLevelFlyToTgtHeight.cpp
+  actionLevelFlyToTgtHeight.h
   actionLiftTurn.cpp
   actionLiftTurn.h
   actionLiftWalk.cpp
@@ -1961,10 +1961,10 @@ target_sources(uking PRIVATE
   actionMsg2CameraResetInterpolate.h
   actionMsg2CameraResetNoConnect.cpp
   actionMsg2CameraResetNoConnect.h
-  actionMultiVacuumBase.cpp
-  actionMultiVacuumBase.h
-  actionMultiVacuumRotBase.cpp
-  actionMultiVacuumRotBase.h
+  actionMultiVacuum.cpp
+  actionMultiVacuum.h
+  actionMultiVacuumRot.cpp
+  actionMultiVacuumRot.h
   actionMultiVacuumRotScaleTimeByDist.cpp
   actionMultiVacuumRotScaleTimeByDist.h
   actionNavMeshBattleWalk.cpp
@@ -2169,12 +2169,12 @@ target_sources(uking PRIVATE
   actionOnCliffWait.h
   actionOnCorrect.cpp
   actionOnCorrect.h
-  actionOneHandActionWithLegTurn.cpp
-  actionOneHandActionWithLegTurn.h
+  actionOneHandAttackWithLegTurn.cpp
+  actionOneHandAttackWithLegTurn.h
   actionOnEnterSwapActorBase.cpp
   actionOnEnterSwapActorBase.h
-  actionOnEnterSwapDropTable.cpp
-  actionOnEnterSwapDropTable.h
+  actionOnEnterSwapActorFromDropTable.cpp
+  actionOnEnterSwapActorFromDropTable.h
   actionOnEnterSwapDropTableActor.cpp
   actionOnEnterSwapDropTableActor.h
   actionOnetimeChangeableASPlay.cpp
@@ -2189,6 +2189,8 @@ target_sources(uking PRIVATE
   actionOneTimeStopASPlayerNoEnd.h
   actionOnetimeStopASSyncPlay.cpp
   actionOnetimeStopASSyncPlay.h
+  actionOnetimeStopBase.cpp
+  actionOnetimeStopBase.h
   actionOneTimeWaterFloatStopASPlay.cpp
   actionOneTimeWaterFloatStopASPlay.h
   actionOnLeaveAttackInterval.cpp
@@ -2279,6 +2281,8 @@ target_sources(uking PRIVATE
   actionPreductVacuumBurstShoot.h
   actionPreJumpAttack.cpp
   actionPreJumpAttack.h
+  actionPriestBoss.cpp
+  actionPriestBoss.h
   actionPriestBossAimBeam.cpp
   actionPriestBossAimBeam.h
   actionPriestBossAimBeamWithAS.cpp
@@ -2287,8 +2291,6 @@ target_sources(uking PRIVATE
   actionPriestBossBeamMove.h
   actionPriestBossBlownOff.cpp
   actionPriestBossBlownOff.h
-  actionPriestBossCloneFastWarp.cpp
-  actionPriestBossCloneFastWarp.h
   actionPriestBossClonesSpawn.cpp
   actionPriestBossClonesSpawn.h
   actionPriestBossClonesSpawnForDemo.cpp
@@ -2313,10 +2315,10 @@ target_sources(uking PRIVATE
   actionPunchAttack.h
   actionPutFromParent.cpp
   actionPutFromParent.h
-  actionRagdoll.cpp
-  actionRagdoll.h
   actionRagdollFreeze.cpp
   actionRagdollFreeze.h
+  actionRagdollWithAS.cpp
+  actionRagdollWithAS.h
   actionRailMove.cpp
   actionRailMove.h
   actionRandomJump.cpp
@@ -2337,8 +2339,8 @@ target_sources(uking PRIVATE
   actionRegistedActorBroadCastMessage.h
   actionRegistedActorDeadCheck.cpp
   actionRegistedActorDeadCheck.h
-  actionRegistedActorSetActionBase.cpp
-  actionRegistedActorSetActionBase.h
+  actionRegistedActorUnitAction.cpp
+  actionRegistedActorUnitAction.h
   actionReloadArrow.cpp
   actionReloadArrow.h
   actionRemainElectricCannonBeamFire.cpp
@@ -2357,10 +2359,10 @@ target_sources(uking PRIVATE
   actionRemainsFireTailAttack.h
   actionRemainsFireYunBoFlagControl.cpp
   actionRemainsFireYunBoFlagControl.h
-  actionRemainsWaterBulletAction.cpp
-  actionRemainsWaterBulletAction.h
   actionRemainsWaterBulletExplode.cpp
   actionRemainsWaterBulletExplode.h
+  actionRemainsWaterBulletMoveBase.cpp
+  actionRemainsWaterBulletMoveBase.h
   actionRemainsWaterBulletRevive.cpp
   actionRemainsWaterBulletRevive.h
   actionRemainsWaterBulletShooter.cpp
@@ -2619,8 +2621,8 @@ target_sources(uking PRIVATE
   actionSiteBossGetUpLinear.h
   actionSiteBossLswordAtkWithChemical.cpp
   actionSiteBossLswordAtkWithChemical.h
-  actionSiteBossLswordAttack.cpp
-  actionSiteBossLswordAttack.h
+  actionSiteBossLswordAttackBase.cpp
+  actionSiteBossLswordAttackBase.h
   actionSiteBossLswordFireBall.cpp
   actionSiteBossLswordFireBall.h
   actionSiteBossLswordFirstCreateFBall.cpp
@@ -2707,10 +2709,6 @@ target_sources(uking PRIVATE
   actionSmallDamage.h
   actionSmallDamageBackward.cpp
   actionSmallDamageBackward.h
-  actionSmallDamageBackwardBase.cpp
-  actionSmallDamageBackwardBase.h
-  actionSmallDamageBase.cpp
-  actionSmallDamageBase.h
   actionSmallDamageDirectPreTargetBack.cpp
   actionSmallDamageDirectPreTargetBack.h
   actionSmallDamageDirectPreTargetBone.cpp
@@ -2771,8 +2769,8 @@ target_sources(uking PRIVATE
   actionStopJump.h
   actionStopOnObj.cpp
   actionStopOnObj.h
-  actionStoppingAttackBase.cpp
-  actionStoppingAttackBase.h
+  actionStopWeaponAttackBase.cpp
+  actionStopWeaponAttackBase.h
   actionStorePlayerPosAndRotate.cpp
   actionStorePlayerPosAndRotate.h
   actionStrangeBeacon.cpp
@@ -2865,10 +2863,10 @@ target_sources(uking PRIVATE
   actionTakeoffFromCeilLook.h
   actionTakeoffFromCeilLookTarget.cpp
   actionTakeoffFromCeilLookTarget.h
-  actionTargetCircle.cpp
-  actionTargetCircle.h
   actionTargetCircleGuardWalk.cpp
   actionTargetCircleGuardWalk.h
+  actionTargetCircleMove.cpp
+  actionTargetCircleMove.h
   actionTargetCircleMoveKeepDist.cpp
   actionTargetCircleMoveKeepDist.h
   actionTargetCircleSwim.cpp
@@ -2943,8 +2941,8 @@ target_sources(uking PRIVATE
   actionTurnAndLookToObjNotAnimDriven.h
   actionTurnBase.cpp
   actionTurnBase.h
-  actionTurnGiantAttack.cpp
-  actionTurnGiantAttack.h
+  actionTurnByASEvent.cpp
+  actionTurnByASEvent.h
   actionTurnIgnite.cpp
   actionTurnIgnite.h
   actionTurnToEmptySpace.cpp
@@ -3077,8 +3075,8 @@ target_sources(uking PRIVATE
   actionWillBallAttack.h
   actionWillBallAvoidCenterDist.cpp
   actionWillBallAvoidCenterDist.h
-  actionWillBallBase.cpp
-  actionWillBallBase.h
+  actionWillBallMove.cpp
+  actionWillBallMove.h
   actionWillBallParabolaAttack.cpp
   actionWillBallParabolaAttack.h
   actionWindControl.cpp
@@ -3103,8 +3101,6 @@ target_sources(uking PRIVATE
   actionWolfLinkAmiiboRegister.h
   actionWolfLinkAmiiboWarp.cpp
   actionWolfLinkAmiiboWarp.h
-  actionWolfLinkEvent.cpp
-  actionWolfLinkEvent.h
   actionXLinkEventEnable.cpp
   actionXLinkEventEnable.h
   actionZoraHeroRescuePlayer.cpp
@@ -3113,4 +3109,6 @@ target_sources(uking PRIVATE
   actionZoraHeroWaterFallJump.h
   actionZoraSurfing.cpp
   actionZoraSurfing.h
+  actionWolfLinkEvent.cpp
+  actionWolfLinkEvent.h
 )

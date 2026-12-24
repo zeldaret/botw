@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionGolemThrowPartsBase.h"
+#include "Game/Actor/Action/actionGolemThrowParts.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class GolemThrowPartsToTarget : public GolemThrowPartsBase {
-    SEAD_RTTI_OVERRIDE(GolemThrowPartsToTarget, GolemThrowPartsBase)
+class GolemThrowPartsToTarget : public GolemThrowParts {
+    SEAD_RTTI_OVERRIDE(GolemThrowPartsToTarget, GolemThrowParts)
 public:
     explicit GolemThrowPartsToTarget(const InitArg& arg);
     ~GolemThrowPartsToTarget() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionStoppingAttackBase.h"
+#include "Game/Actor/Action/actionStopWeaponAttackBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class Attack : public StoppingAttackBase {
-    SEAD_RTTI_OVERRIDE(Attack, StoppingAttackBase)
+class Attack : public StopWeaponAttackBase {
+    SEAD_RTTI_OVERRIDE(Attack, StopWeaponAttackBase)
 public:
     explicit Attack(const InitArg& arg);
     ~Attack() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionMultiVacuumRotBase.h"
+#include "Game/Actor/Action/actionMultiVacuumRot.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class MultiVacuumRotScaleTimeByDist : public MultiVacuumRotBase {
-    SEAD_RTTI_OVERRIDE(MultiVacuumRotScaleTimeByDist, MultiVacuumRotBase)
+class MultiVacuumRotScaleTimeByDist : public MultiVacuumRot {
+    SEAD_RTTI_OVERRIDE(MultiVacuumRotScaleTimeByDist, MultiVacuumRot)
 public:
     explicit MultiVacuumRotScaleTimeByDist(const InitArg& arg);
     ~MultiVacuumRotScaleTimeByDist() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiAwnSeal.h"
+#include "Game/Actor/AI/aiAwnSealEnemyNormal.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class SandwormNormal : public AwnSeal {
-    SEAD_RTTI_OVERRIDE(SandwormNormal, AwnSeal)
+class SandwormNormal : public AwnSealEnemyNormal {
+    SEAD_RTTI_OVERRIDE(SandwormNormal, AwnSealEnemyNormal)
 public:
     explicit SandwormNormal(const InitArg& arg);
     ~SandwormNormal() override;

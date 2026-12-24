@@ -2,10 +2,10 @@
 
 namespace uking::action {
 
-BattleCloseMove::BattleCloseMove(const InitArg& arg) : BattleCloseMoveAction(arg) {}
+BattleCloseMove::BattleCloseMove(const InitArg& arg) : BattleCloseMoveBase(arg) {}
 
 void BattleCloseMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    BattleCloseMoveAction::enter_(params);
+    BattleCloseMoveBase::enter_(params);
 }
 
 }  // namespace uking::action

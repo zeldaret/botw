@@ -2,24 +2,24 @@
 
 namespace uking::action {
 
-ChuchuPreAttack::ChuchuPreAttack(const InitArg& arg) : GelJumpBase(arg) {}
+ChuchuPreAttack::ChuchuPreAttack(const InitArg& arg) : GelJump(arg) {}
 
 ChuchuPreAttack::~ChuchuPreAttack() = default;
 
 bool ChuchuPreAttack::init_(sead::Heap* heap) {
-    return GelJumpBase::init_(heap);
+    return GelJump::init_(heap);
 }
 
 void ChuchuPreAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    GelJumpBase::enter_(params);
+    GelJump::enter_(params);
 }
 
 void ChuchuPreAttack::leave_() {
-    GelJumpBase::leave_();
+    GelJump::leave_();
 }
 
 void ChuchuPreAttack::loadParams_() {
-    GelJumpBase::loadParams_();
+    GelJump::loadParams_();
     getStaticParam(&mSubASSlot_s, "SubASSlot");
     getStaticParam(&mHitImpactForceSmallSwordS_s, "HitImpactForceSmallSwordS");
     getStaticParam(&mHitImpactForceSmallSwordL_s, "HitImpactForceSmallSwordL");
@@ -35,7 +35,7 @@ void ChuchuPreAttack::loadParams_() {
 }
 
 void ChuchuPreAttack::calc_() {
-    GelJumpBase::calc_();
+    GelJump::calc_();
 }
 
 }  // namespace uking::action

@@ -2,24 +2,24 @@
 
 namespace uking::action {
 
-BackFlip::BackFlip(const InitArg& arg) : ASPlayRotateTurnToTarget(arg) {}
+BackFlip::BackFlip(const InitArg& arg) : ASPlayRotateToTarget(arg) {}
 
 BackFlip::~BackFlip() = default;
 
 bool BackFlip::init_(sead::Heap* heap) {
-    return ASPlayRotateTurnToTarget::init_(heap);
+    return ASPlayRotateToTarget::init_(heap);
 }
 
 void BackFlip::enter_(ksys::act::ai::InlineParamPack* params) {
-    ASPlayRotateTurnToTarget::enter_(params);
+    ASPlayRotateToTarget::enter_(params);
 }
 
 void BackFlip::leave_() {
-    ASPlayRotateTurnToTarget::leave_();
+    ASPlayRotateToTarget::leave_();
 }
 
 void BackFlip::loadParams_() {
-    ASPlayRotateTurnToTarget::loadParams_();
+    ASPlayRotateToTarget::loadParams_();
     getStaticParam(&mSpeed_s, "Speed");
     getStaticParam(&mPosRestRatio_s, "PosRestRatio");
     getStaticParam(&mJumpHeight_s, "JumpHeight");
@@ -28,7 +28,7 @@ void BackFlip::loadParams_() {
 }
 
 void BackFlip::calc_() {
-    ASPlayRotateTurnToTarget::calc_();
+    ASPlayRotateToTarget::calc_();
 }
 
 }  // namespace uking::action

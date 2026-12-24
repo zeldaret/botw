@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionLastBossSwordWhirlSlashChargeBase.h"
+#include "Game/Actor/Action/actionLastBossSwordWhirlSlashCharge.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class SiteBossSwordWhirlSlashCharge : public LastBossSwordWhirlSlashChargeBase {
-    SEAD_RTTI_OVERRIDE(SiteBossSwordWhirlSlashCharge, LastBossSwordWhirlSlashChargeBase)
+class SiteBossSwordWhirlSlashCharge : public LastBossSwordWhirlSlashCharge {
+    SEAD_RTTI_OVERRIDE(SiteBossSwordWhirlSlashCharge, LastBossSwordWhirlSlashCharge)
 public:
     explicit SiteBossSwordWhirlSlashCharge(const InitArg& arg);
     ~SiteBossSwordWhirlSlashCharge() override;

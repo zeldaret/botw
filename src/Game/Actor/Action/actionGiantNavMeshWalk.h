@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionGiantNavMeshMoveWithVibration.h"
+#include "Game/Actor/Action/actionGiantNavMeshMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class GiantNavMeshWalk : public GiantNavMeshMoveWithVibration {
-    SEAD_RTTI_OVERRIDE(GiantNavMeshWalk, GiantNavMeshMoveWithVibration)
+class GiantNavMeshWalk : public GiantNavMeshMoveBase {
+    SEAD_RTTI_OVERRIDE(GiantNavMeshWalk, GiantNavMeshMoveBase)
 public:
     explicit GiantNavMeshWalk(const InitArg& arg);
     ~GiantNavMeshWalk() override;

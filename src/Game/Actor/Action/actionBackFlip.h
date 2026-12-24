@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionASPlayRotateTurnToTarget.h"
+#include "Game/Actor/Action/actionASPlayRotateToTarget.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class BackFlip : public ASPlayRotateTurnToTarget {
-    SEAD_RTTI_OVERRIDE(BackFlip, ASPlayRotateTurnToTarget)
+class BackFlip : public ASPlayRotateToTarget {
+    SEAD_RTTI_OVERRIDE(BackFlip, ASPlayRotateToTarget)
 public:
     explicit BackFlip(const InitArg& arg);
     ~BackFlip() override;

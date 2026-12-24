@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Camera/Action/actionCameraTrackBase.h"
+#include "Game/Actor/Camera/Action/actionCameraTarget.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class CameraLockOn : public CameraTrackBase {
-    SEAD_RTTI_OVERRIDE(CameraLockOn, CameraTrackBase)
+class CameraLockOn : public CameraTarget {
+    SEAD_RTTI_OVERRIDE(CameraLockOn, CameraTarget)
 public:
     explicit CameraLockOn(const InitArg& arg);
 

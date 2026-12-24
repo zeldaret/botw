@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionGelJumpBase.h"
+#include "Game/Actor/Action/actionGelJump.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class ChuchuPreAttack : public GelJumpBase {
-    SEAD_RTTI_OVERRIDE(ChuchuPreAttack, GelJumpBase)
+class ChuchuPreAttack : public GelJump {
+    SEAD_RTTI_OVERRIDE(ChuchuPreAttack, GelJump)
 public:
     explicit ChuchuPreAttack(const InitArg& arg);
     ~ChuchuPreAttack() override;

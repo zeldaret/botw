@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionPriestBossCloneFastWarp.h"
+#include "Game/Actor/Action/actionPriestBoss.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class PriestBossShadowCloneVanish : public PriestBossCloneFastWarp {
-    SEAD_RTTI_OVERRIDE(PriestBossShadowCloneVanish, PriestBossCloneFastWarp)
+class PriestBossShadowCloneVanish : public PriestBoss {
+    SEAD_RTTI_OVERRIDE(PriestBossShadowCloneVanish, PriestBoss)
 public:
     explicit PriestBossShadowCloneVanish(const InitArg& arg);
     ~PriestBossShadowCloneVanish() override;

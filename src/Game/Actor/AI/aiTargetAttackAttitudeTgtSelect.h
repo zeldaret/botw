@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiTargetAttackAttitudeTgt.h"
+#include "Game/Actor/AI/aiTargetAttackAttitudeSelect.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class TargetAttackAttitudeTgtSelect : public TargetAttackAttitudeTgt {
-    SEAD_RTTI_OVERRIDE(TargetAttackAttitudeTgtSelect, TargetAttackAttitudeTgt)
+class TargetAttackAttitudeTgtSelect : public TargetAttackAttitudeSelect {
+    SEAD_RTTI_OVERRIDE(TargetAttackAttitudeTgtSelect, TargetAttackAttitudeSelect)
 public:
     explicit TargetAttackAttitudeTgtSelect(const InitArg& arg);
     ~TargetAttackAttitudeTgtSelect() override;

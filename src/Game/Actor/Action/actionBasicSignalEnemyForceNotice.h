@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBasicSignalEnemyNotice.h"
+#include "Game/Actor/Action/actionBasicSignalEvent.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class BasicSignalEnemyForceNotice : public BasicSignalEnemyNotice {
-    SEAD_RTTI_OVERRIDE(BasicSignalEnemyForceNotice, BasicSignalEnemyNotice)
+class BasicSignalEnemyForceNotice : public BasicSignalEvent {
+    SEAD_RTTI_OVERRIDE(BasicSignalEnemyForceNotice, BasicSignalEvent)
 public:
     explicit BasicSignalEnemyForceNotice(const InitArg& arg);
     ~BasicSignalEnemyForceNotice() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRagdoll.h"
+#include "Game/Actor/Action/actionRagdollWithAS.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class BlownOff : public Ragdoll {
-    SEAD_RTTI_OVERRIDE(BlownOff, Ragdoll)
+class BlownOff : public RagdollWithAS {
+    SEAD_RTTI_OVERRIDE(BlownOff, RagdollWithAS)
 public:
     explicit BlownOff(const InitArg& arg);
     ~BlownOff() override;

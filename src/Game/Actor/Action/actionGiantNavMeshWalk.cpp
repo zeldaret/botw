@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-GiantNavMeshWalk::GiantNavMeshWalk(const InitArg& arg) : GiantNavMeshMoveWithVibration(arg) {}
+GiantNavMeshWalk::GiantNavMeshWalk(const InitArg& arg) : GiantNavMeshMoveBase(arg) {}
 
 GiantNavMeshWalk::~GiantNavMeshWalk() = default;
 
 bool GiantNavMeshWalk::init_(sead::Heap* heap) {
-    return GiantNavMeshMoveWithVibration::init_(heap);
+    return GiantNavMeshMoveBase::init_(heap);
 }
 
 void GiantNavMeshWalk::enter_(ksys::act::ai::InlineParamPack* params) {
-    GiantNavMeshMoveWithVibration::enter_(params);
+    GiantNavMeshMoveBase::enter_(params);
 }
 
 void GiantNavMeshWalk::leave_() {
-    GiantNavMeshMoveWithVibration::leave_();
+    GiantNavMeshMoveBase::leave_();
 }
 
 void GiantNavMeshWalk::loadParams_() {
-    GiantNavMeshMoveWithVibration::loadParams_();
+    GiantNavMeshMoveBase::loadParams_();
 }
 
 void GiantNavMeshWalk::calc_() {
-    GiantNavMeshMoveWithVibration::calc_();
+    GiantNavMeshMoveBase::calc_();
 }
 
 }  // namespace uking::action

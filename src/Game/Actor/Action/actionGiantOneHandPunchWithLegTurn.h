@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionOneHandActionWithLegTurn.h"
+#include "Game/Actor/Action/actionOneHandAttackWithLegTurn.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class GiantOneHandPunchWithLegTurn : public OneHandActionWithLegTurn {
-    SEAD_RTTI_OVERRIDE(GiantOneHandPunchWithLegTurn, OneHandActionWithLegTurn)
+class GiantOneHandPunchWithLegTurn : public OneHandAttackWithLegTurn {
+    SEAD_RTTI_OVERRIDE(GiantOneHandPunchWithLegTurn, OneHandAttackWithLegTurn)
 public:
     explicit GiantOneHandPunchWithLegTurn(const InitArg& arg);
     ~GiantOneHandPunchWithLegTurn() override;

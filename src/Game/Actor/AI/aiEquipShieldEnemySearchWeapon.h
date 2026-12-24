@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiEnemySearch.h"
+#include "Game/Actor/AI/aiEnemySearchEquipItem.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class EquipShieldEnemySearchWeapon : public EnemySearch {
-    SEAD_RTTI_OVERRIDE(EquipShieldEnemySearchWeapon, EnemySearch)
+class EquipShieldEnemySearchWeapon : public EnemySearchEquipItem {
+    SEAD_RTTI_OVERRIDE(EquipShieldEnemySearchWeapon, EnemySearchEquipItem)
 public:
     explicit EquipShieldEnemySearchWeapon(const InitArg& arg);
     ~EquipShieldEnemySearchWeapon() override;

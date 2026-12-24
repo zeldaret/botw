@@ -2,30 +2,30 @@
 
 namespace uking::action {
 
-FollowAttack::FollowAttack(const InitArg& arg) : ASPlayRotateTurnToTarget(arg) {}
+FollowAttack::FollowAttack(const InitArg& arg) : ASPlayRotateToTarget(arg) {}
 
 FollowAttack::~FollowAttack() = default;
 
 bool FollowAttack::init_(sead::Heap* heap) {
-    return ASPlayRotateTurnToTarget::init_(heap);
+    return ASPlayRotateToTarget::init_(heap);
 }
 
 void FollowAttack::enter_(ksys::act::ai::InlineParamPack* params) {
-    ASPlayRotateTurnToTarget::enter_(params);
+    ASPlayRotateToTarget::enter_(params);
 }
 
 void FollowAttack::leave_() {
-    ASPlayRotateTurnToTarget::leave_();
+    ASPlayRotateToTarget::leave_();
 }
 
 void FollowAttack::loadParams_() {
-    ASPlayRotateTurnToTarget::loadParams_();
+    ASPlayRotateToTarget::loadParams_();
     getStaticParam(&mForceKillMode_s, "ForceKillMode");
     getStaticParam(&mIsRodDirHosei_s, "IsRodDirHosei");
 }
 
 void FollowAttack::calc_() {
-    ASPlayRotateTurnToTarget::calc_();
+    ASPlayRotateToTarget::calc_();
 }
 
 }  // namespace uking::action

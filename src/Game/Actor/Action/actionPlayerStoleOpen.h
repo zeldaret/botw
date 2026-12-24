@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionBindPlayerNodeEx.h"
+#include "Game/Actor/Action/actionBindPlayerNodeOpen.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class PlayerStoleOpen : public BindPlayerNodeEx {
-    SEAD_RTTI_OVERRIDE(PlayerStoleOpen, BindPlayerNodeEx)
+class PlayerStoleOpen : public BindPlayerNodeOpen {
+    SEAD_RTTI_OVERRIDE(PlayerStoleOpen, BindPlayerNodeOpen)
 public:
     explicit PlayerStoleOpen(const InitArg& arg);
 

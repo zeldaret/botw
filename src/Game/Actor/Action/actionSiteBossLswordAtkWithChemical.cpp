@@ -3,24 +3,24 @@
 namespace uking::action {
 
 SiteBossLswordAtkWithChemical::SiteBossLswordAtkWithChemical(const InitArg& arg)
-    : SiteBossLswordAttack(arg) {}
+    : SiteBossLswordAttackBase(arg) {}
 
 SiteBossLswordAtkWithChemical::~SiteBossLswordAtkWithChemical() = default;
 
 bool SiteBossLswordAtkWithChemical::init_(sead::Heap* heap) {
-    return SiteBossLswordAttack::init_(heap);
+    return SiteBossLswordAttackBase::init_(heap);
 }
 
 void SiteBossLswordAtkWithChemical::enter_(ksys::act::ai::InlineParamPack* params) {
-    SiteBossLswordAttack::enter_(params);
+    SiteBossLswordAttackBase::enter_(params);
 }
 
 void SiteBossLswordAtkWithChemical::leave_() {
-    SiteBossLswordAttack::leave_();
+    SiteBossLswordAttackBase::leave_();
 }
 
 void SiteBossLswordAtkWithChemical::loadParams_() {
-    SiteBossLswordAttack::loadParams_();
+    SiteBossLswordAttackBase::loadParams_();
     getStaticParam(&mEmitNum_s, "EmitNum");
     getStaticParam(&mEmitInterval_s, "EmitInterval");
     getStaticParam(&mEmitAttackDamage_s, "EmitAttackDamage");
@@ -41,7 +41,7 @@ void SiteBossLswordAtkWithChemical::loadParams_() {
 }
 
 void SiteBossLswordAtkWithChemical::calc_() {
-    SiteBossLswordAttack::calc_();
+    SiteBossLswordAttackBase::calc_();
 }
 
 }  // namespace uking::action

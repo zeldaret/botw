@@ -2,6 +2,6 @@
 
 namespace uking::action {
 
-AreaFireObserve::AreaFireObserve(const InitArg& arg) : FireObserveBase(arg) {}
+AreaFireObserve::AreaFireObserve(const InitArg& arg) : ChemicalObserveBase(arg) {}
 
 }  // namespace uking::action

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionDestPointMoveBase.h"
+#include "Game/Actor/Action/actionDestPosMoveBase.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class RailMove : public DestPointMoveBase {
-    SEAD_RTTI_OVERRIDE(RailMove, DestPointMoveBase)
+class RailMove : public DestPosMoveBase {
+    SEAD_RTTI_OVERRIDE(RailMove, DestPosMoveBase)
 public:
     explicit RailMove(const InitArg& arg);
     ~RailMove() override;

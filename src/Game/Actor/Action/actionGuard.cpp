@@ -2,19 +2,19 @@
 
 namespace uking::action {
 
-Guard::Guard(const InitArg& arg) : KnockBackHitImpactForce(arg) {}
+Guard::Guard(const InitArg& arg) : KnockBackBase(arg) {}
 
 void Guard::enter_(ksys::act::ai::InlineParamPack* params) {
-    KnockBackHitImpactForce::enter_(params);
+    KnockBackBase::enter_(params);
 }
 
 void Guard::loadParams_() {
-    KnockBackHitImpactForce::loadParams_();
+    KnockBackBase::loadParams_();
     getStaticParam(&mRotSubsAngRate_s, "RotSubsAngRate");
 }
 
 void Guard::calc_() {
-    KnockBackHitImpactForce::calc_();
+    KnockBackBase::calc_();
 }
 
 }  // namespace uking::action

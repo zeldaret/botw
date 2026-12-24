@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionIgniteActorReloadBase.h"
+#include "Game/Actor/Action/actionIgniteCarriedActor.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class OctarockReloadWig : public IgniteActorReloadBase {
-    SEAD_RTTI_OVERRIDE(OctarockReloadWig, IgniteActorReloadBase)
+class OctarockReloadWig : public IgniteCarriedActor {
+    SEAD_RTTI_OVERRIDE(OctarockReloadWig, IgniteCarriedActor)
 public:
     explicit OctarockReloadWig(const InitArg& arg);
     ~OctarockReloadWig() override;

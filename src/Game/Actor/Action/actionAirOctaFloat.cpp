@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-AirOctaFloat::AirOctaFloat(const InitArg& arg) : AirOctaMoveBase(arg) {}
+AirOctaFloat::AirOctaFloat(const InitArg& arg) : AirOctaMove(arg) {}
 
 AirOctaFloat::~AirOctaFloat() = default;
 
 bool AirOctaFloat::init_(sead::Heap* heap) {
-    return AirOctaMoveBase::init_(heap);
+    return AirOctaMove::init_(heap);
 }
 
 void AirOctaFloat::enter_(ksys::act::ai::InlineParamPack* params) {
-    AirOctaMoveBase::enter_(params);
+    AirOctaMove::enter_(params);
 }
 
 void AirOctaFloat::leave_() {
-    AirOctaMoveBase::leave_();
+    AirOctaMove::leave_();
 }
 
 void AirOctaFloat::loadParams_() {
-    AirOctaMoveBase::loadParams_();
+    AirOctaMove::loadParams_();
 }
 
 void AirOctaFloat::calc_() {
-    AirOctaMoveBase::calc_();
+    AirOctaMove::calc_();
 }
 
 }  // namespace uking::action

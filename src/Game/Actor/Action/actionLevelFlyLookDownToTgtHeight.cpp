@@ -2,28 +2,29 @@
 
 namespace uking::action {
 
-LevelFlyLookDownToTgtHeight::LevelFlyLookDownToTgtHeight(const InitArg& arg) : LevelFlyLook(arg) {}
+LevelFlyLookDownToTgtHeight::LevelFlyLookDownToTgtHeight(const InitArg& arg)
+    : LevelFlyToTgtHeight(arg) {}
 
 LevelFlyLookDownToTgtHeight::~LevelFlyLookDownToTgtHeight() = default;
 
 bool LevelFlyLookDownToTgtHeight::init_(sead::Heap* heap) {
-    return LevelFlyLook::init_(heap);
+    return LevelFlyToTgtHeight::init_(heap);
 }
 
 void LevelFlyLookDownToTgtHeight::enter_(ksys::act::ai::InlineParamPack* params) {
-    LevelFlyLook::enter_(params);
+    LevelFlyToTgtHeight::enter_(params);
 }
 
 void LevelFlyLookDownToTgtHeight::leave_() {
-    LevelFlyLook::leave_();
+    LevelFlyToTgtHeight::leave_();
 }
 
 void LevelFlyLookDownToTgtHeight::loadParams_() {
-    LevelFlyLook::loadParams_();
+    LevelFlyToTgtHeight::loadParams_();
 }
 
 void LevelFlyLookDownToTgtHeight::calc_() {
-    LevelFlyLook::calc_();
+    LevelFlyToTgtHeight::calc_();
 }
 
 }  // namespace uking::action

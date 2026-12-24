@@ -3,29 +3,29 @@
 namespace uking::action {
 
 BasicSignalEnemyForceNotice::BasicSignalEnemyForceNotice(const InitArg& arg)
-    : BasicSignalEnemyNotice(arg) {}
+    : BasicSignalEvent(arg) {}
 
 BasicSignalEnemyForceNotice::~BasicSignalEnemyForceNotice() = default;
 
 bool BasicSignalEnemyForceNotice::init_(sead::Heap* heap) {
-    return BasicSignalEnemyNotice::init_(heap);
+    return BasicSignalEvent::init_(heap);
 }
 
 void BasicSignalEnemyForceNotice::enter_(ksys::act::ai::InlineParamPack* params) {
-    BasicSignalEnemyNotice::enter_(params);
+    BasicSignalEvent::enter_(params);
 }
 
 void BasicSignalEnemyForceNotice::leave_() {
-    BasicSignalEnemyNotice::leave_();
+    BasicSignalEvent::leave_();
 }
 
 void BasicSignalEnemyForceNotice::loadParams_() {
-    BasicSignalEnemyNotice::loadParams_();
+    BasicSignalEvent::loadParams_();
     getStaticParam(&mInterval_s, "Interval");
 }
 
 void BasicSignalEnemyForceNotice::calc_() {
-    BasicSignalEnemyNotice::calc_();
+    BasicSignalEvent::calc_();
 }
 
 }  // namespace uking::action

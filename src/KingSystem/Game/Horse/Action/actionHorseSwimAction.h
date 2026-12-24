@@ -1,12 +1,12 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/actAiAction.h"
-#include "KingSystem/Game/Horse/Action/actionHorseSwim.h"
+#include "KingSystem/Game/Horse/Action/actionHorseSwimToTargetActionBase.h"
 
 namespace ksys::game {
 
-class HorseSwimAction : public HorseSwim {
-    SEAD_RTTI_OVERRIDE(HorseSwimAction, HorseSwim)
+class HorseSwimAction : public HorseSwimToTargetActionBase {
+    SEAD_RTTI_OVERRIDE(HorseSwimAction, HorseSwimToTargetActionBase)
 public:
     explicit HorseSwimAction(const InitArg& arg);
     ~HorseSwimAction() override;

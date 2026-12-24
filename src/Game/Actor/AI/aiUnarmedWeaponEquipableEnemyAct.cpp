@@ -3,24 +3,24 @@
 namespace uking::ai {
 
 UnarmedWeaponEquipableEnemyAct::UnarmedWeaponEquipableEnemyAct(const InitArg& arg)
-    : EnemySearch(arg) {}
+    : EnemySearchEquipItem(arg) {}
 
 UnarmedWeaponEquipableEnemyAct::~UnarmedWeaponEquipableEnemyAct() = default;
 
 bool UnarmedWeaponEquipableEnemyAct::init_(sead::Heap* heap) {
-    return EnemySearch::init_(heap);
+    return EnemySearchEquipItem::init_(heap);
 }
 
 void UnarmedWeaponEquipableEnemyAct::enter_(ksys::act::ai::InlineParamPack* params) {
-    EnemySearch::enter_(params);
+    EnemySearchEquipItem::enter_(params);
 }
 
 void UnarmedWeaponEquipableEnemyAct::leave_() {
-    EnemySearch::leave_();
+    EnemySearchEquipItem::leave_();
 }
 
 void UnarmedWeaponEquipableEnemyAct::loadParams_() {
-    EnemySearch::loadParams_();
+    EnemySearchEquipItem::loadParams_();
 }
 
 }  // namespace uking::ai

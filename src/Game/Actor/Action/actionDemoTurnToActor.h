@@ -1,12 +1,12 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/Action/actionTurnToActor.h"
+#include "KingSystem/ActorSystem/Action/actionSimpleAnmDrivenAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class DemoTurnToActor : public ksys::act::ai::TurnToActor {
-    SEAD_RTTI_OVERRIDE(DemoTurnToActor, ksys::act::ai::TurnToActor)
+class DemoTurnToActor : public ksys::act::ai::SimpleAnmDrivenAction {
+    SEAD_RTTI_OVERRIDE(DemoTurnToActor, ksys::act::ai::SimpleAnmDrivenAction)
 public:
     explicit DemoTurnToActor(const InitArg& arg);
     ~DemoTurnToActor() override;

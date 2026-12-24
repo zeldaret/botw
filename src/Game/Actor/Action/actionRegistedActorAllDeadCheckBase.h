@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRegistedActorSetActionBase.h"
+#include "Game/Actor/Action/actionRegistedActorUnitAction.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class RegistedActorAllDeadCheckBase : public RegistedActorSetActionBase {
-    SEAD_RTTI_OVERRIDE(RegistedActorAllDeadCheckBase, RegistedActorSetActionBase)
+class RegistedActorAllDeadCheckBase : public RegistedActorUnitAction {
+    SEAD_RTTI_OVERRIDE(RegistedActorAllDeadCheckBase, RegistedActorUnitAction)
 public:
     explicit RegistedActorAllDeadCheckBase(const InitArg& arg);
     ~RegistedActorAllDeadCheckBase() override;

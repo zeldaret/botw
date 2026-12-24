@@ -2,28 +2,28 @@
 
 namespace uking::action {
 
-ChuchuDissappearEscape::ChuchuDissappearEscape(const InitArg& arg) : DisappearAndEscapeBase(arg) {}
+ChuchuDissappearEscape::ChuchuDissappearEscape(const InitArg& arg) : Disappear(arg) {}
 
 ChuchuDissappearEscape::~ChuchuDissappearEscape() = default;
 
 bool ChuchuDissappearEscape::init_(sead::Heap* heap) {
-    return DisappearAndEscapeBase::init_(heap);
+    return Disappear::init_(heap);
 }
 
 void ChuchuDissappearEscape::enter_(ksys::act::ai::InlineParamPack* params) {
-    DisappearAndEscapeBase::enter_(params);
+    Disappear::enter_(params);
 }
 
 void ChuchuDissappearEscape::leave_() {
-    DisappearAndEscapeBase::leave_();
+    Disappear::leave_();
 }
 
 void ChuchuDissappearEscape::loadParams_() {
-    DisappearAndEscapeBase::loadParams_();
+    Disappear::loadParams_();
 }
 
 void ChuchuDissappearEscape::calc_() {
-    DisappearAndEscapeBase::calc_();
+    Disappear::calc_();
 }
 
 }  // namespace uking::action

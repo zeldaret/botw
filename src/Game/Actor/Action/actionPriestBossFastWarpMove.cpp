@@ -2,24 +2,24 @@
 
 namespace uking::action {
 
-PriestBossFastWarpMove::PriestBossFastWarpMove(const InitArg& arg) : PriestBossCloneFastWarp(arg) {}
+PriestBossFastWarpMove::PriestBossFastWarpMove(const InitArg& arg) : PriestBoss(arg) {}
 
 PriestBossFastWarpMove::~PriestBossFastWarpMove() = default;
 
 bool PriestBossFastWarpMove::init_(sead::Heap* heap) {
-    return PriestBossCloneFastWarp::init_(heap);
+    return PriestBoss::init_(heap);
 }
 
 void PriestBossFastWarpMove::enter_(ksys::act::ai::InlineParamPack* params) {
-    PriestBossCloneFastWarp::enter_(params);
+    PriestBoss::enter_(params);
 }
 
 void PriestBossFastWarpMove::leave_() {
-    PriestBossCloneFastWarp::leave_();
+    PriestBoss::leave_();
 }
 
 void PriestBossFastWarpMove::loadParams_() {
-    PriestBossCloneFastWarp::loadParams_();
+    PriestBoss::loadParams_();
     getStaticParam(&mAfterImage0AppearFrame_s, "AfterImage0AppearFrame");
     getStaticParam(&mAfterImage1AppearFrame_s, "AfterImage1AppearFrame");
     getStaticParam(&mAppearFrame_s, "AppearFrame");
@@ -33,7 +33,7 @@ void PriestBossFastWarpMove::loadParams_() {
 }
 
 void PriestBossFastWarpMove::calc_() {
-    PriestBossCloneFastWarp::calc_();
+    PriestBoss::calc_();
 }
 
 }  // namespace uking::action

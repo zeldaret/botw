@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiCircleMoveInFluid.h"
+#include "Game/Actor/AI/aiCircleMoveChangeHeight.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class CircleMoveInWater : public CircleMoveInFluid {
-    SEAD_RTTI_OVERRIDE(CircleMoveInWater, CircleMoveInFluid)
+class CircleMoveInWater : public CircleMoveChangeHeight {
+    SEAD_RTTI_OVERRIDE(CircleMoveInWater, CircleMoveChangeHeight)
 public:
     explicit CircleMoveInWater(const InitArg& arg);
     ~CircleMoveInWater() override;

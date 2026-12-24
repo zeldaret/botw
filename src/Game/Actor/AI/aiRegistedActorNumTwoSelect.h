@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiRegistedActor.h"
+#include "Game/Actor/AI/aiRegistedActorNumSelect.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class RegistedActorNumTwoSelect : public RegistedActor {
-    SEAD_RTTI_OVERRIDE(RegistedActorNumTwoSelect, RegistedActor)
+class RegistedActorNumTwoSelect : public RegistedActorNumSelect {
+    SEAD_RTTI_OVERRIDE(RegistedActorNumTwoSelect, RegistedActorNumSelect)
 public:
     explicit RegistedActorNumTwoSelect(const InitArg& arg);
     ~RegistedActorNumTwoSelect() override;

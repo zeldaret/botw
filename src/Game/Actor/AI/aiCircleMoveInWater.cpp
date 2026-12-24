@@ -2,24 +2,24 @@
 
 namespace uking::ai {
 
-CircleMoveInWater::CircleMoveInWater(const InitArg& arg) : CircleMoveInFluid(arg) {}
+CircleMoveInWater::CircleMoveInWater(const InitArg& arg) : CircleMoveChangeHeight(arg) {}
 
 CircleMoveInWater::~CircleMoveInWater() = default;
 
 bool CircleMoveInWater::init_(sead::Heap* heap) {
-    return CircleMoveInFluid::init_(heap);
+    return CircleMoveChangeHeight::init_(heap);
 }
 
 void CircleMoveInWater::enter_(ksys::act::ai::InlineParamPack* params) {
-    CircleMoveInFluid::enter_(params);
+    CircleMoveChangeHeight::enter_(params);
 }
 
 void CircleMoveInWater::leave_() {
-    CircleMoveInFluid::leave_();
+    CircleMoveChangeHeight::leave_();
 }
 
 void CircleMoveInWater::loadParams_() {
-    CircleMoveInFluid::loadParams_();
+    CircleMoveChangeHeight::loadParams_();
     getStaticParam(&mAllowMoveWaterDepth_s, "AllowMoveWaterDepth");
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }

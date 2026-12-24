@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionRagdoll.h"
+#include "Game/Actor/Action/actionRagdollWithAS.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class SilentKilled : public Ragdoll {
-    SEAD_RTTI_OVERRIDE(SilentKilled, Ragdoll)
+class SilentKilled : public RagdollWithAS {
+    SEAD_RTTI_OVERRIDE(SilentKilled, RagdollWithAS)
 public:
     explicit SilentKilled(const InitArg& arg);
     ~SilentKilled() override;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/Action/actionWillBallBase.h"
+#include "Game/Actor/Action/actionWillBallMove.h"
 #include "KingSystem/ActorSystem/actAiAction.h"
 
 namespace uking::action {
 
-class WillBallAvoidCenterDist : public WillBallBase {
-    SEAD_RTTI_OVERRIDE(WillBallAvoidCenterDist, WillBallBase)
+class WillBallAvoidCenterDist : public WillBallMove {
+    SEAD_RTTI_OVERRIDE(WillBallAvoidCenterDist, WillBallMove)
 public:
     explicit WillBallAvoidCenterDist(const InitArg& arg);
     ~WillBallAvoidCenterDist() override;

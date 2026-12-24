@@ -2,30 +2,29 @@
 
 namespace uking::action {
 
-BattleCloseSlippedWalk::BattleCloseSlippedWalk(const InitArg& arg)
-    : BattleCloseSlippedMoveBase(arg) {}
+BattleCloseSlippedWalk::BattleCloseSlippedWalk(const InitArg& arg) : BattleCloseSlippedMove(arg) {}
 
 BattleCloseSlippedWalk::~BattleCloseSlippedWalk() = default;
 
 bool BattleCloseSlippedWalk::init_(sead::Heap* heap) {
-    return BattleCloseSlippedMoveBase::init_(heap);
+    return BattleCloseSlippedMove::init_(heap);
 }
 
 void BattleCloseSlippedWalk::enter_(ksys::act::ai::InlineParamPack* params) {
-    BattleCloseSlippedMoveBase::enter_(params);
+    BattleCloseSlippedMove::enter_(params);
 }
 
 void BattleCloseSlippedWalk::leave_() {
-    BattleCloseSlippedMoveBase::leave_();
+    BattleCloseSlippedMove::leave_();
 }
 
 void BattleCloseSlippedWalk::loadParams_() {
-    BattleCloseSlippedMoveBase::loadParams_();
+    BattleCloseSlippedMove::loadParams_();
     getStaticParam(&mASName_s, "ASName");
 }
 
 void BattleCloseSlippedWalk::calc_() {
-    BattleCloseSlippedMoveBase::calc_();
+    BattleCloseSlippedMove::calc_();
 }
 
 }  // namespace uking::action

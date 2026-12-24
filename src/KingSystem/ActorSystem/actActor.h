@@ -270,8 +270,8 @@ public:
     virtual void getMagneComponent();
     virtual void getIPlayer();
     virtual void getRideInfo();
-    virtual void getRideable();
-    virtual void getRideableUnchecked();
+    virtual void getRidableUnit();
+    virtual void getRidableUnchecked();
     virtual void getRiderLink();
     virtual void getDropData();
     virtual void getDieInfo();

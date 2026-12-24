@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiControlRailRoot.h"
+#include "Game/Actor/AI/aiConnectableRailRoot.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class DragonRoot : public ControlRailRoot {
-    SEAD_RTTI_OVERRIDE(DragonRoot, ControlRailRoot)
+class DragonRoot : public ConnectableRailRoot {
+    SEAD_RTTI_OVERRIDE(DragonRoot, ConnectableRailRoot)
 public:
     explicit DragonRoot(const InitArg& arg);
     ~DragonRoot() override;

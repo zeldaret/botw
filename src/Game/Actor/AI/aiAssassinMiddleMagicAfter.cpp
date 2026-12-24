@@ -2,25 +2,24 @@
 
 namespace uking::ai {
 
-AssassinMiddleMagicAfter::AssassinMiddleMagicAfter(const InitArg& arg)
-    : TargetHeightAreaSelect(arg) {}
+AssassinMiddleMagicAfter::AssassinMiddleMagicAfter(const InitArg& arg) : TargetGroundSelect(arg) {}
 
 AssassinMiddleMagicAfter::~AssassinMiddleMagicAfter() = default;
 
 bool AssassinMiddleMagicAfter::init_(sead::Heap* heap) {
-    return TargetHeightAreaSelect::init_(heap);
+    return TargetGroundSelect::init_(heap);
 }
 
 void AssassinMiddleMagicAfter::enter_(ksys::act::ai::InlineParamPack* params) {
-    TargetHeightAreaSelect::enter_(params);
+    TargetGroundSelect::enter_(params);
 }
 
 void AssassinMiddleMagicAfter::leave_() {
-    TargetHeightAreaSelect::leave_();
+    TargetGroundSelect::leave_();
 }
 
 void AssassinMiddleMagicAfter::loadParams_() {
-    TargetHeightAreaSelect::loadParams_();
+    TargetGroundSelect::loadParams_();
     getAITreeVariable(&mIsInterseptAttack_a, "IsInterseptAttack");
 }
 
