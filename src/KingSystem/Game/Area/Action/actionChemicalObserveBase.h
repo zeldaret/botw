@@ -4,11 +4,11 @@
 
 namespace ksys::game {
 
-class FireObserveBase : public ksys::act::ai::Action {
-    SEAD_RTTI_OVERRIDE(FireObserveBase, ksys::act::ai::Action)
+class ChemicalObserveBase : public ksys::act::ai::Action {
+    SEAD_RTTI_OVERRIDE(ChemicalObserveBase, ksys::act::ai::Action)
 public:
-    explicit FireObserveBase(const InitArg& arg);
-    ~FireObserveBase() override;
+    explicit ChemicalObserveBase(const InitArg& arg);
+    ~ChemicalObserveBase() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
 

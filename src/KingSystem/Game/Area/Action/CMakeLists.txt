@@ -11,8 +11,8 @@ target_sources(uking PRIVATE
   actionAreaOutRecreateActorAction.h
   actionAreaRecreateActorAction.cpp
   actionAreaRecreateActorAction.h
-  actionFireObserveBase.cpp
-  actionFireObserveBase.h
+  actionChemicalObserveBase.cpp
+  actionChemicalObserveBase.h
   actionOwnedHorseObserveAction.cpp
   actionOwnedHorseObserveAction.h
 )
