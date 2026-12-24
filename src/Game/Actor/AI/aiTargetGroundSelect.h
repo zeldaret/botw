@@ -5,11 +5,11 @@
 
 namespace uking::ai {
 
-class TargetHeightAreaSelect : public TargetInAreaSelect {
-    SEAD_RTTI_OVERRIDE(TargetHeightAreaSelect, TargetInAreaSelect)
+class TargetGroundSelect : public TargetInAreaSelect {
+    SEAD_RTTI_OVERRIDE(TargetGroundSelect, TargetInAreaSelect)
 public:
-    explicit TargetHeightAreaSelect(const InitArg& arg);
-    ~TargetHeightAreaSelect() override;
+    explicit TargetGroundSelect(const InitArg& arg);
+    ~TargetGroundSelect() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

@@ -4,11 +4,11 @@
 
 namespace uking::ai {
 
-class ControlRailRoot : public ksys::act::ai::Ai {
-    SEAD_RTTI_OVERRIDE(ControlRailRoot, ksys::act::ai::Ai)
+class ConnectableRailRoot : public ksys::act::ai::Ai {
+    SEAD_RTTI_OVERRIDE(ConnectableRailRoot, ksys::act::ai::Ai)
 public:
-    explicit ControlRailRoot(const InitArg& arg);
-    ~ControlRailRoot() override;
+    explicit ConnectableRailRoot(const InitArg& arg);
+    ~ConnectableRailRoot() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

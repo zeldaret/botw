@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiSeqTwoLineReachableTarget.h"
+#include "Game/Actor/AI/aiSeqTwoLineReachableAction.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class SeqTwoLineReachableTargetAction : public SeqTwoLineReachableTarget {
-    SEAD_RTTI_OVERRIDE(SeqTwoLineReachableTargetAction, SeqTwoLineReachableTarget)
+class SeqTwoLineReachableTargetAction : public SeqTwoLineReachableAction {
+    SEAD_RTTI_OVERRIDE(SeqTwoLineReachableTargetAction, SeqTwoLineReachableAction)
 public:
     explicit SeqTwoLineReachableTargetAction(const InitArg& arg);
     ~SeqTwoLineReachableTargetAction() override;

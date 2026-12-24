@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiSimpleBeamExplode.h"
+#include "Game/Actor/AI/aiSimpleBeam.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class BeamExplode : public SimpleBeamExplode {
-    SEAD_RTTI_OVERRIDE(BeamExplode, SimpleBeamExplode)
+class BeamExplode : public SimpleBeam {
+    SEAD_RTTI_OVERRIDE(BeamExplode, SimpleBeam)
 public:
     explicit BeamExplode(const InitArg& arg);
     ~BeamExplode() override;

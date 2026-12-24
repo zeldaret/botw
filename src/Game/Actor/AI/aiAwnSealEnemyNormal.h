@@ -5,11 +5,11 @@
 
 namespace uking::ai {
 
-class AwnSeal : public EnemyNormal {
-    SEAD_RTTI_OVERRIDE(AwnSeal, EnemyNormal)
+class AwnSealEnemyNormal : public EnemyNormal {
+    SEAD_RTTI_OVERRIDE(AwnSealEnemyNormal, EnemyNormal)
 public:
-    explicit AwnSeal(const InitArg& arg);
-    ~AwnSeal() override;
+    explicit AwnSealEnemyNormal(const InitArg& arg);
+    ~AwnSealEnemyNormal() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

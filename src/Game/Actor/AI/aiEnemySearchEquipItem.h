@@ -5,11 +5,11 @@
 
 namespace uking::ai {
 
-class EnemySearch : public NavMove {
-    SEAD_RTTI_OVERRIDE(EnemySearch, NavMove)
+class EnemySearchEquipItem : public NavMove {
+    SEAD_RTTI_OVERRIDE(EnemySearchEquipItem, NavMove)
 public:
-    explicit EnemySearch(const InitArg& arg);
-    ~EnemySearch() override;
+    explicit EnemySearchEquipItem(const InitArg& arg);
+    ~EnemySearchEquipItem() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

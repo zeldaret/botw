@@ -5,11 +5,11 @@
 
 namespace uking::ai {
 
-class PlayASSwitch : public SimpleLiftable {
-    SEAD_RTTI_OVERRIDE(PlayASSwitch, SimpleLiftable)
+class PlayASLiftable : public SimpleLiftable {
+    SEAD_RTTI_OVERRIDE(PlayASLiftable, SimpleLiftable)
 public:
-    explicit PlayASSwitch(const InitArg& arg);
-    ~PlayASSwitch() override;
+    explicit PlayASLiftable(const InitArg& arg);
+    ~PlayASLiftable() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;

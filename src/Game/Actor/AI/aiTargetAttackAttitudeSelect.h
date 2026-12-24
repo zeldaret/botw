@@ -4,11 +4,11 @@
 
 namespace uking::ai {
 
-class TargetAttackAttitudeTgt : public ksys::act::ai::Ai {
-    SEAD_RTTI_OVERRIDE(TargetAttackAttitudeTgt, ksys::act::ai::Ai)
+class TargetAttackAttitudeSelect : public ksys::act::ai::Ai {
+    SEAD_RTTI_OVERRIDE(TargetAttackAttitudeSelect, ksys::act::ai::Ai)
 public:
-    explicit TargetAttackAttitudeTgt(const InitArg& arg);
-    ~TargetAttackAttitudeTgt() override;
+    explicit TargetAttackAttitudeSelect(const InitArg& arg);
+    ~TargetAttackAttitudeSelect() override;
 
     void enter_(ksys::act::ai::InlineParamPack* params) override;
     void leave_() override;

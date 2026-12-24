@@ -3,12 +3,12 @@
 namespace uking::ai {
 
 TargetAttackAttitudeTgtSelect::TargetAttackAttitudeTgtSelect(const InitArg& arg)
-    : TargetAttackAttitudeTgt(arg) {}
+    : TargetAttackAttitudeSelect(arg) {}
 
 TargetAttackAttitudeTgtSelect::~TargetAttackAttitudeTgtSelect() = default;
 
 void TargetAttackAttitudeTgtSelect::loadParams_() {
-    TargetAttackAttitudeTgt::loadParams_();
+    TargetAttackAttitudeSelect::loadParams_();
     getDynamicParam(&mTargetPos_d, "TargetPos");
 }
 

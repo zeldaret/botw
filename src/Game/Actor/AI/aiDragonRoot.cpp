@@ -2,24 +2,24 @@
 
 namespace uking::ai {
 
-DragonRoot::DragonRoot(const InitArg& arg) : ControlRailRoot(arg) {}
+DragonRoot::DragonRoot(const InitArg& arg) : ConnectableRailRoot(arg) {}
 
 DragonRoot::~DragonRoot() = default;
 
 bool DragonRoot::init_(sead::Heap* heap) {
-    return ControlRailRoot::init_(heap);
+    return ConnectableRailRoot::init_(heap);
 }
 
 void DragonRoot::enter_(ksys::act::ai::InlineParamPack* params) {
-    ControlRailRoot::enter_(params);
+    ConnectableRailRoot::enter_(params);
 }
 
 void DragonRoot::leave_() {
-    ControlRailRoot::leave_();
+    ConnectableRailRoot::leave_();
 }
 
 void DragonRoot::loadParams_() {
-    ControlRailRoot::loadParams_();
+    ConnectableRailRoot::loadParams_();
     getStaticParam(&mChemicalBulletRate_s, "ChemicalBulletRate");
     getStaticParam(&mChemicalBulletNum_s, "ChemicalBulletNum");
     getStaticParam(&mUpdraftInterval_s, "UpdraftInterval");

@@ -2,20 +2,20 @@
 
 namespace uking::ai {
 
-GuardianMiniBeam::GuardianMiniBeam(const InitArg& arg) : SimpleBeamExplode(arg) {}
+GuardianMiniBeam::GuardianMiniBeam(const InitArg& arg) : SimpleBeam(arg) {}
 
 GuardianMiniBeam::~GuardianMiniBeam() = default;
 
 void GuardianMiniBeam::enter_(ksys::act::ai::InlineParamPack* params) {
-    SimpleBeamExplode::enter_(params);
+    SimpleBeam::enter_(params);
 }
 
 void GuardianMiniBeam::leave_() {
-    SimpleBeamExplode::leave_();
+    SimpleBeam::leave_();
 }
 
 void GuardianMiniBeam::loadParams_() {
-    SimpleBeamExplode::loadParams_();
+    SimpleBeam::loadParams_();
 }
 
 }  // namespace uking::ai

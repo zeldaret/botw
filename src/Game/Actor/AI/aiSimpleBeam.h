@@ -4,11 +4,11 @@
 
 namespace uking::ai {
 
-class SeqTwoLineReachableTarget : public ksys::act::ai::Ai {
-    SEAD_RTTI_OVERRIDE(SeqTwoLineReachableTarget, ksys::act::ai::Ai)
+class SimpleBeam : public ksys::act::ai::Ai {
+    SEAD_RTTI_OVERRIDE(SimpleBeam, ksys::act::ai::Ai)
 public:
-    explicit SeqTwoLineReachableTarget(const InitArg& arg);
-    ~SeqTwoLineReachableTarget() override;
+    explicit SimpleBeam(const InitArg& arg);
+    ~SimpleBeam() override;
 
     bool init_(sead::Heap* heap) override;
     void enter_(ksys::act::ai::InlineParamPack* params) override;
@@ -17,9 +17,9 @@ public:
 
 protected:
     // static_param at offset 0x38
-    const int* mReachableCheckType1_s{};
+    const float* mMaxDistance_s{};
     // static_param at offset 0x40
-    const int* mReachableCheckType2_s{};
+    const bool* mIsDelete_s{};
 };
 
 }  // namespace uking::ai

@@ -159,8 +159,8 @@ target_sources(uking PRIVATE
   aiAttackHitCheck.h
   aiAwarenessScale.cpp
   aiAwarenessScale.h
-  aiAwnSeal.cpp
-  aiAwnSeal.h
+  aiAwnSealEnemyNormal.cpp
+  aiAwnSealEnemyNormal.h
   aiBackAttackEnemyBattle.cpp
   aiBackAttackEnemyBattle.h
   aiBackStepAndAttack.cpp
@@ -319,8 +319,8 @@ target_sources(uking PRIVATE
   aiCommonPickedItem.h
   aiConditionMoveActionSelect.cpp
   aiConditionMoveActionSelect.h
-  aiControlRailRoot.cpp
-  aiControlRailRoot.h
+  aiConnectableRailRoot.cpp
+  aiConnectableRailRoot.h
   aiCookPotRoot.cpp
   aiCookPotRoot.h
   aiCountSelect.cpp
@@ -587,8 +587,8 @@ target_sources(uking PRIVATE
   aiEnemyRoamViewItem.h
   aiEnemyRoot.cpp
   aiEnemyRoot.h
-  aiEnemySearch.cpp
-  aiEnemySearch.h
+  aiEnemySearchEquipItem.cpp
+  aiEnemySearchEquipItem.h
   aiEnemySearchHorse.cpp
   aiEnemySearchHorse.h
   aiEnemySearchShieldItemFindPlayer.cpp
@@ -1483,8 +1483,8 @@ target_sources(uking PRIVATE
   aiPillarCrack.h
   aiPipeDrawing.cpp
   aiPipeDrawing.h
-  aiPlayASSwitch.cpp
-  aiPlayASSwitch.h
+  aiPlayASLiftable.cpp
+  aiPlayASLiftable.h
   aiPlayerSetTarget.cpp
   aiPlayerSetTarget.h
   aiPointWindTagRoot.cpp
@@ -1701,8 +1701,8 @@ target_sources(uking PRIVATE
   aiReflectableIgnitedThrown.h
   aiReflectableThrown.cpp
   aiReflectableThrown.h
-  aiRegistedActor.cpp
-  aiRegistedActor.h
+  aiRegistedActorNumSelect.cpp
+  aiRegistedActorNumSelect.h
   aiRegistedActorNumTwoSelect.cpp
   aiRegistedActorNumTwoSelect.h
   aiRemainElectricCannonBeamAttack.cpp
@@ -1851,8 +1851,8 @@ target_sources(uking PRIVATE
   aiSeqTrgPartsNotice.h
   aiSeqTwoAction.cpp
   aiSeqTwoAction.h
-  aiSeqTwoLineReachableTarget.cpp
-  aiSeqTwoLineReachableTarget.h
+  aiSeqTwoLineReachableAction.cpp
+  aiSeqTwoLineReachableAction.h
   aiSeqTwoLineReachableTargetAction.cpp
   aiSeqTwoLineReachableTargetAction.h
   aiSeqTwoWeakPointOnFirstDo.cpp
@@ -1877,8 +1877,8 @@ target_sources(uking PRIVATE
   aiSignalSendingMagneStickAcceptor.h
   aiSimpleASBridge.cpp
   aiSimpleASBridge.h
-  aiSimpleBeamExplode.cpp
-  aiSimpleBeamExplode.h
+  aiSimpleBeam.cpp
+  aiSimpleBeam.h
   aiSimpleEnemyNormal.cpp
   aiSimpleEnemyNormal.h
   aiSimpleEscapeFromTarget.cpp
@@ -2099,8 +2099,8 @@ target_sources(uking PRIVATE
   aiTargetActorPos.h
   aiTargetAngerSelect.cpp
   aiTargetAngerSelect.h
-  aiTargetAttackAttitudeTgt.cpp
-  aiTargetAttackAttitudeTgt.h
+  aiTargetAttackAttitudeSelect.cpp
+  aiTargetAttackAttitudeSelect.h
   aiTargetAttackAttitudeTgtSelect.cpp
   aiTargetAttackAttitudeTgtSelect.h
   aiTargetBaitTypeSelect.cpp
@@ -2123,8 +2123,8 @@ target_sources(uking PRIVATE
   aiTargetElevationGapSelect.h
   aiTargetExistSelect.cpp
   aiTargetExistSelect.h
-  aiTargetHeightAreaSelect.cpp
-  aiTargetHeightAreaSelect.h
+  aiTargetGroundSelect.cpp
+  aiTargetGroundSelect.h
   aiTargetHomeDir.cpp
   aiTargetHomeDir.h
   aiTargetHomePos.cpp

@@ -1,20 +1,20 @@
-#include "Game/Actor/AI/aiEnemySearch.h"
+#include "Game/Actor/AI/aiEnemySearchEquipItem.h"
 
 namespace uking::ai {
 
-EnemySearch::EnemySearch(const InitArg& arg) : NavMove(arg) {}
+EnemySearchEquipItem::EnemySearchEquipItem(const InitArg& arg) : NavMove(arg) {}
 
-EnemySearch::~EnemySearch() = default;
+EnemySearchEquipItem::~EnemySearchEquipItem() = default;
 
-void EnemySearch::enter_(ksys::act::ai::InlineParamPack* params) {
+void EnemySearchEquipItem::enter_(ksys::act::ai::InlineParamPack* params) {
     NavMove::enter_(params);
 }
 
-void EnemySearch::leave_() {
+void EnemySearchEquipItem::leave_() {
     NavMove::leave_();
 }
 
-void EnemySearch::loadParams_() {
+void EnemySearchEquipItem::loadParams_() {
     NavMove::loadParams_();
     getStaticParam(&mEquipItemSearchIdx_s, "EquipItemSearchIdx");
     getStaticParam(&mRepathTime_s, "RepathTime");

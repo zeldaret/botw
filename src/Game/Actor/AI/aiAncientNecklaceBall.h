@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiPlayASSwitch.h"
+#include "Game/Actor/AI/aiPlayASLiftable.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class AncientNecklaceBall : public PlayASSwitch {
-    SEAD_RTTI_OVERRIDE(AncientNecklaceBall, PlayASSwitch)
+class AncientNecklaceBall : public PlayASLiftable {
+    SEAD_RTTI_OVERRIDE(AncientNecklaceBall, PlayASLiftable)
 public:
     explicit AncientNecklaceBall(const InitArg& arg);
     ~AncientNecklaceBall() override;

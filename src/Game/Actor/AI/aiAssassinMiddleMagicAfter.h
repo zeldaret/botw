@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Game/Actor/AI/aiTargetHeightAreaSelect.h"
+#include "Game/Actor/AI/aiTargetGroundSelect.h"
 #include "KingSystem/ActorSystem/actAiAi.h"
 
 namespace uking::ai {
 
-class AssassinMiddleMagicAfter : public TargetHeightAreaSelect {
-    SEAD_RTTI_OVERRIDE(AssassinMiddleMagicAfter, TargetHeightAreaSelect)
+class AssassinMiddleMagicAfter : public TargetGroundSelect {
+    SEAD_RTTI_OVERRIDE(AssassinMiddleMagicAfter, TargetGroundSelect)
 public:
     explicit AssassinMiddleMagicAfter(const InitArg& arg);
     ~AssassinMiddleMagicAfter() override;
