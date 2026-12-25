@@ -1,11 +1,15 @@
 #pragma once
 
 #include <basis/seadTypes.h>
-#include "Game/Actor/AI/aiEnemyNormal.h"
+#include <prim/seadRuntimeTypeInfo.h>
 #include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
 #include "KingSystem/Utils/Types.h"
 
 #include "checkSize.h"
+
+namespace ksys::awn {
+class AwareDataList;
+}
 
 namespace ksys::awn {
 
@@ -85,19 +89,18 @@ public:
     void calc();
     void calc2();
 
-    u8 _8[0x260 - 0x8];
-    awn::AwarenessSightSensor* mAwarenessSightSensor;  // 260
-    u8 _268[8];
+    awn::AwareDataList mAwareDataList;                   // 8
+    u8 _28[0x260 - 0x28];                                // 28
+    awn::AwarenessSightSensor* mAwarenessSightSensor;    // 260
+    u8 _268[8];                                          // 268 awn::AwarenessHearingSensor
     awn::AwarenessTerrorSensor* mAwarenessTerrorSensor;  // 270
-    u8 _278[8];
-    // awn::AwarenessHearingSensor *mAwarenessHearingSensor // 268
-    // awn::AwarenessTerrorSensor *mAwarenessTerrorSensor // 270
-    // awn::AwarenessWorrySensor *mAwarenessWorrySensor // 278
-    u8 _280[0x334 - 0x280];
-    s8 _334;
-    u32 _338;
+    u8 _278[8];                                          // 278 awn::AwarenessWorrySensor
+    u8 _280[0x334 - 0x280];                              // 280
+    s8 _334;                                             // 334
+    u32 _338;                                            // 338
 
     void setSensorRangeScaleAll(float scale);
+    void unlinkListNode(void* node);
 };
 
 KSYS_CHECK_SIZE_NX150(AwarenessInstance, 0x340);  // 832

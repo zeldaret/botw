@@ -1,5 +1,6 @@
 
 #include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
+#include "KingSystem/ActorSystem/Awareness/actAwarenessInstance.h"
 
 namespace ksys::awn {
 
@@ -30,6 +31,12 @@ void AwareDataList::add() {}
 // NON_MATCHING: Looks like an inline of sead::ObjArray insert
 void AwareDataList::insert(s32 index, const AwarenessSource& item) {
     return mArray.insert(index, item);
+}
+
+AwarenessFilter::~AwarenessFilter() {
+    if (mAwarenessInstance) {
+        mAwarenessInstance->unlinkListNode(this);
+    }
 }
 
 }  // namespace ksys::awn

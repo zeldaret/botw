@@ -101,9 +101,9 @@ public:
     sead::Matrix34f mMtx{};
     sead::Vector3f mPos{};
     sead::Vector3f _94{};
-    float _a0;
+    int _a0;
     float mTerrorLevel;  //_a4;
-    float _a8;
+    float mPressBreak;   // a8 - need better name
     float _ac;
 };
 

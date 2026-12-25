@@ -5,12 +5,16 @@
 #include "KingSystem/ActorSystem/Awareness/awnAwarenessSource.h"
 #include "KingSystem/Utils/Types.h"
 
+namespace ksys::act {
+class AwarenessInstance;
+}
+
 namespace ksys::awn {
 
 class AwarenessFilter {
 public:
     AwarenessFilter() = default;
-    virtual ~AwarenessFilter() = default;
+    virtual ~AwarenessFilter();
 
     virtual bool isMatch(AwarenessSource* item) = 0;
 
@@ -18,7 +22,7 @@ public:
     int _c;
     void* _10 = 0;
     void* _18 = 0;
-    void* mAwarenessInstance = 0;  // 20
+    act::AwarenessInstance* mAwarenessInstance = 0;  // 20
 };
 
 // This is in the incorrect place
@@ -26,6 +30,22 @@ class IsNotTerrorSourceActorFilter : public AwarenessFilter {
 public:
     IsNotTerrorSourceActorFilter() = default;
     virtual ~IsNotTerrorSourceActorFilter() = default;
+
+    bool isMatch(AwarenessSource* item) override;
+};
+// This is in the incorrect place
+class IsPressBreakByEnNpcActorFilter : public AwarenessFilter {
+public:
+    IsPressBreakByEnNpcActorFilter() = default;
+    virtual ~IsPressBreakByEnNpcActorFilter() = default;
+
+    bool isMatch(AwarenessSource* item) override;
+};
+// This is in the incorrect place
+class IsEnemyOrAwarenessSearchTargetFilter : public AwarenessFilter {
+public:
+    IsEnemyOrAwarenessSearchTargetFilter() = default;
+    virtual ~IsEnemyOrAwarenessSearchTargetFilter() = default;
 
     bool isMatch(AwarenessSource* item) override;
 };

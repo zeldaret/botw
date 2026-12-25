@@ -15,10 +15,12 @@ public:
 
     virtual void* getUserData() = 0;
 
+    bool sendMessage(const ksys::MesTransceiverId* msgId, bool ackMaybe);
+
     ksys::ActorMessageTransceiver* mMsgTransceiver;  // 8
     int mMsgId;                                      // 10
     bool sent = false;                               // 14
-};
+};  // Size 0x18 (24)
 
 class MessageSenderPullOut : public MessageSender {
 public:
