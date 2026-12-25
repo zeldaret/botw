@@ -20,14 +20,14 @@ public:
     u32 mEventId;
 };
 
-class Struct20Base {
-    SEAD_RTTI_BASE(Struct20Base)
+class IForcedDamage {
+    SEAD_RTTI_BASE(IForcedDamage)
 
 public:
-    virtual ~Struct20Base() = default;
+    virtual ~IForcedDamage() = default;
 
     virtual void reset();
-    virtual void combineMaybe(Struct20Base* other);
+    virtual void combine(IForcedDamage* other);
 };
 
 class IDamageManager {
@@ -48,9 +48,8 @@ public:
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
 
-    // Sturct20 for Damage receive/send?
-    Struct20Base* mStruct20_a = nullptr;
-    Struct20Base* mStruct20_b = nullptr;
+    IForcedDamage* mPendingForcedDamage = nullptr;
+    IForcedDamage* mCurrentForcedDamage = nullptr;
 
     Actor* mActor = nullptr;
 

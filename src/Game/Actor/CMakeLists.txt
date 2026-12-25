@@ -1,7 +1,6 @@
 add_subdirectory(Action)
 add_subdirectory(AI)
 add_subdirectory(Camera)
-add_subdirectory(Damage)
 add_subdirectory(Player)
 add_subdirectory(Query)
 target_sources(uking PRIVATE
@@ -9,10 +8,14 @@ target_sources(uking PRIVATE
   actActionEx.h
   actActionFactories.cpp
   actActionFactories.h
-  actActorFactory.cpp
-  actActorFactory.h
   actAiFactories.cpp
   actAiFactories.h
+  actBaseProcFactory.cpp
+  actBaseProcFactory.h
+  actDamageManagerBase.cpp
+  actDamageManagerBase.h
+  actDamageMgr.cpp
+  actDamageMgr.h
   actDragon.cpp
   actDragon.h
   actPlayerCreateMgr.cpp
