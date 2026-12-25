@@ -118,24 +118,24 @@ bool DamageManagerBase::initCallbacks(sead::Heap*) {
     return true;
 }
 
-bool DamageManagerBase::allocStruct20(sead::Heap* heap) {
-    mStruct20_a = new (heap) Struct20;
-    if (!mStruct20_a) {
+bool DamageManagerBase::allocForcedDamage(sead::Heap* heap) {
+    mPendingForcedDamage = new (heap) ForcedDamage;
+    if (!mPendingForcedDamage) {
         return false;
     }
 
-    mStruct20_b = new (heap) Struct20;
-    return mStruct20_b != nullptr;
+    mCurrentForcedDamage = new (heap) ForcedDamage;
+    return mCurrentForcedDamage != nullptr;
 }
 
 void DamageManagerBase::preDelete1() {
-    if (mStruct20_a) {
-        delete mStruct20_a;
-        mStruct20_a = nullptr;
+    if (mPendingForcedDamage) {
+        delete mPendingForcedDamage;
+        mPendingForcedDamage = nullptr;
     }
-    if (mStruct20_b) {
-        delete mStruct20_b;
-        mStruct20_b = nullptr;
+    if (mCurrentForcedDamage) {
+        delete mCurrentForcedDamage;
+        mCurrentForcedDamage = nullptr;
     }
 }
 
@@ -159,16 +159,16 @@ bool DamageManagerBase::canTakeDamage() {
 }
 
 void DamageManagerBase::handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6) {
-    Struct20* currentStruct = sead::DynamicCast<Struct20>(mStruct20_b);
-    if (!currentStruct) {
+    ForcedDamage* forced_damage = sead::DynamicCast<ForcedDamage>(mCurrentForcedDamage);
+    if (!forced_damage) {
         return;
     }
 
-    *a2 = currentStruct->mField_8;
-    *a3 = currentStruct->mField_C;
-    *a5 = currentStruct->mField_14;
-    *a6 = currentStruct->mField_18;
-    *a4 = currentStruct->mField_10;
+    *a2 = forced_damage->mDamage;
+    *a3 = forced_damage->mField_C;
+    *a5 = forced_damage->mDamageKind;
+    *a6 = forced_damage->mDamageReaction;
+    *a4 = forced_damage->mMinShieldDmg;
 }
 
 bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54,
@@ -196,18 +196,18 @@ s32 DamageManagerBase::getDamageFromTypeIndex(s32 damageTypeMaybe) {
     return 0;
 }
 
-void Struct20::combine(ksys::act::Struct20Base* other) {
-    Struct20* otherStruct = sead::DynamicCast<Struct20>(other);
-    if (!otherStruct) {
+void ForcedDamage::combine(ksys::act::IForcedDamage* other) {
+    ForcedDamage* other_damage = sead::DynamicCast<ForcedDamage>(other);
+    if (!other_damage) {
         return;
     }
 
-    mField_8 += otherStruct->mField_8;
-    mField_C += otherStruct->mField_C;
-    mField_10 += otherStruct->mField_10;
-    if (mField_18 < otherStruct->mField_18) {
-        mField_14 = otherStruct->mField_14;
-        mField_18 = otherStruct->mField_18;
+    mDamage += other_damage->mDamage;
+    mField_C += other_damage->mField_C;
+    mMinShieldDmg += other_damage->mMinShieldDmg;
+    if (mDamageReaction < other_damage->mDamageReaction) {
+        mDamageKind = other_damage->mDamageKind;
+        mDamageReaction = other_damage->mDamageReaction;
     }
 }
 

@@ -7,9 +7,9 @@
 #include <prim/seadRuntimeTypeInfo.h>
 
 #include "Game/Actor/Damage/actDamageInfoMgr.h"
-#include "Game/Actor/actStruct20.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actIDamageManager.h"
+#include "KingSystem/Utils/Types.h"
 
 namespace ksys {
 class Message;
@@ -21,6 +21,33 @@ class ActorParam;
 }  // namespace ksys::act
 
 namespace uking::act {
+
+/// Damage that game code inflicts directly, as opposed to damage from an attack, impact or fall.
+class ForcedDamage : public ksys::act::IForcedDamage {
+    SEAD_RTTI_OVERRIDE(ForcedDamage, ksys::act::IForcedDamage)
+
+public:
+    ~ForcedDamage() override { ; }
+
+    void reset() override;
+
+    void combine(ksys::act::IForcedDamage* other) override;
+
+    u32 mDamage = 0;
+    u32 mField_C = 0;
+    s32 mMinShieldDmg = 0;
+    s32 mDamageKind = -1;
+    s32 mDamageReaction = -1;
+};
+KSYS_CHECK_SIZE_NX150(ForcedDamage, 0x20);
+
+inline void ForcedDamage::reset() {
+    mDamage = 0;
+    mField_C = 0;
+    mMinShieldDmg = 0;
+    mDamageKind = -1;
+    mDamageReaction = -1;
+}
 
 // FIXME: Unknown base 2. Helper functions maybe? Might also contain some of the fields from
 // DamageManagerBase.
@@ -56,7 +83,7 @@ public:
 
     virtual void preDelete2() {}
     virtual void calcDamage() {}
-    virtual bool allocStruct20(sead::Heap* heap);
+    virtual bool allocForcedDamage(sead::Heap* heap);
     virtual void preDelete1();
     virtual s64 m25() { return 0; }
     virtual s64 m26() { return 0; }

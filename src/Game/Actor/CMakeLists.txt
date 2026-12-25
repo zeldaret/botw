@@ -16,6 +16,7 @@ target_sources(uking PRIVATE
   actDamageManagerBase.cpp
   actDamageManagerBase.h
   actDamageMgr.cpp
+  actDamageMgr.h
   actDragon.cpp
   actDragon.h
   actPlayerCreateMgr.cpp
@@ -24,7 +25,6 @@ target_sources(uking PRIVATE
   actPlayerCreateTrace.h
   actQueryFactories.cpp
   actQueryFactories.h
-  actStruct20.h
   actTemporaryCharacterStateChanger.h
   actUtils.cpp
   actUtils.h

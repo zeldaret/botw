@@ -1,29 +1,27 @@
-#include "Game/Actor/actStruct20.h"
+#include "Game/Actor/actDamageMgr.h"
 
 namespace uking::act {
 
-void Struct20_2::reset() {
-    mField_1C = 0;
-    mField_30 = false;
+void ForcedDamageEx::reset() {
+    mFlags = 0;
+    mHasDirection = false;
 
-    Struct20::reset();
+    ForcedDamage::reset();
 }
 
-void Struct20_2::combine(ksys::act::Struct20Base* other) {
-    Struct20_2* otherStruct = sead::DynamicCast<Struct20_2>(other);
-    if (!otherStruct) {
-        Struct20::combine(other);
+void ForcedDamageEx::combine(ksys::act::IForcedDamage* other) {
+    ForcedDamageEx* other_damage = sead::DynamicCast<ForcedDamageEx>(other);
+    if (!other_damage) {
+        ForcedDamage::combine(other);
         return;
     }
 
-    mField_1C |= otherStruct->mField_1C;
-    Struct20::combine(other);
-    if (mField_18 == otherStruct->mField_18 && otherStruct->mField_30) {
-        mField_30 = true;
-        mField_20 = otherStruct->mField_20;
-        mField_24 = otherStruct->mField_24;
-        mField_28 = otherStruct->mField_28;
-        mField_2C = otherStruct->mField_2C;
+    mFlags |= other_damage->mFlags;
+    ForcedDamage::combine(other);
+    if (mDamageReaction == other_damage->mDamageReaction && other_damage->mHasDirection) {
+        mHasDirection = true;
+        mDirection = other_damage->mDirection;
+        mDirectionScale = other_damage->mDirectionScale;
     }
 }
 
