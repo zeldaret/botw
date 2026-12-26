@@ -2,7 +2,7 @@ add_subdirectory(Actor)
 add_subdirectory(AOC)
 add_subdirectory(AutoPlacement)
 add_subdirectory(Cooking)
-add_subdirectory(Scene)
+add_subdirectory(Framework)
 add_subdirectory(UI)
 
 target_sources(uking PRIVATE
@@ -10,14 +10,26 @@ target_sources(uking PRIVATE
   gameItemUtils.h
   gamePlayReport.cpp
   gamePlayReport.h
+  ActorCaptureMgr.cpp
+  ActorCaptureMgr.h
   ActorHeapUtil.cpp
   ActorHeapUtil.h
+  CreatePlayerEquipActorMgr.cpp
+  CreatePlayerEquipActorMgr.h
   DamageInfoMgr.cpp
   DamageInfoMgr.h
   E3Mgr.cpp
   E3Mgr.h
+  gdtCommonFlags.cpp
+  gdtCommonFlags.h
+  gdtCommonFlagsAccessorDecls.inc
+  gdtCommonFlagsAccessorDefs.inc
+  gdtCommonFlagsHandleDecls.inc
+  gdtCommonFlagsHandleDefs.inc
   NXArgs.cpp
   NXArgs.h
+  SiteBossRematchMgr.cpp
+  SiteBossRematchMgr.h
   SystemPauseMgr.cpp
   SystemPauseMgr.h
 )
