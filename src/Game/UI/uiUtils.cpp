@@ -1,13 +1,13 @@
 #include "Game/UI/uiUtils.h"
 #include "Game/AOC/aocHardModeManager.h"
-#include "Game/Actor/actPlayerCreateMgr.h"
 #include "Game/Actor/actUtils.h"
 #include "Game/Actor/actWeapon.h"
+#include "Game/CreatePlayerEquipActorMgr.h"
 #include "Game/DamageInfoMgr.h"
 #include "Game/UI/uiPauseMenuDataMgr.h"
+#include "Game/gdtCommonFlags.h"
 #include "KingSystem/ActorSystem/actInfoCommon.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
-#include "KingSystem/GameData/gdtCommonFlagsUtils.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace uking::ui {
@@ -64,7 +64,7 @@ void getWeaponStats(const PouchItem& item, WeaponStats* stats) {
                 power = ksys::act::getMasterSwordTrueFormAttackPower(info_, name);
             } else {
                 const auto attack = ksys::act::getAttackPower(info_, name);
-                power = ksys::gdt::getFlag_MasterSword_Add_Power() + attack;
+                power = getFlag_MasterSword_Add_Power() + attack;
             }
         }
         stats->power = power;
@@ -116,38 +116,38 @@ bool isMasterSwordActorName(const sead::SafeString& name) {
     return name == "Weapon_Sword_070";
 }
 
-act::CreateEquipmentSlot getCreateEquipmentSlot(ui::PouchItemType type) {
+CreateEquipmentSlot getCreateEquipmentSlot(ui::PouchItemType type) {
     switch (type) {
     case ui::PouchItemType::Sword:
-        return act::CreateEquipmentSlot::WeaponSword;
+        return CreateEquipmentSlot::WeaponSword;
     case ui::PouchItemType::Bow:
-        return act::CreateEquipmentSlot::WeaponBow;
+        return CreateEquipmentSlot::WeaponBow;
     case ui::PouchItemType::Shield:
-        return act::CreateEquipmentSlot::WeaponShield;
+        return CreateEquipmentSlot::WeaponShield;
     case ui::PouchItemType::ArmorHead:
-        return act::CreateEquipmentSlot::ArmorHead;
+        return CreateEquipmentSlot::ArmorHead;
     case ui::PouchItemType::ArmorUpper:
-        return act::CreateEquipmentSlot::ArmorUpper;
+        return CreateEquipmentSlot::ArmorUpper;
     case ui::PouchItemType::ArmorLower:
-        return act::CreateEquipmentSlot::ArmorLower;
+        return CreateEquipmentSlot::ArmorLower;
     default:
-        return act::CreateEquipmentSlot::Length;
+        return CreateEquipmentSlot::Length;
     }
 }
 
-ui::EquipmentSlot getEquipmentSlot(act::CreateEquipmentSlot slot) {
+ui::EquipmentSlot getEquipmentSlot(CreateEquipmentSlot slot) {
     switch (slot) {
-    case act::CreateEquipmentSlot::WeaponSword:
+    case CreateEquipmentSlot::WeaponSword:
         return ui::EquipmentSlot::WeaponRight;
-    case act::CreateEquipmentSlot::WeaponShield:
+    case CreateEquipmentSlot::WeaponShield:
         return ui::EquipmentSlot::WeaponLeft;
-    case act::CreateEquipmentSlot::WeaponBow:
+    case CreateEquipmentSlot::WeaponBow:
         return ui::EquipmentSlot::WeaponBow;
-    case act::CreateEquipmentSlot::ArmorHead:
+    case CreateEquipmentSlot::ArmorHead:
         return ui::EquipmentSlot::ArmorHead;
-    case act::CreateEquipmentSlot::ArmorUpper:
+    case CreateEquipmentSlot::ArmorUpper:
         return ui::EquipmentSlot::ArmorUpper;
-    case act::CreateEquipmentSlot::ArmorLower:
+    case CreateEquipmentSlot::ArmorLower:
         return ui::EquipmentSlot::ArmorLower;
     default:
         return ui::EquipmentSlot::Invalid;
@@ -159,7 +159,7 @@ bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& 
         return false;
     }
 
-    auto* mgr = act::CreatePlayerEquipActorMgr::instance();
+    auto* mgr = CreatePlayerEquipActorMgr::instance();
     if (!mgr) {
         return false;
     }
@@ -168,13 +168,13 @@ bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& 
     auto slot = getCreateEquipmentSlot(type);
     int slot_idx = (int)slot;
 
-    if (slot <= act::CreateEquipmentSlot::WeaponBow) {
+    if (slot <= CreateEquipmentSlot::WeaponBow) {
         act::WeaponModifierInfo modifier(item);
         mgr->requestCreateWeapon(slot_idx, item->getName(), item->getValue(), &modifier, caller);
         return true;
     }
 
-    if (slot <= act::CreateEquipmentSlot::ArmorLower) {
+    if (slot <= CreateEquipmentSlot::ArmorLower) {
         mgr->requestCreateArmor(slot_idx, item->getName(), item->getValue(), caller);
         return true;
     }

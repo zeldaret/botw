@@ -19,7 +19,7 @@ namespace uking {
 
 class AutoPlacement;
 struct AutoPlacementFlowRes;
-class PlacementThing;
+class AutoPlacementRayCast;
 
 struct PlacementGroup {
     sead::SafeString a;
@@ -51,7 +51,7 @@ struct PlacementGroup {
 };
 KSYS_CHECK_SIZE_NX150(PlacementGroup, 0x88);
 
-class PlacementThing {
+class AutoPlacementRayCast {
 public:
     enum class State : u32 {
         Invalid,
@@ -62,8 +62,8 @@ public:
         PlacementDone,
     };
 
-    explicit PlacementThing(bool set)
-        : mDelegate{this, &PlacementThing::sub_7100650C28}, _8944(set) {}
+    explicit AutoPlacementRayCast(bool set)
+        : mDelegate{this, &AutoPlacementRayCast::sub_7100650C28}, _8944(set) {}
 
     bool invoke();
     void stepRaycast();
@@ -84,7 +84,7 @@ private:
     ksys::phys::MaterialMask mMask1;
     ksys::phys::MaterialMask mMask2;
     f32 mWaterQuery = -1.0f;
-    sead::Delegate1<PlacementThing, ksys::phys::RigidBody*> mDelegate;
+    sead::Delegate1<AutoPlacementRayCast, ksys::phys::RigidBody*> mDelegate;
     sead::CriticalSection mCS{};
     State mState;
     u8 _8944{};
@@ -169,9 +169,9 @@ private:
     sead::CriticalSection mCS{};
     sead::SafeArray<PlacementGroup, 0x100> mGroups{};
     sead::SafeString _8868{};
-    PlacementThing mThing1{false};
-    PlacementThing mThing2{false};
-    PlacementThing mThing3{true};
+    AutoPlacementRayCast mThing1{false};
+    AutoPlacementRayCast mThing2{false};
+    AutoPlacementRayCast mThing3{true};
     void* mX;
     sead::Buffer<ObjectRef> mObjectRefs;
 };

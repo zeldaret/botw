@@ -1,4 +1,4 @@
-#include "Game/Actor/actPlayerCreateMgr.h"
+#include "Game/CreatePlayerEquipActorMgr.h"
 #include <prim/seadRuntimeTypeInfo.h>
 #include <prim/seadStringBuilder.h>
 #include "Game/Actor/Player/actPlayerBase.h"
@@ -7,15 +7,15 @@
 #include "Game/Actor/actWeapon.h"
 #include "Game/ActorHeapUtil.h"
 #include "Game/UI/uiPauseMenuDataMgr.h"
+#include "Game/gdtCommonFlags.h"
 #include "KingSystem/ActorSystem/actActorCreator.h"
 #include "KingSystem/ActorSystem/actActorLinkConstDataAccess.h"
 #include "KingSystem/ActorSystem/actInfoCommon.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/ActorSystem/actInstParamPack.h"
 #include "KingSystem/Game/Weapon/WeaponBase.h"
-#include "KingSystem/GameData/gdtCommonFlagsUtils.h"
 
-namespace uking::act {
+namespace uking {
 
 void PlayerCreateDebugStub::init() {
     struct MsgStub {
@@ -148,25 +148,26 @@ ksys::act::Actor* CreatePlayerEquipActorMgr::tryGetEquipmentActor(s32 slot_idx) 
 }
 
 void CreatePlayerEquipActorMgr::requestCreateWeapon(s32 slot_idx, const sead::SafeString& name,
-                                                    int value, const WeaponModifierInfo* modifier,
+                                                    int value,
+                                                    const act::WeaponModifierInfo* modifier,
                                                     const sead::SafeString& caller) {
     auto scope = mTracer.trace()->makeScope("requestCreateWeapon", caller, 1);
 
     deleteLoadingProc(slot_idx);
-    auto* player = PlayerInfo::instance()->getPlayer();
+    auto* player = act::PlayerInfo::instance()->getPlayer();
 
     sead::Matrix34f pos;
     pos.makeT(player->getMtx().getTranslation());
 
-    requestCreateWeaponByRawLife(name.cstr(), pos, 1.0,
-                                 ActorHeapUtil::instance()->getBaseProcHeap(),
-                                 &mProcHandles[slot_idx], value, false, modifier, 2, 2);
+    act::requestCreateWeaponByRawLife(name.cstr(), pos, 1.0,
+                                      ActorHeapUtil::instance()->getBaseProcHeap(),
+                                      &mProcHandles[slot_idx], value, false, modifier, 2, 2);
 
     onSlotLoadingRequested(slot_idx, name);
 }
 
 void CreatePlayerEquipActorMgr::requestCreateWeapon(const sead::SafeString& name, int value,
-                                                    const WeaponModifierInfo* modifier,
+                                                    const act::WeaponModifierInfo* modifier,
                                                     const sead::SafeString& caller) {
     auto scope = mTracer.trace()->makeScope("requestCreateWeapon", caller, 1);
     auto* info_data = ksys::act::InfoData::instance();
@@ -205,14 +206,14 @@ void CreatePlayerEquipActorMgr::requestCreateArmor(s32 slot_idx, const sead::Saf
     bool is_dye = ksys::act::InfoData::instance()->hasTag(name.cstr(), ksys::act::tags::ArmorDye);
     if (is_dye) {
         params->add(dye_color, ArmorDyeColor);
-        if (ksys::gdt::getFlag_ColorChange_EnablePreview()) {
+        if (getFlag_ColorChange_EnablePreview()) {
             params->add(true, EnableDynamicColorChange);
         }
     }
 
     {
         ksys::act::ActorLinkConstDataAccess access;
-        ksys::act::acquireActor(&PlayerInfo::instance()->getPlayerLink(), &access);
+        ksys::act::acquireActor(&act::PlayerInfo::instance()->getPlayerLink(), &access);
         sead::Vector3f pos;
         access.getActorMtx().getTranslation(pos);
         params->addPosition(pos);
@@ -292,8 +293,8 @@ void CreatePlayerEquipActorMgr::onSlotLoadingRequested(s32 slot_idx, const sead:
     }
 }
 
-bool needsArmorHeadB(const sead::SafeString& armor_head_name,
-                     const sead::SafeString& armor_upper_name) {
+bool CreatePlayerEquipActorMgr::needsArmorHeadB(const sead::SafeString& armor_head_name,
+                                                const sead::SafeString& armor_upper_name) {
     if (armor_upper_name.isEmpty()) {
         return false;
     }
@@ -301,7 +302,7 @@ bool needsArmorHeadB(const sead::SafeString& armor_head_name,
            isArmorUpperNotUseMantleType0(armor_upper_name);
 }
 
-bool isArmorHeadMantleType2(const sead::SafeString& armor_head_name) {
+bool CreatePlayerEquipActorMgr::isArmorHeadMantleType2(const sead::SafeString& armor_head_name) {
     if (!ksys::act::InfoData::instance()) {
         return false;
     }
@@ -309,7 +310,8 @@ bool isArmorHeadMantleType2(const sead::SafeString& armor_head_name) {
                                              armor_head_name.cstr()) == 2;
 }
 
-bool isArmorUpperNotUseMantleType0(const sead::SafeString& armor_upper_name) {
+bool CreatePlayerEquipActorMgr::isArmorUpperNotUseMantleType0(
+    const sead::SafeString& armor_upper_name) {
     if (!ksys::act::InfoData::instance()) {
         return false;
     }
@@ -317,4 +319,4 @@ bool isArmorUpperNotUseMantleType0(const sead::SafeString& armor_upper_name) {
                                                  armor_upper_name.cstr()) != 0;
 }
 
-}  // namespace uking::act
+}  // namespace uking
