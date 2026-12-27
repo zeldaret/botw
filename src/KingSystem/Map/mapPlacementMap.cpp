@@ -25,7 +25,7 @@ PlacementMap::PlacementMap() {
     mCol = 0;
     mRow = 0;
     mNumRoutes = 0;
-    mP18 = nullptr;
+    mPlacementRailMgr = nullptr;
     mMgr = nullptr;
     mPa = nullptr;
     mDynamicGroupIdx = 0xFFFFFFFF;

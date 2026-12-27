@@ -1,11 +1,9 @@
 target_sources(uking PRIVATE
-  chmRigid.cpp
-  chmRigid.h
+  chmResource.cpp
+  chmResource.h
+  chmResourceObjs.cpp
   chmRoot.cpp
   chmRoot.h
   chmShape.cpp
   chmShape.h
-  chmSystemConfig.cpp
-  chmSystemConfig.h
-  chmSystemConfigObjs.cpp
 )

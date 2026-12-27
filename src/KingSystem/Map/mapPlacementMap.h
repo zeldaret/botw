@@ -23,6 +23,7 @@ namespace ksys::map {
 
 class PreActor;
 class PlacementMapMgr;
+class PlacementRailMgr;
 class PreActorMgr;
 
 class PlacementMap {
@@ -132,7 +133,7 @@ private:
     u32 _38c;  // 38c ... from MapMgr::ctor (a8)
     PreActorMgr* mPa;
     PlacementMapMgr* mMgr;
-    void* mP18;
+    PlacementRailMgr* mPlacementRailMgr;
     sead::Buffer<void*> mRoutes;
     int mNumRoutes;
     int gap_38c;

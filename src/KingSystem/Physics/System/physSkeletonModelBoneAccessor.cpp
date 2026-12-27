@@ -1,4 +1,4 @@
-#include "KingSystem/Physics/Rig/physModelBoneAccessor.h"
+#include "KingSystem/Physics/System/physSkeletonModelBoneAccessor.h"
 #include <Havok/Animation/Animation/Rig/hkaPose.h>
 #include <Havok/Animation/Animation/Rig/hkaSkeleton.h>
 #include <Havok/Common/Base/Memory/Allocator/Malloc/hkMallocAllocator.h>
@@ -33,7 +33,7 @@ public:
     virtual ~ModelSkeleton();
 
     /// Construct a Havok skeleton from a gsys model.
-    bool constructFromModel(ModelBoneAccessor::ModelBoneFilter* bone_filter,
+    bool constructFromModel(SkeletonModelBoneAccessor::ModelBoneFilter* bone_filter,
                             const gsys::ModelNW& model_unit, sead::Heap* heap);
 
     /// Construct a Havok skeleton from a gsys model. Fast path, no support for filtering.
@@ -106,7 +106,7 @@ bool ModelSkeleton::constructFromModel(const gsys::ModelNW& model_unit, sead::He
     return true;
 }
 
-bool ModelSkeleton::constructFromModel(ModelBoneAccessor::ModelBoneFilter* bone_filter,
+bool ModelSkeleton::constructFromModel(SkeletonModelBoneAccessor::ModelBoneFilter* bone_filter,
                                        const gsys::ModelNW& model_unit, sead::Heap* heap) {
     if (bone_filter == nullptr)
         return constructFromModel(model_unit, heap);
@@ -115,7 +115,7 @@ bool ModelSkeleton::constructFromModel(ModelBoneAccessor::ModelBoneFilter* bone_
 
     const nn::g3d::ResSkeleton* skel = model_unit.getSkeletonObj()->GetRes();
 
-    ModelBoneAccessor::ModelBoneFilter::BoneBitSet bones_to_keep;
+    SkeletonModelBoneAccessor::ModelBoneFilter::BoneBitSet bones_to_keep;
     const int num_bones = bone_filter->filter(&bones_to_keep, model_unit);
 
     if (num_bones <= 1)
@@ -163,20 +163,21 @@ bool ModelSkeleton::constructFromModel(ModelBoneAccessor::ModelBoneFilter* bone_
 
 }  // namespace detail
 
-static int sModelBoneAccessorUnkMode;
-static bool sModelBoneAccessorUnkFlag;
+static int sSkeletonModelBoneAccessorUnkMode;
+static bool sSkeletonModelBoneAccessorUnkFlag;
 
-ModelBoneAccessor::ModelBoneAccessor() = default;
+SkeletonModelBoneAccessor::SkeletonModelBoneAccessor() = default;
 
-ModelBoneAccessor::~ModelBoneAccessor() {
-    ModelBoneAccessor::finalize();
+SkeletonModelBoneAccessor::~SkeletonModelBoneAccessor() {
+    SkeletonModelBoneAccessor::finalize();
 }
 
-bool ModelBoneAccessor::init(const hkaSkeleton* skeleton, gsys::Model* model, sead::Heap* heap) {
+bool SkeletonModelBoneAccessor::init(const hkaSkeleton* skeleton, gsys::Model* model,
+                                     sead::Heap* heap) {
     if (!skeleton || !model)
         return false;
 
-    if (!BoneAccessor::init(skeleton, heap))
+    if (!SkeletonPose::init(skeleton, heap))
         return false;
 
     const int num_bones = skeleton->m_bones.getSize();
@@ -199,8 +200,8 @@ bool ModelBoneAccessor::init(const hkaSkeleton* skeleton, gsys::Model* model, se
     return true;
 }
 
-bool ModelBoneAccessor::init(gsys::Model* model, int model_unit_index, sead::Heap* heap,
-                             ModelBoneAccessor::ModelBoneFilter* bone_filter) {
+bool SkeletonModelBoneAccessor::init(gsys::Model* model, int model_unit_index, sead::Heap* heap,
+                                     SkeletonModelBoneAccessor::ModelBoneFilter* bone_filter) {
     if (!model)
         return false;
 
@@ -226,14 +227,14 @@ bool ModelBoneAccessor::init(gsys::Model* model, int model_unit_index, sead::Hea
     return init(mModelSkeleton->mHavokSkeleton, model, heap);
 }
 
-void ModelBoneAccessor::finalize() {
+void SkeletonModelBoneAccessor::finalize() {
     mBoneAccessKeys.freeBuffer();
-    BoneAccessor::finalize();
+    SkeletonPose::finalize();
     if (mModelSkeleton)
         util::safeDelete(mModelSkeleton);
 }
 
-int ModelBoneAccessor::findBoneIndex(const gsys::BoneAccessKey& key) const {
+int SkeletonModelBoneAccessor::findBoneIndex(const gsys::BoneAccessKey& key) const {
     for (int i = 0, n = mBoneAccessKeys.size(); i < n; ++i) {
         if (key == mBoneAccessKeys[i].key.getKey())
             return i;
@@ -241,14 +242,14 @@ int ModelBoneAccessor::findBoneIndex(const gsys::BoneAccessKey& key) const {
     return -1;
 }
 
-const char* ModelBoneAccessor::getBoneName(int index) const {
+const char* SkeletonModelBoneAccessor::getBoneName(int index) const {
     if (index < 0 || index >= getSkeleton()->m_bones.getSize())
         return nullptr;
     return getSkeleton()->m_bones[index].m_name.cString();
 }
 
 // NON_MATCHING: two loop induction variables (bone_idx) swapped
-void ModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) const {
+void SkeletonModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) const {
     auto& hk_bones = getPose()->accessUnsyncedPoseLocalSpace();
 
     switch (getUnkMode()) {
@@ -296,7 +297,7 @@ void ModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) const {
     }
 }
 
-void ModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) const {
+void SkeletonModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) const {
     const auto& hk_bones = getPoseInternal()->getSyncedPoseLocalSpace();
 
     bool not_first_bone = false;
@@ -351,15 +352,15 @@ void ModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) const {
     }
 }
 
-int& ModelBoneAccessor::getUnkMode() {
-    return sModelBoneAccessorUnkMode;
+int& SkeletonModelBoneAccessor::getUnkMode() {
+    return sSkeletonModelBoneAccessorUnkMode;
 }
 
-bool& ModelBoneAccessor::getUnkFlag() {
-    return sModelBoneAccessorUnkFlag;
+bool& SkeletonModelBoneAccessor::getUnkFlag() {
+    return sSkeletonModelBoneAccessorUnkFlag;
 }
 
-gsys::ModelUnit* ModelBoneAccessor::getModelUnit(int bone_idx) const {
+gsys::ModelUnit* SkeletonModelBoneAccessor::getModelUnit(int bone_idx) const {
     const auto key = mBoneAccessKeys[bone_idx].key.getKey();
     return mModel->getUnits()[key.model_unit_index]->mModelUnit;
 }

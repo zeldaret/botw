@@ -24,27 +24,20 @@ target_sources(uking PRIVATE
     Ragdoll/physRagdollRigidBody.cpp
     Ragdoll/physRagdollRigidBody.h
 
-    Rig/physBoneAccessor.cpp
-    Rig/physBoneAccessor.h
-    Rig/physModelBoneAccessor.cpp
-    Rig/physModelBoneAccessor.h
-    Rig/physSkeletonMapper.cpp
-    Rig/physSkeletonMapper.h
-
     RigidBody/physEdgeRigidBodyParam.cpp
     RigidBody/physEdgeRigidBodyParam.h
     RigidBody/physMotionAccessor.cpp
     RigidBody/physMotionAccessor.h
     RigidBody/physRigidBody.cpp
     RigidBody/physRigidBody.h
-    RigidBody/physRigidBodyAccessor.cpp
-    RigidBody/physRigidBodyAccessor.h
     RigidBody/physRigidBodyBox.cpp
     RigidBody/physRigidBodyBox.h
     RigidBody/physRigidBodyBoxWater.cpp
     RigidBody/physRigidBodyBoxWater.h
     RigidBody/physRigidBodyCapsule.cpp
     RigidBody/physRigidBodyCapsule.h
+    RigidBody/physRigidBodyCompoundShape.cpp
+    RigidBody/physRigidBodyCompoundShape.h
     RigidBody/physRigidBodyContactEvent.h
     RigidBody/physRigidBodyCylinder.cpp
     RigidBody/physRigidBodyCylinder.h
@@ -54,8 +47,6 @@ target_sources(uking PRIVATE
     RigidBody/physRigidBodyFromResource.h
     RigidBody/physRigidBodyFromShape.cpp
     RigidBody/physRigidBodyFromShape.h
-    RigidBody/physRigidBodyListShape.cpp
-    RigidBody/physRigidBodyListShape.h
     RigidBody/physRigidBodyMotionEntity.cpp
     RigidBody/physRigidBodyMotionEntity.h
     RigidBody/physRigidBodyMotionSensor.cpp
@@ -78,6 +69,8 @@ target_sources(uking PRIVATE
     RigidBody/physRigidBodySetParam.h
     RigidBody/physRigidBodySphere.cpp
     RigidBody/physRigidBodySphere.h
+    RigidBody/physRigidBodyStateAccessor.cpp
+    RigidBody/physRigidBodyStateAccessor.h
 
     RigidBody/Shape/physBoxShape.cpp
     RigidBody/Shape/physBoxShape.h
@@ -87,12 +80,12 @@ target_sources(uking PRIVATE
     RigidBody/Shape/physCapsuleShape.h
     RigidBody/Shape/physCharacterPrismShape.cpp
     RigidBody/Shape/physCharacterPrismShape.h
+    RigidBody/Shape/physCompoundShape.cpp
+    RigidBody/Shape/physCompoundShape.h
     RigidBody/Shape/physCylinderShape.cpp
     RigidBody/Shape/physCylinderShape.h
     RigidBody/Shape/physCylinderWaterShape.cpp
     RigidBody/Shape/physCylinderWaterShape.h
-    RigidBody/Shape/physListShape.cpp
-    RigidBody/Shape/physListShape.h
     RigidBody/Shape/physPolytopeShape.cpp
     RigidBody/Shape/physPolytopeShape.h
     RigidBody/Shape/physShape.h
@@ -118,6 +111,8 @@ target_sources(uking PRIVATE
     System/physClosestPointQueryWithInfo.h
     System/physCollisionInfo.cpp
     System/physCollisionInfo.h
+    System/physCollisionPhantom.cpp
+    System/physCollisionPhantom.h
     System/physContactLayerCollisionInfo.cpp
     System/physContactLayerCollisionInfo.h
     System/physContactLayerCollisionInfoGroup.cpp
@@ -128,12 +123,12 @@ target_sources(uking PRIVATE
     System/physContactMgr.h
     System/physContactPointInfo.cpp
     System/physContactPointInfo.h
+    System/physEntityWorldContactListener.cpp
+    System/physEntityWorldContactListener.h
     System/physHavokMemoryAllocator.cpp
     System/physHavokMemoryAllocator.h
     System/physLayerContactPointInfo.cpp
     System/physLayerContactPointInfo.h
-    System/physEntityContactListener.cpp
-    System/physEntityContactListener.h
     System/physEntityGroupFilter.cpp
     System/physEntityGroupFilter.h
     System/physGroupFilter.cpp
@@ -144,8 +139,6 @@ target_sources(uking PRIVATE
     System/physMaterialTable.h
     System/physParamSet.cpp
     System/physParamSet.h
-    System/physPhantom.cpp
-    System/physPhantom.h
     System/physQueryContactPointInfo.cpp
     System/physQueryContactPointInfo.h
     System/physRayCast.cpp
@@ -164,6 +157,12 @@ target_sources(uking PRIVATE
     System/physShapeCast.h
     System/physShapeCastWithInfo.cpp
     System/physShapeCastWithInfo.h
+    System/physSkeletonMapper.cpp
+    System/physSkeletonMapper.h
+    System/physSkeletonModelBoneAccessor.cpp
+    System/physSkeletonModelBoneAccessor.h
+    System/physSkeletonPose.cpp
+    System/physSkeletonPose.h
     System/physStaticCompound.cpp
     System/physStaticCompound.h
     System/physStaticCompoundInfo.cpp
