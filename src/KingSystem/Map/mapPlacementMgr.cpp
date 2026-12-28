@@ -4,7 +4,7 @@
 #include "KingSystem/ActorSystem/actActorCreator.h"
 #include "KingSystem/ActorSystem/actClusteredRenderer.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
-#include "KingSystem/ActorSystem/actInstParamPack.h"
+#include "KingSystem/Framework/frmActorInstParamPack.h"
 #include "KingSystem/Map/mapPlacementTree.h"
 #include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Map/mapPreActorMgr.h"
@@ -37,7 +37,7 @@ void PlacementMgr::x_3() {
         auto list = ac->getActorList();
         for (act::Actor& node : list) {
             if (node.getMapObject() == mPreActorMgr->getStaticPreActor_2(mNumStaticObjs)) {
-                node.deleteLater(act::BaseProc::DeleteReason::Default);
+                node.deleteLater(frm::BaseProc::DeleteReason::Default);
             }
         }
     }

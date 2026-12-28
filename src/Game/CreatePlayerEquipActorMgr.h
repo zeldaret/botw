@@ -7,16 +7,19 @@
 #include <prim/seadBitFlag.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadStringBuilder.h>
-#include "Game/Actor/actPlayerCreateTrace.h"
-#include "KingSystem/ActorSystem/actBaseProcHandle.h"
-#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/Framework/frmBaseProcHandle.h"
+#include "KingSystem/Framework/frmBaseProcLink.h"
 #include "KingSystem/System/StringBoard.h"
+#include "KingSystem/Utils/Thread/Trace.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act {
-class InstParamPack;
 class Actor;
 }  // namespace ksys::act
+
+namespace ksys::frm {
+class ActorInstParamPack;
+}  // namespace ksys::frm
 
 namespace uking::ui {
 enum class PouchItemType;
@@ -122,7 +125,7 @@ private:
         friend class CreatePlayerEquipActorMgr;
         sead::FixedStringBuilder<64> mActorName;
         EntryStatus mStatus = EntryStatus::Idle;
-        ksys::act::BaseProcLink mProcLink;
+        ksys::frm::BaseProcLink mProcLink;
 
         void reset() {
             mActorName.clear();
@@ -137,9 +140,9 @@ private:
     void deleteLoadingProc(s32 slot_idx);
     void onSlotLoadingRequested(s32 slot_idx, const sead::SafeString& name);
 
-    Slots<ksys::act::BaseProcHandle> mProcHandles{};
+    Slots<ksys::frm::BaseProcHandle> mProcHandles{};
     sead::BitFlag8 mIsLoading;
-    act::PlayerCreateTracer mTracer;
+    ksys::Tracer mTracer;
     Slots<Entry> mEntries{};
 
     // stubbed in release builds

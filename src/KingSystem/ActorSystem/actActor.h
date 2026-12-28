@@ -10,10 +10,11 @@
 #include <thread/seadAtomic.h>
 #include <xlink2/xlink2Handle.h>
 #include "KingSystem/ActorSystem/actActorEditorNode.h"
-#include "KingSystem/ActorSystem/actBaseProc.h"
-#include "KingSystem/ActorSystem/actBaseProcLink.h"
+#include "KingSystem/ActorSystem/actModelCallback.h"
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
+#include "KingSystem/Framework/frmBaseProc.h"
+#include "KingSystem/Framework/frmBaseProcLink.h"
 #include "KingSystem/Map/mapMubinIter.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
@@ -27,6 +28,18 @@ namespace ksys {
 namespace as {
 class ASList;
 }  // namespace as
+
+namespace att {
+class AttClientList;
+}  // namespace att
+
+namespace awn {
+class Awareness;
+}  // namespace awn
+
+namespace bonectrl {
+class BoneController;
+}  // namespace bonectrl
 
 namespace map {
 class PreActor;
@@ -53,6 +66,10 @@ namespace xlink {
 class XLink;
 }  // namespace xlink
 
+namespace frm {
+class BaseProcLink;
+}  // namespace frm
+
 namespace act {
 
 namespace ai {
@@ -63,30 +80,11 @@ class LifeRecoverInfo;
 class Actor;
 class ActorCreator;
 class ActorParam;
-class Attention;
-class Awareness;
-class BaseProcLink;
-class BoneControl;
 class Chemical;
 class ImpulseBaseProcLink;
 class IDamageManager;
 class ModelBindInfo;
 class Schedule;
-
-// FIXME: move this to a separate file and rename
-class UMiiModelLink {
-public:
-    explicit UMiiModelLink(Actor* actor) : mActor(actor) {}
-
-    virtual void m0() {}
-    virtual void m1() {}
-    virtual void m2() {}
-    virtual void m3() {}
-
-private:
-    Actor* mActor = nullptr;
-};
-KSYS_CHECK_SIZE_NX150(UMiiModelLink, 0x10);
 
 struct ActorUniqueName {
     sead::BufferedSafeString* unique_name;
@@ -94,7 +92,7 @@ struct ActorUniqueName {
 };
 KSYS_CHECK_SIZE_NX150(ActorUniqueName, 0x30);
 
-class Actor : public BaseProc, public ActorMessageTransceiver::IHandler {
+class Actor : public frm::BaseProc, public ActorMessageTransceiver::IHandler {
 public:
     enum class StasisFlag {
         _1 = 1,
@@ -127,7 +125,7 @@ public:
     explicit Actor(const CreateArg& arg);
     ~Actor() override;
 
-    SEAD_RTTI_OVERRIDE(Actor, BaseProc)
+    SEAD_RTTI_OVERRIDE(Actor, frm::BaseProc)
 
 public:
     const sead::SafeString& getProfile() const;
@@ -334,13 +332,13 @@ protected:
     /* 0x1b0 */ Unk1 mUnk1;
     /* 0x1c0 */ u32 _1c0 = 3;
 
-    /* 0x1c8 */ BaseProcJobHandlerDualT<Actor> mPreCalcJob{this, &Actor::preCalcJob,
-                                                           &Actor::preCalcPausedJob};
-    /* 0x238 */ BaseProcJobHandlerDualT<Actor> mPostBgJob{this, &Actor::postBgJob,
-                                                          &Actor::postBgPausedJob};
-    /* 0x2a8 */ BaseProcJobHandlerDualT<Actor> mPostSensorJob{this, &Actor::postSensorJob,
-                                                              &Actor::postSensorPausedJob};
-    /* 0x318 */ BaseProcJobHandlerT<Actor> mFrameEndJob{this, &Actor::frameEndJob};
+    /* 0x1c8 */ frm::BaseProcJobHandlerDualT<Actor> mPreCalcJob{this, &Actor::preCalcJob,
+                                                                &Actor::preCalcPausedJob};
+    /* 0x238 */ frm::BaseProcJobHandlerDualT<Actor> mPostBgJob{this, &Actor::postBgJob,
+                                                               &Actor::postBgPausedJob};
+    /* 0x2a8 */ frm::BaseProcJobHandlerDualT<Actor> mPostSensorJob{this, &Actor::postSensorJob,
+                                                                   &Actor::postSensorPausedJob};
+    /* 0x318 */ frm::BaseProcJobHandlerT<Actor> mFrameEndJob{this, &Actor::frameEndJob};
 
     /* 0x368 */ sead::ListNode mActiveActorListNode;
     /* 0x378 */ sead::ListNode mActorsThatLostPreActorListNode;
@@ -399,7 +397,7 @@ protected:
     /* 0x540 */ sead::Atomic<bool> _540 = false;
 
     /* 0x548 */ void* _548 = nullptr;
-    /* 0x550 */ Awareness* mAwareness = nullptr;
+    /* 0x550 */ awn::Awareness* mAwareness = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;
     /* 0x568 */ xlink::XLink* mXLink = nullptr;
@@ -407,14 +405,14 @@ protected:
     /* 0x578 */ phys::InstanceSet* mPhysics = nullptr;
     /* 0x580 */ PhysicsConstraints mConstraints;
     /* 0x598 */ void* _598 = nullptr;
-    /* 0x5a0 */ BoneControl* mBoneControl = nullptr;
+    /* 0x5a0 */ bonectrl::BoneController* mBoneControl = nullptr;
     /* 0x5a8 */ phys::StaticCompoundRigidBodyGroup* mFieldBodyGroup = nullptr;
     /* 0x5b0 */ void* _5b0 = nullptr;
     /* 0x5b8 */ sead::Heap* mDualHeap = nullptr;   // TODO: rename
     /* 0x5c0 */ sead::Heap* mDualHeap2 = nullptr;  // TODO: rename
     /* 0x5c8 */ sead::Heap* mHeap = nullptr;       // TODO: rename
     /* 0x5d0 */ ActorUniqueName* mUniqueName = nullptr;
-    /* 0x5d8 */ Attention* mAttention = nullptr;
+    /* 0x5d8 */ att::AttClientList* mAttClientList = nullptr;
     /* 0x5e0 */ ActorMessageTransceiver mMsgTransceiver{*this, this};
     /* 0x638 */ Schedule* mSchedule = nullptr;
 
@@ -448,7 +446,7 @@ protected:
     /* 0x6a8 */ Chemical* mChemical = nullptr;
     /* 0x6b0 */ phys::Reaction* mReaction = nullptr;
     /* 0x6b8 */ void* _6b8 = nullptr;
-    /* 0x6c0 */ UMiiModelLink mUMiiModelLink{this};
+    /* 0x6c0 */ ModelCallback mModelCallback{this};
     /* 0x6d0 */ float _6d0 = 0.0;
     /* 0x6d8 */ void* _6d8 = nullptr;
     /* 0x6e0 */ float _6e0 = 0.0;
@@ -469,8 +467,8 @@ protected:
     /* 0x728 */ void* _728 = nullptr;
     /* 0x730 */ u16 _730 = 0;
     /* 0x732 */ sead::BitFlag16 mDrawDistanceFlags;
-    /* 0x738 */ BaseProcLink _738;
-    /* 0x748 */ BaseProcLink mCreateArgBaseProcLink;
+    /* 0x738 */ frm::BaseProcLink _738;
+    /* 0x748 */ frm::BaseProcLink mCreateArgBaseProcLink;
     /* 0x758 */ void* _758 = nullptr;
     /* 0x760 */ xlink2::Handle _760;
     /* 0x770 */ xlink2::Handle _770;
@@ -505,7 +503,7 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(Actor, 0x840);
 
-BaseProcLink& getDummyBaseProcLink();
+frm::BaseProcLink& getDummyBaseProcLink();
 
 }  // namespace act
 

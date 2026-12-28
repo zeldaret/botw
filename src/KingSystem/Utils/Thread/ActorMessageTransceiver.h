@@ -1,8 +1,8 @@
 #pragma once
 
+#include "KingSystem/Utils/Thread/MessageSender.h"
 #include "KingSystem/Utils/Thread/MessageTransceiverBase.h"
 #include "KingSystem/Utils/Thread/MessageTransceiverRxOnly.h"
-#include "KingSystem/Utils/Thread/MessageTransceiverTxOnly.h"
 
 namespace ksys {
 
@@ -12,8 +12,7 @@ class Actor;
 
 class ActorMessageTransceiver final : public MessageTransceiverBase {
 public:
-    class IHandler : public MessageTransceiverRxOnly::IHandler,
-                     public MessageTransceiverTxOnly::IHandler {};
+    class IHandler : public MessageTransceiverRxOnly::IHandler, public MessageSender::IHandler {};
     KSYS_CHECK_SIZE_NX150(IHandler, 0x10);
 
     explicit ActorMessageTransceiver(IHandler& handler);

@@ -4,12 +4,8 @@ target_sources(uking PRIVATE
     UI/LayoutResourceMgr.cpp
     UI/LayoutResourceMgr.h
 
-    Account.cpp
-    Account.h
     AutoDim.cpp
     AutoDim.h
-    BasicProfiler.cpp
-    BasicProfiler.h
     CameraEditor.cpp
     CameraEditor.h
     CoordinatorDeferredRequest.h
@@ -35,11 +31,8 @@ target_sources(uking PRIVATE
     OverlayArenaSystem.h
     Patrol.cpp
     Patrol.h
-    PlayReport.cpp
-    PlayReportMgr.cpp
-    PlayReportMgr.h
-    ProductReporter.cpp
-    ProductReporter.h
+    Profiler.cpp
+    Profiler.h
     Revision.cpp
     Revision.h
     StringBoard.h

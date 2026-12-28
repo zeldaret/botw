@@ -1,11 +1,13 @@
 #include "KingSystem/ActorSystem/actActorCreator.h"
+#include <limits>
 #include <prim/seadScopedLock.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorTemplate.h"
 #include "KingSystem/ActorSystem/actActorUtil.h"
-#include "KingSystem/ActorSystem/actBaseProcCreateTask.h"
-#include "KingSystem/ActorSystem/actBaseProcMgr.h"
 #include "KingSystem/ActorSystem/actInfoData.h"
+#include "KingSystem/Framework/frmBaseProcCreateTask.h"
+#include "KingSystem/Framework/frmBaseProcMgr.h"
+#include "KingSystem/Map/mapPreActor.h"
 #include "KingSystem/Resource/resResourceMgrTask.h"
 #include "KingSystem/Utils/HeapUtil.h"
 
@@ -27,7 +29,7 @@ void ActorCreator::onTaskRemoved(const TaskRemoveCallbackContext& context) {
     if (!context.mTask)
         return;
 
-    auto* task = sead::DynamicCast<BaseProcCreateTask>(context.mTask);
+    auto* task = sead::DynamicCast<frm::BaseProcCreateTask>(context.mTask);
     if (task)
         task->onBaseProcCreationFailed(nullptr, true);
 }
@@ -36,8 +38,8 @@ ActorCreator::~ActorCreator() = default;
 
 bool ActorCreator::requestCreateMapActor(const char* name, sead::Heap* heap,
                                          map::MubinIter* mubin_iter, map::PreActor* map_object,
-                                         BaseProcHandle* handle, int task_lane_id,
-                                         InstParamPack* params) {
+                                         frm::BaseProcHandle* handle, int task_lane_id,
+                                         frm::ActorInstParamPack* params) {
     const char* actor_profile;
     if (!InfoData::instance()->getActorProfile(&actor_profile, name))
         return false;
@@ -49,8 +51,9 @@ bool ActorCreator::requestCreateMapActor(const char* name, sead::Heap* heap,
                                task_lane_id, params);
 }
 
-BaseProc* ActorCreator::createActor_(const char* actor_class, const char* name, sead::Heap* heap,
-                                     InstParamPack* params, bool sleep_after_init, bool) {
+frm::BaseProc* ActorCreator::createActor_(const char* actor_class, const char* name,
+                                          sead::Heap* heap, frm::ActorInstParamPack* params,
+                                          bool sleep_after_init, bool) {
     auto* debug_heap = util::getDebugHeap();
     bool has_debug_heap = false;
     if (debug_heap && (debug_heap == heap || debug_heap->isInclude(heap))) {
@@ -58,10 +61,10 @@ BaseProc* ActorCreator::createActor_(const char* actor_class, const char* name, 
         has_debug_heap = true;
     }
 
-    const bool is_high_priority_thread = BaseProcMgr::instance()->isHighPriorityThread();
+    const bool is_high_priority_thread = frm::BaseProcMgr::instance()->isHighPriorityThread();
     SEAD_ASSERT(is_high_priority_thread);
 
-    BaseProcCreateTaskData data;
+    frm::BaseProcCreateTaskData data;
     data.mHeap = heap;
     data.mProcClass = actor_class;
     data.mProcName = name;
@@ -72,19 +75,20 @@ BaseProc* ActorCreator::createActor_(const char* actor_class, const char* name, 
         data.mOtherProc = params->getProc();
     }
 
-    BaseProcCreateRequest req;
+    frm::BaseProcCreateRequest req;
     req.task_remove_callback = nullptr;
-    req.task_lane_id = static_cast<u32>(BaseProcCreateTask::LaneId::_1);
+    req.task_lane_id = static_cast<u32>(frm::BaseProcCreateTask::LaneId::_1);
     req.task_data = &data;
-    auto* actor = BaseProcMgr::instance()->createProc(req);
+    auto* actor = frm::BaseProcMgr::instance()->createProc(req);
     if (has_debug_heap)
         res::ResourceMgrTask::instance()->controlField9c0d88(true);
     return actor;
 }
 
-Actor* ActorCreator::createActor(const char* name, sead::Heap* heap, InstParamPack* params,
-                                 bool sleep_after_init, bool block_other_synchronous_spawns) {
-    BaseProc* proc = nullptr;
+Actor* ActorCreator::createActor(const char* name, sead::Heap* heap,
+                                 frm::ActorInstParamPack* params, bool sleep_after_init,
+                                 bool block_other_synchronous_spawns) {
+    frm::BaseProc* proc = nullptr;
     if (block_other_synchronous_spawns)
         mBlockSpawns = true;
 
@@ -99,16 +103,16 @@ Actor* ActorCreator::createActor(const char* name, sead::Heap* heap, InstParamPa
 
     auto* actor = sead::DynamicCast<Actor>(proc);
     if (!actor && proc)
-        proc->deleteLater(BaseProc::DeleteReason::Default);
+        proc->deleteLater(frm::BaseProc::DeleteReason::Default);
 
     return actor;
 }
 
 bool ActorCreator::requestCreateActor_(const char* actor_class, const char* name, sead::Heap* heap,
                                        map::MubinIter* mubin_iter, map::PreActor* map_object,
-                                       BaseProcHandle* handle, int task_lane_id,
-                                       InstParamPack* params) {
-    BaseProcCreateTaskData data;
+                                       frm::BaseProcHandle* handle, int task_lane_id,
+                                       frm::ActorInstParamPack* params) {
+    frm::BaseProcCreateTaskData data;
     data.mHeap = heap;
     data.mProcClass = actor_class;
     data.mProcName = name;
@@ -121,17 +125,17 @@ bool ActorCreator::requestCreateActor_(const char* actor_class, const char* name
         data.mOtherProc = params->getProc();
     }
 
-    BaseProcCreateRequest req;
+    frm::BaseProcCreateRequest req;
     req.task_lane_id = task_lane_id;
     req.task_data = &data;
     req.task_remove_callback = &mTaskRemovedDelegate;
-    return BaseProcMgr::instance()->requestCreateProc(req);
+    return frm::BaseProcMgr::instance()->requestCreateProc(req);
 }
 
 bool ActorCreator::requestCreateActor_(const char* actor_class, const char* name, sead::Heap* heap,
-                                       map::PreActor* map_object, BaseProcHandle* handle,
-                                       int task_lane_id, InstParamPack* params) {
-    BaseProcCreateTaskData data;
+                                       map::PreActor* map_object, frm::BaseProcHandle* handle,
+                                       int task_lane_id, frm::ActorInstParamPack* params) {
+    frm::BaseProcCreateTaskData data;
     data.mHeap = heap;
     data.mProcClass = actor_class;
     data.mProcName = name;
@@ -143,16 +147,16 @@ bool ActorCreator::requestCreateActor_(const char* actor_class, const char* name
         data.mOtherProc = params->getProc();
     }
 
-    BaseProcCreateRequest req;
+    frm::BaseProcCreateRequest req;
     req.task_lane_id = task_lane_id;
     req.task_data = &data;
     req.task_remove_callback = &mTaskRemovedDelegate;
-    return BaseProcMgr::instance()->requestCreateProc(req);
+    return frm::BaseProcMgr::instance()->requestCreateProc(req);
 }
 
-bool ActorCreator::requestCreateActor(const char* name, sead::Heap* heap, BaseProcHandle* handle,
-                                      InstParamPack* params, map::PreActor* map_object,
-                                      int task_lane_id) {
+bool ActorCreator::requestCreateActor(const char* name, sead::Heap* heap,
+                                      frm::BaseProcHandle* handle, frm::ActorInstParamPack* params,
+                                      map::PreActor* map_object, int task_lane_id) {
     const char* actor_profile;
     if (!InfoData::instance()->getActorProfile(&actor_profile, name))
         return false;
@@ -183,49 +187,89 @@ void ActorCreator::eraseActor(Actor* actor) {
     actor->mCreator = nullptr;
 }
 
-void ActorCreator::addScale(InstParamPack& pack, float scale) {
+void ActorCreator::addScale(frm::ActorInstParamPack& pack, float scale) {
     addScale(pack, {scale, scale, scale});
 }
 
-void ActorCreator::addScale(InstParamPack& pack, const sead::Vector3f& scale) {
+void ActorCreator::addScale(frm::ActorInstParamPack& pack, const sead::Vector3f& scale) {
     sead::SafeString key = "@S";
     pack.getBuffer().add(scale, key);
 }
 
-bool ActorCreator::isAITreeParam(const InstParamPack::Entry& entry) {
+bool ActorCreator::isAITreeParam(const frm::ActorInstParamPack::Entry& entry) {
     return sead::SafeString("=AT") == entry.key;
 }
 
-void ActorCreator::addAITreeParam(InstParamPack& pack, const sead::SafeString& value,
+void ActorCreator::addAITreeParam(frm::ActorInstParamPack& pack, const sead::SafeString& value,
                                   const sead::SafeString& name) {
     pack.getBuffer().add(true, "=AT");
     pack.getBuffer().add(value, name);
 }
 
-void ActorCreator::addAITreeParam(InstParamPack& pack, int value, const sead::SafeString& name) {
+void ActorCreator::addAITreeParam(frm::ActorInstParamPack& pack, int value,
+                                  const sead::SafeString& name) {
     pack.getBuffer().add(true, "=AT");
     pack.getBuffer().add(value, name);
 }
 
-void ActorCreator::addAITreeParam(InstParamPack& pack, u32 value, const sead::SafeString& name) {
+void ActorCreator::addAITreeParam(frm::ActorInstParamPack& pack, u32 value,
+                                  const sead::SafeString& name) {
     pack.getBuffer().add(true, "=AT");
     pack.getBuffer().add(value, name);
 }
 
-void ActorCreator::addAITreeParam(InstParamPack& pack, bool value, const sead::SafeString& name) {
+void ActorCreator::addAITreeParam(frm::ActorInstParamPack& pack, bool value,
+                                  const sead::SafeString& name) {
     pack.getBuffer().add(true, "=AT");
     pack.getBuffer().add(value, name);
 }
 
-void ActorCreator::setCreatePriorityState1(InstParamPack& pack, BaseProc* proc) {
+void ActorCreator::setCreatePriorityState1(frm::ActorInstParamPack& pack, frm::BaseProc* proc) {
     pack.setProc(proc);
     proc->setCreatePriorityState1();
 }
 
-void ActorCreator::setCreatePriorityState2(InstParamPack& pack, BaseProc* proc) {
+void ActorCreator::setCreatePriorityState2(frm::ActorInstParamPack& pack, frm::BaseProc* proc) {
     pack.setProc(proc);
     proc->setCreatePriorityState2();
     pack->addWait();
+}
+
+SEAD_SINGLETON_DISPOSER_IMPL(BaseProcCreateTaskSelector)
+
+Task* BaseProcCreateTaskSelector::selectTask(const TaskSelectionContext& context) {
+    Task* min_task = nullptr;
+    Task* lane1_task = nullptr;
+    auto min = std::numeric_limits<float>::max();
+
+    for (auto& it : context) {
+        auto* task = sead::DynamicCast<frm::BaseProcCreateTask>(&it);
+        if (!task)
+            return &it;
+
+        if (task->getLaneId() == u8(frm::BaseProcCreateTask::LaneId::_2))
+            return &it;
+
+        if (task->mMapObject && task->mMapObject->getFlags0().isOff(map::PreActor::Flag0::_4))
+            return &it;
+
+        if (task->mDistanceToLoadSphere >= 0.0 && min > task->mDistanceToLoadSphere)
+            min_task = &it;
+
+        if (task->mDistanceToLoadSphere >= 0.0 && min > task->mDistanceToLoadSphere)
+            min = task->mDistanceToLoadSphere;
+
+        if (task->getLaneId() == u8(frm::BaseProcCreateTask::LaneId::_1))
+            lane1_task = &it;
+    }
+
+    if (min_task)
+        return min_task;
+
+    if (lane1_task)
+        return lane1_task;
+
+    return std::addressof(*context.begin());
 }
 
 }  // namespace ksys::act

@@ -3,8 +3,6 @@ target_sources(uking PRIVATE
   Thread/ActorMessageTransceiver.h
   Thread/Event.cpp
   Thread/Event.h
-  Thread/GameTaskThread.cpp
-  Thread/GameTaskThread.h
   Thread/LowPrioThreadMgr.h
   Thread/LowPrioThreadMgr.cpp
   Thread/ManagedTask.cpp
@@ -25,10 +23,12 @@ target_sources(uking PRIVATE
   Thread/MessageProcessor.h
   Thread/MessageReceiver.cpp
   Thread/MessageReceiver.h
-  Thread/MessageReceiverAdapter.cpp
-  Thread/MessageReceiverAdapter.h
   Thread/MessageReceiverEx.cpp
   Thread/MessageReceiverEx.h
+  Thread/MessageReceiverExAdapter.cpp
+  Thread/MessageReceiverExAdapter.h
+  Thread/MessageSender.cpp
+  Thread/MessageSender.h
   Thread/MessageTransceiverBase.cpp
   Thread/MessageTransceiverBase.h
   Thread/MessageTransceiverCommon.h
@@ -36,8 +36,8 @@ target_sources(uking PRIVATE
   Thread/MessageTransceiverId.h
   Thread/MessageTransceiverRxOnly.cpp
   Thread/MessageTransceiverRxOnly.h
-  Thread/MessageTransceiverTxOnly.cpp
-  Thread/MessageTransceiverTxOnly.h
+  Thread/PhysicsMemoryTaskThread.cpp
+  Thread/PhysicsMemoryTaskThread.h
   Thread/Task.cpp
   Thread/Task.h
   Thread/TaskData.h
@@ -51,6 +51,8 @@ target_sources(uking PRIVATE
   Thread/TaskQueueLock.h
   Thread/TaskThread.cpp
   Thread/TaskThread.h
+  Thread/Trace.cpp
+  Thread/Trace.h
 
   Byaml/Byaml.cpp
   Byaml/Byaml.h

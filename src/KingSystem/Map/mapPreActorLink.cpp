@@ -129,7 +129,7 @@ act::Actor* PreActorLink::getLinkedActor() const {
     return other_obj->tryGetActor(false);
 }
 
-bool PreActorLink::getLinkedActorWithAccessor(act::BaseProcAccessor& accessor) const {
+bool PreActorLink::getLinkedActorWithAccessor(frm::BaseProcAccessor& accessor) const {
     if (other_obj == nullptr)
         return accessor.acquire(nullptr);
     else

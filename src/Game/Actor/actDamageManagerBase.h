@@ -7,8 +7,8 @@
 #include <prim/seadRuntimeTypeInfo.h>
 
 #include "Game/DamageInfoMgr.h"
-#include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/ActorSystem/actIDamageManager.h"
+#include "KingSystem/Framework/frmBaseProcLink.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys {
@@ -103,7 +103,7 @@ public:
     virtual bool getAttackSourceMtx(sead::Matrix34f* mtx) { return false; }
 
     // FIXME: incomplete. Return dummy Base Proc Link
-    virtual ksys::act::BaseProcLink* getAttacker();
+    virtual ksys::frm::BaseProcLink* getAttacker();
 
     // FIXME: incomplete. Same as getAttacker, but return different Actor ProcLink I assume.
     virtual s64 m37();

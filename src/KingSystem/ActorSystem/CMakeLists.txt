@@ -7,20 +7,6 @@ target_sources(uking PRIVATE
     AS/ASList.h
     AS/ASList.cpp
     
-    Attention/actAttention.cpp
-    Attention/actAttention.h
-
-    Awareness/actAwareness.cpp
-    Awareness/actAwareness.h
-    Awareness/actAwarenessDefs.cpp
-    Awareness/actAwarenessDefs.h
-    Awareness/actAwarenessInstance.cpp
-    Awareness/actAwarenessInstance.h
-    Awareness/actAwarenessMiscUtils.cpp
-    Awareness/actAwarenessMiscUtils.h
-
-
-
     actActor.cpp
     actActor.h
     actActorCreator.cpp
@@ -56,32 +42,6 @@ target_sources(uking PRIVATE
     actAiQuery.h
     actAiQuerys.cpp
     actAiQuerys.h
-    actBaseProc.cpp
-    actBaseProc.h
-    actBaseProcAccessor.cpp
-    actBaseProcAccessor.h
-    actBaseProcCreateTask.cpp
-    actBaseProcCreateTask.h
-    actBaseProcCreateTaskSelector.cpp
-    actBaseProcCreateTaskSelector.h
-    actBaseProcDeleter.cpp
-    actBaseProcDeleter.h
-    actBaseProcHandle.cpp
-    actBaseProcHandle.h
-    actBaseProcHeapMgr.cpp
-    actBaseProcHeapMgr.h
-    actBaseProcInitializer.cpp
-    actBaseProcInitializer.h
-    actBaseProcJob.cpp
-    actBaseProcJob.h
-    actBaseProcJobQue.cpp
-    actBaseProcJobQue.h
-    actBaseProcLink.cpp
-    actBaseProcLink.h
-    actBaseProcMap.cpp
-    actBaseProcMap.h
-    actBaseProcMgr.cpp
-    actBaseProcMgr.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
     actDebug.cpp
@@ -94,11 +54,11 @@ target_sources(uking PRIVATE
     actInfoCommon.h
     actInfoData.cpp
     actInfoData.h
-    actInstParamPack.cpp
-    actInstParamPack.h
     actLifeRecoveryInfo.h
     actLodState.cpp
     actLodState.h
+    actModelCallback.cpp
+    actModelCallback.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp
