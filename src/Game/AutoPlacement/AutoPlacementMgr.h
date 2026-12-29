@@ -33,6 +33,8 @@ public:
     bool auto0(const sead::Vector3f& pos, u32 placement_type);
     // 0x0000007100659350
     bool auto11(const sead::Vector3f& pos);
+    // 0x000000710065946c
+    bool isInNonEnemySearchPlayerArea(const sead::Vector3f& pos, bool oneHitObliteratorQuest);
 
     sead::DelegateR<AutoPlacementMgr, bool> mDelegate;
 };

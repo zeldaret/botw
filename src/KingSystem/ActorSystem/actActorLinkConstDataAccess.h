@@ -129,6 +129,7 @@ public:
     bool horseTargetedIsCircularMoveAlways() const;
 
     bool checkActorFlag2Prev(u32 flag) const;
+    bool isStasisFlagSet() const;
 
 private:
     Actor* getActor() const;

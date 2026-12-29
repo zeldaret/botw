@@ -100,4 +100,12 @@ void Actor::getHomePos(sead::Vector3f& pos) {
         mHomeMtx.getTranslation(pos);
     }
 }
+
+ksys::phys::NavMeshCharacter* Actor::getNavMeshCharacter() {
+    if (mPhysics) {
+        return mPhysics->getNavMeshCharacter();
+    }
+    return nullptr;
+}
+
 }  // namespace ksys::act

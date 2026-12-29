@@ -66,6 +66,8 @@ public:
     // TODO: name and PlayerBase vtable
     sead::Vector3f& getPlayerM265();
 
+    static ksys::act::BaseProcLink* getPlayerLinkOrDummy();
+
 private:
     // These are probably debug stuff that were removed
     class Info1 : public PlayerInfoBase {

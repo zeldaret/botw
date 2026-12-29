@@ -214,4 +214,6 @@ s32 InstanceSet::sub_7100FBDA2C(const sead::SafeString& name) const {
     return -1;
 }
 
+NavMeshFaceRef::~NavMeshFaceRef() {}
+
 }  // namespace ksys::phys

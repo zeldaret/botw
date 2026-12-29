@@ -17,6 +17,7 @@
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/Map/mapMubinIter.h"
+#include "KingSystem/Physics/System/physInstanceSet.h"
 #include "KingSystem/Physics/System/physStaticCompoundRigidBodyGroup.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
@@ -43,6 +44,7 @@ class UMii;
 namespace phys {
 class StaticCompoundRigidBodyGroup;
 class InstanceSet;
+class NavMeshCharacter;
 class Reaction;
 class RigidBody;
 class CharacterController;
@@ -192,7 +194,7 @@ public:
     virtual void m42();
     virtual void m43();
     virtual void m44();
-    virtual void m45();
+    virtual phys::NavMeshCharacter* getNavMeshCharacter();
     virtual void m46();
     virtual void m47();
     virtual void m48();

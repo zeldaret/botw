@@ -1,15 +1,41 @@
 #pragma once
 
 #include <basis/seadTypes.h>
+#include <container/seadObjArray.h>
 #include <prim/seadRuntimeTypeInfo.h>
-#include "KingSystem/ActorSystem/Awareness/awnAwareDataList.h"
+#include "KingSystem/ActorSystem/Awareness/awnAwarenessFilter.h"
+#include "KingSystem/ActorSystem/Awareness/awnAwarenessSource.h"
 #include "KingSystem/Utils/Types.h"
 
 #include "checkSize.h"
 
+// namespace ksys::awn {
+// class AwareDataList;
+// }
+
 namespace ksys::awn {
-class AwareDataList;
-}
+// Should this be a subclass of sead::ObjArray
+class AwareDataList {
+public:
+    AwareDataList();
+    ~AwareDataList();
+
+    void resetMaybe();
+    bool allocBuffer(int count, sead::Heap* heap);
+    void freeBuffer();
+    AwarenessSource* at(int index);
+    void add();
+    void insert(s32 index, const AwarenessSource& item);
+
+    inline int size() const { return mArray.size(); }
+
+    AwarenessSource* findNext(AwarenessFilter* filter);
+
+    sead::ObjArray<AwarenessSource> mArray;
+};
+
+KSYS_CHECK_SIZE_NX150(AwareDataList, 0x20);
+}  // namespace ksys::awn
 
 namespace ksys::awn {
 
@@ -56,6 +82,15 @@ public:
     u8* getAlertFlags() override;
 };
 
+class AwarenessHearingSensor : public AwarenessSensor {
+public:
+    AwarenessHearingSensor() = default;
+    ~AwarenessHearingSensor() = default;
+
+    u8 _50[0x70 - 0x50];
+    u8* getAlertFlags() override;
+};
+
 class AwarenessTerrorSensor : public AwarenessSensor {
 public:
     AwarenessTerrorSensor() = default;
@@ -65,9 +100,20 @@ public:
     u8* getAlertFlags() override;
 };
 
+class AwarenessWorrySensor : public AwarenessSensor {
+public:
+    AwarenessWorrySensor() = default;
+    ~AwarenessWorrySensor() = default;
+
+    u8 _50[0x58 - 0x50];
+    u8* getAlertFlags() override;
+};
+
 KSYS_CHECK_SIZE_NX150(AwarenessSensor, 0x50);
 KSYS_CHECK_SIZE_NX150(AwarenessSightSensor, 0xe0);
+KSYS_CHECK_SIZE_NX150(AwarenessHearingSensor, 0x70);
 KSYS_CHECK_SIZE_NX150(AwarenessTerrorSensor, 0x60);
+KSYS_CHECK_SIZE_NX150(AwarenessWorrySensor, 0x58);
 
 // AwarenessInstance 0x8
 // AwarenessSightSensor   (subclass) 0xe0
@@ -89,18 +135,22 @@ public:
     void calc();
     void calc2();
 
-    awn::AwareDataList mAwareDataList;                   // 8
-    u8 _28[0x260 - 0x28];                                // 28
-    awn::AwarenessSightSensor* mAwarenessSightSensor;    // 260
-    u8 _268[8];                                          // 268 awn::AwarenessHearingSensor
-    awn::AwarenessTerrorSensor* mAwarenessTerrorSensor;  // 270
-    u8 _278[8];                                          // 278 awn::AwarenessWorrySensor
-    u8 _280[0x334 - 0x280];                              // 280
-    s8 _334;                                             // 334
-    u32 _338;                                            // 338
+    awn::AwareDataList mAwareDataList;                     // 8
+    u8 _28[0x260 - 0x28];                                  // 28
+    awn::AwarenessSightSensor* mAwarenessSightSensor;      // 260
+    awn::AwarenessHearingSensor* mAwarenessHearingSensor;  // 268
+    awn::AwarenessTerrorSensor* mAwarenessTerrorSensor;    // 270
+    awn::AwarenessWorrySensor* mAwarenessWorrySensor;      // 278
+    u8 _280[0x300 - 0x280];                                // 280
+    int _300;                                              // 300
+    u8 _304[0x334 - 0x304];                                // 304
+    s8 _334;                                               // 334
+    u32 _338;                                              // 338
 
     void setSensorRangeScaleAll(float scale);
     void unlinkListNode(void* node);
+    void enable();
+    void disable();
 };
 
 KSYS_CHECK_SIZE_NX150(AwarenessInstance, 0x340);  // 832

@@ -17,7 +17,7 @@ public:
     virtual ~AwarenessSourceBase() = default;  // 2,3 0x10, 0x18
 
     virtual float getWeightedLevel(int index) = 0;                // 4  0x20
-    virtual void testFlag() = 0;                                  // 5  0x28
+    virtual bool testFlag(u32 flag) = 0;                          // 5  0x28
     virtual u16* getFlags() = 0;                                  // 6  0x30
     virtual void getPosition() = 0;                               // 7  0x38
     virtual void getVelocity() = 0;                               // 8  0x40
@@ -39,7 +39,7 @@ public:
     AwarenessSource();
     virtual ~AwarenessSource() final;                // 2 0x10, 3 0x18
     float getWeightedLevel(int index) override;      // 4  0x20
-    void testFlag() override;                        // 5  0x28
+    bool testFlag(u32 flag) override;                // 5  0x28
     u16* getFlags() override;                        // 6  0x30
     void getPosition() override;                     // 7  0x38
     void getVelocity() override;                     // 8  0x40

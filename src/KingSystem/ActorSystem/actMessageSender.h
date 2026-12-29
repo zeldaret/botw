@@ -1,6 +1,8 @@
 
 #pragma once
 
+// All of this should be replaced by PR #254 (Actor: match uking::act::MessageSender methods)
+
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actBaseProcLink.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
@@ -16,6 +18,7 @@ public:
     virtual void* getUserData() = 0;
 
     bool sendMessage(const ksys::MesTransceiverId* msgId, bool ackMaybe);
+    bool sendMessageToProcLink(ksys::act::BaseProcLink* link, bool ack);
 
     ksys::ActorMessageTransceiver* mMsgTransceiver;  // 8
     int mMsgId;                                      // 10

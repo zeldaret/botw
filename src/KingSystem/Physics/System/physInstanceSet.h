@@ -5,6 +5,7 @@
 #include <container/seadObjArray.h>
 #include <container/seadPtrArray.h>
 #include <hostio/seadHostIONode.h>
+#include <thread/seadEvent.h>
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/RigidBody/physRigidBodyParam.h"
@@ -30,12 +31,31 @@ class CharacterFormSet;
 class ClothSet;
 class CollisionInfo;
 class ContactPointInfo;
-class NavMeshCharacter;
 class ParamSet;
 class RagdollInstance;
 class RigidBodySet;
 class SystemGroupHandler;
 class UserTag;
+
+class NavMeshFaceRef {
+public:
+    NavMeshFaceRef() = default;
+    ~NavMeshFaceRef();
+    bool isValid();
+
+    void* _0 = 0;
+    int mValid = -1;
+    sead::Event* mEvent = 0;
+};
+
+class NavMeshCharacter {
+public:
+    NavMeshCharacter() = default;
+    ~NavMeshCharacter() = default;
+
+    // Might be incorrect
+    NavMeshFaceRef findClosestNavMeshFace(float dist, sead::Vector3f& out, sead::Vector3f& pos);
+};
 
 class InstanceSet : public sead::hostio::Node {
 public:
@@ -81,6 +101,8 @@ public:
     void sub_7100FBD284(const sead::Matrix34f& mtx);
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;
+
+    inline NavMeshCharacter* getNavMeshCharacter() const { return mNavMeshCharacter; }
 
 private:
     struct Unk1 {
