@@ -82199,8 +82199,8 @@ Address,Quality,Size,Name
 0x0000007100f3a0c4,U,000404,ksys::loadSystemResource
 0x0000007100f3a258,U,000616,ksys::loadShaderArchives
 0x0000007100f3a4c0,U,000036,ksys::updateInitialCameraPosMaybe
-0x0000007100f3a4e4,U,000012,_ZN4ksys24isUnloadStageForGameOverEv
-0x0000007100f3a4f0,U,000016,ksys::setIsUnloadStageForGameOver
+0x0000007100f3a4e4,O,000012,_ZN4ksys24isUnloadStageForGameOverEv
+0x0000007100f3a4f0,O,000016,_ZN4ksys27setIsUnloadStageForGameOverEb
 0x0000007100f3a500,U,000012,ksys::isGenStage
 0x0000007100f3a50c,U,000016,ksys::setIsGenStage
 0x0000007100f3a51c,U,000012,ksys::usesFixedTerrainCenterPos
