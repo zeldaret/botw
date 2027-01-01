@@ -5,13 +5,13 @@
 #include <prim/seadSafeString.h>
 #include "KingSystem/AOC/aocManager.h"
 #include "KingSystem/Resource/resEntryFactory.h"
-#include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resMemoryMgr.h"
 #include "KingSystem/Resource/resResourceArchive.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Resource/resResourceMgrTask.h"
 #include "KingSystem/Resource/resSystem.h"
 #include "KingSystem/System/GameConfig.h"
-#include "KingSystem/System/OverlayArena.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::game {
@@ -22,8 +22,8 @@ class StarterPackMgr {
     ~StarterPackMgr();
 
 public:
-    void registerPackFactoryAndMakeOverlayArena(bool reduced_heap_size);
-    void deleteArenaAndHeapAndUnregisterFactory();
+    void registerPackFactoryAndMakeMemoryMgr(bool reduced_heap_size);
+    void deleteMemoryMgrAndHeapAndUnregisterFactory();
     void loadBootupGraphicsPack();
     void loadBootupPacks();
     void loadTitlePack();
@@ -42,18 +42,18 @@ public:
     void setPackToTitleBGPack();
     void unloadTitleBGAndAocMainFieldPacksAndStuff();
     bool requestedLoadTitlePack();
-    res::Handle* getBootupLangPack();
-    res::Handle* getTitleBGLangPack();
+    res::ResourceBinder* getBootupLangPack();
+    res::ResourceBinder* getTitleBGLangPack();
 
 private:
-    res::Handle mBootupGfxPack;
-    res::Handle mBootupPack;
-    res::Handle mUnusedPack;
-    res::Handle mBootupLangPack;
-    res::Handle mTitlePack;
-    res::Handle mTitleBGPack;
-    res::Handle mTitleBGLangPack;
-    OverlayArena* mOverlayArena = nullptr;
+    res::ResourceBinder mBootupGfxPack;
+    res::ResourceBinder mBootupPack;
+    res::ResourceBinder mUnusedPack;
+    res::ResourceBinder mBootupLangPack;
+    res::ResourceBinder mTitlePack;
+    res::ResourceBinder mTitleBGPack;
+    res::ResourceBinder mTitleBGLangPack;
+    res::MemoryMgr* mMemoryMgr = nullptr;
     sead::ExpHeap* mExpHeap = nullptr;
     res::EntryFactory<res::Archive> mArchiveFac;
 };

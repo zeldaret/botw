@@ -1,13 +1,13 @@
 #include "KingSystem/ActorSystem/actActorParam.h"
 #include <basis/seadRawPrint.h>
 #include <prim/seadScopedLock.h>
+#include "KingSystem/ActorSystem/actAS.h"
+#include "KingSystem/ActorSystem/actASListResource.h"
 #include "KingSystem/ActorSystem/actActorParamMgr.h"
 #include "KingSystem/ActorSystem/actActorTemplate.h"
-#include "KingSystem/Resource/Actor/resResourceAS.h"
-#include "KingSystem/Resource/Actor/resResourceASList.h"
-#include "KingSystem/Resource/Actor/resResourceAttClient.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfig.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfigList.h"
+#include "KingSystem/ActorSystem/actAttClientResource.h"
+#include "KingSystem/ActorSystem/actRagdollConfigList.h"
+#include "KingSystem/ActorSystem/actRagdollConfigResource.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 #include "KingSystem/Utils/ParamIO.h"
 
@@ -55,7 +55,7 @@ void ActorParam::deleteResHandles() {
         handles.freeBuffer();
 }
 
-bool ActorParam::isDummyParam(res::ActorLink::User user) const {
+bool ActorParam::isDummyParam(ActorLink::User user) const {
     return sead::SafeString(mRes.mActorLink->getUserName(user)) == "Dummy";
 }
 
@@ -139,7 +139,7 @@ int ActorParam::updateResource(const char* data, char* data1, char* data2) {
     return 2;
 }
 
-res::Handle* ActorParam::allocHandle() {
+res::ResourceBinder* ActorParam::allocHandle() {
     const auto idx = mNumHandles[mActiveBufferIdx];
     ++mNumHandles[mActiveBufferIdx];
     return &mHandles[mActiveBufferIdx][idx];

@@ -30,7 +30,7 @@ match sys.argv[1]:
             "^ksys::game::WeaponBase", # empty class right now
             "^ksys::act::PlayerBase",  # empty class right now
             "^ksys::phys::RigidBodyDynamicInstanceParam", # remove if same thing
-            "^ksys::res::AIProgram::.*Def$",
+            "^ksys::act::AIProgram::.*Def$",
             "^uking::PlayReport", # todo: remove if same thing
             "MubinIter",
             "CFExcept$",
@@ -89,7 +89,7 @@ match sys.argv[1]:
             "^ksys::.*::KeyType$",
             "^ksys::.*::ConfigType$",
             "^ksys::.*::type$",
-            "^ksys::res::.*Parser::Value$",
+            "^ksys::act::.*Parser::Value$",
             "^ksys::gdt::Flag<", # use non-templatized flag types
 
             "^agl::GPUMemAddrBase$",
@@ -161,7 +161,7 @@ match sys.argv[1]:
 
             ["sead::ThreadListNode", "sead::TListNode<sead::Thread*>"],
 
-            ["agl::utl::Parameter<i32>", "ksys::res::ASIntArrayParser::Value"],
+            ["agl::utl::Parameter<i32>", "ksys::act::ASIntArrayParser::Value"],
             ["agl::ResShaderVariationArrayData", "agl::ResArrayData<agl::ResShaderVariationData>"],
 
             ["ksys::res::GameSaveData::Flag", "std:__1::__iterator_traits_impl<struct83ecadea, 1>"],

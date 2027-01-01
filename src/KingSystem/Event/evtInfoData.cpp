@@ -2,8 +2,8 @@
 #include <basis/seadNew.h>
 #include <prim/seadSafeString.h>
 #include <resource/seadResource.h>
-#include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace ksys::evt {
@@ -16,7 +16,7 @@ void InfoData::init(sead::Heap* heap) {
     doInit(heap, nullptr);
 }
 
-void InfoData::doInit(sead::Heap* heap, OverlayArena* arena) {
+void InfoData::doInit(sead::Heap* heap, res::MemoryMgr* arena) {
     ksys::res::LoadRequest load_request;
 
     load_request.mRequester = "evt::InfoData";

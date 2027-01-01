@@ -41,6 +41,10 @@ namespace bonectrl {
 class BoneController;
 }  // namespace bonectrl
 
+namespace chm {
+class Object;
+}  // namespace chm
+
 namespace map {
 class PreActor;
 }  // namespace map
@@ -59,7 +63,7 @@ class CharacterController;
 }  // namespace phys
 
 namespace res {
-class Handle;
+class ResourceBinder;
 }  // namespace res
 
 namespace xlink {
@@ -234,7 +238,7 @@ public:
     virtual void getNoticeUIState();
     virtual void m95();
     virtual void getReceivedDamage();
-    virtual Chemical* getMainChemical();
+    virtual chm::Object* getMainChemical();
     virtual void getWeapons();
     virtual void getArmors();
     virtual void getCarriedInfo();
@@ -421,7 +425,7 @@ protected:
 
     /* 0x658 */ xlink2::Handle _658;
     /* 0x668 */ xlink2::Handle _668;
-    /* 0x678 */ res::Handle* mModelResMaybe = nullptr;
+    /* 0x678 */ res::ResourceBinder* mModelResMaybe = nullptr;
     /* 0x680 */ u8 _680 = 0;
     /* 0x681 */ u8 _681 = 0;
     /* 0x682 */ u8 _682 = 0;

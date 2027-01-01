@@ -1,30 +1,30 @@
 #include "KingSystem/ActorSystem/actActorParamMgr.h"
 #include <prim/seadScopedLock.h>
+#include "KingSystem/ActorSystem/actAIProgram.h"
+#include "KingSystem/ActorSystem/actAISchedule.h"
+#include "KingSystem/ActorSystem/actAS.h"
+#include "KingSystem/ActorSystem/actASListResource.h"
+#include "KingSystem/ActorSystem/actASSettingMgr.h"
+#include "KingSystem/ActorSystem/actActorLink.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
-#include "KingSystem/Resource/Actor/resResourceAIProgram.h"
-#include "KingSystem/Resource/Actor/resResourceAISchedule.h"
-#include "KingSystem/Resource/Actor/resResourceAS.h"
-#include "KingSystem/Resource/Actor/resResourceASList.h"
-#include "KingSystem/Resource/Actor/resResourceASSettingMgr.h"
-#include "KingSystem/Resource/Actor/resResourceActorLink.h"
-#include "KingSystem/Resource/Actor/resResourceAnimInfo.h"
-#include "KingSystem/Resource/Actor/resResourceAttClient.h"
-#include "KingSystem/Resource/Actor/resResourceAwareness.h"
-#include "KingSystem/Resource/Actor/resResourceBoneControl.h"
-#include "KingSystem/Resource/Actor/resResourceChemical.h"
-#include "KingSystem/Resource/Actor/resResourceDamageParam.h"
-#include "KingSystem/Resource/Actor/resResourceDrop.h"
-#include "KingSystem/Resource/Actor/resResourceGParamList.h"
-#include "KingSystem/Resource/Actor/resResourceLifeCondition.h"
-#include "KingSystem/Resource/Actor/resResourceLod.h"
-#include "KingSystem/Resource/Actor/resResourceModelList.h"
-#include "KingSystem/Resource/Actor/resResourcePhysics.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollBlendWeight.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfig.h"
-#include "KingSystem/Resource/Actor/resResourceRagdollConfigList.h"
-#include "KingSystem/Resource/Actor/resResourceRecipe.h"
-#include "KingSystem/Resource/Actor/resResourceShop.h"
-#include "KingSystem/Resource/Actor/resResourceUMii.h"
+#include "KingSystem/ActorSystem/actAnimInfo.h"
+#include "KingSystem/ActorSystem/actAttClientResource.h"
+#include "KingSystem/ActorSystem/actAwarenessResource.h"
+#include "KingSystem/ActorSystem/actBoneControl.h"
+#include "KingSystem/ActorSystem/actChemical.h"
+#include "KingSystem/ActorSystem/actDamageParam.h"
+#include "KingSystem/ActorSystem/actDrop.h"
+#include "KingSystem/ActorSystem/actGParamList.h"
+#include "KingSystem/ActorSystem/actLifeCondition.h"
+#include "KingSystem/ActorSystem/actLod.h"
+#include "KingSystem/ActorSystem/actModelList.h"
+#include "KingSystem/ActorSystem/actPhysicsResource.h"
+#include "KingSystem/ActorSystem/actRagdollBlendWeight.h"
+#include "KingSystem/ActorSystem/actRagdollConfigList.h"
+#include "KingSystem/ActorSystem/actRagdollConfigResource.h"
+#include "KingSystem/ActorSystem/actRecipe.h"
+#include "KingSystem/ActorSystem/actShop.h"
+#include "KingSystem/ActorSystem/actUMiiResource.h"
 #include "KingSystem/Resource/resEntryFactory.h"
 #include "KingSystem/Resource/resLoadRequest.h"
 #include "KingSystem/Resource/resResourceArchive.h"
@@ -40,7 +40,7 @@ namespace ksys::act {
 SEAD_SINGLETON_DISPOSER_IMPL(ActorParamMgr)
 
 using Type = ActorParam::ResourceType;
-using User = res::ActorLink::User;
+using User = ActorLink::User;
 
 ActorParamMgr::ActorParamMgr() = default;
 
@@ -52,46 +52,44 @@ void ActorParamMgr::init(sead::Heap* heap, sead::Heap* debug_heap) {
 
     mParams = new (mTempHeap) ActorParam[NumParams];
 
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::ActorLink>(1.0, 0x1000),
-                              "bxml");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::GParamList>(
-                                  1.0, res::GParamList::getResourceFactoryFallbackSize() + 0x800),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ActorLink>(1.0, 0x1000), "bxml");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<GParamList>(
+                                  1.0, GParamList::getResourceFactoryFallbackSize() + 0x800),
                               "bgparamlist");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::ModelList>(2.0), "bmodellist");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::ASList>(0.0, 0x80000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ModelList>(2.0), "bmodellist");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ASListResource>(0.0, 0x80000),
                               "baslist");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AIProgram>(1.0, 0x300000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AIProgram>(1.0, 0x300000),
                               "baiprog");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Physics>(6.0), "bphysics");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Chemical>(0.0, 0x2000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<PhysicsResource>(6.0), "bphysics");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<Chemical>(0.0, 0x2000),
                               "bchemical");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AS>(0.0, 0x80000), "bas");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AttClientList>(1.0, 0x2000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AS>(0.0, 0x80000), "bas");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AttClientListResource>(1.0, 0x2000),
                               "batcllist");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AttClient>(1.0, 0x2000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AttClientResource>(1.0, 0x2000),
                               "batcl");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AISchedule>(1.0, 0x800),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AISchedule>(1.0, 0x800),
                               "baischedule");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::DamageParam>(1.0, 0x20000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<DamageParam>(1.0, 0x20000),
                               "bdmgparam");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<RagdollConfigList>(1.0, 0x2000),
+                              "brgconfiglist");
     res::registerEntryFactory(
-        new (mTempHeap) res::EntryFactory<res::RagdollConfigList>(1.0, 0x2000), "brgconfiglist");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::RagdollConfig>(1.0, 0x20000),
-                              "brgconfig");
-    res::registerEntryFactory(
-        new (mTempHeap) res::EntryFactory<res::RagdollBlendWeight>(1.0, 0x20000), "brgbw");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Awareness>, "bawareness");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Drop>(1.0, 0x5000), "bdrop");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Shop>(1.0, 0x20000), "bshop");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Recipe>(1.0, 0x20000),
-                              "brecipe");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::Lod>(1.0, 0x20000), "blod");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::BoneControl>(1.0, 0x40000),
+        new (mTempHeap) res::EntryFactory<RagdollConfigResource>(1.0, 0x20000), "brgconfig");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<RagdollBlendWeight>(1.0, 0x20000),
+                              "brgbw");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AwarenessResource>, "bawareness");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<Drop>(1.0, 0x5000), "bdrop");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<Shop>(1.0, 0x20000), "bshop");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<Recipe>(1.0, 0x20000), "brecipe");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<Lod>(1.0, 0x20000), "blod");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<BoneControl>(1.0, 0x40000),
                               "bbonectrl");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::LifeCondition>(1.0, 0x20000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<LifeCondition>(1.0, 0x20000),
                               "blifecondition");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::UMii>, "bumii");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::AnimInfo>(1.5), "baniminfo");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<UMiiResource>, "bumii");
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<AnimInfo>(1.5), "baniminfo");
     res::registerEntryFactory(new (mTempHeap) res::EntryFactory<sead::DirectResource>, "byaml");
 
     {
@@ -126,27 +124,27 @@ void ActorParamMgr::init(sead::Heap* heap, sead::Heap* debug_heap) {
         getDummyResHandle(ResType::UMii).load("Actor/UMii/Dummy.bumii", &req);
         getDummyResHandle(ResType::AnimationInfo).load("Actor/AnimationInfo/Dummy.baniminfo", &req);
 
-        auto* dummy_gparam_factory = new (mTempHeap) res::EntryFactory<res::DummyGParamList>(
-            1.0, res::GParamList::getResourceFactoryFallbackSize() + 0x1400);
+        auto* dummy_gparam_factory = new (mTempHeap) res::EntryFactory<DummyGParamList>(
+            1.0, GParamList::getResourceFactoryFallbackSize() + 0x1400);
         req.mEntryFactory = dummy_gparam_factory;
         getDummyResHandle(ResType::GParamList)
             .load("Actor/GeneralParamList/Dummy.bgparamlist", &req);
         delete dummy_gparam_factory;
 
-        auto* modellist = static_cast<res::ModelList*>(
-            getDummyResHandle(ResType::ModelList).getResourceUnchecked());
+        auto* modellist =
+            static_cast<ModelList*>(getDummyResHandle(ResType::ModelList).getResourceUnchecked());
         modellist->markAsDummy();
     }
 
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<res::ASSetting>(0.0, 0x80000),
+    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ASSetting>(0.0, 0x80000),
                               "bassetting");
-    res::ASSettingMgr::createInstance(mTempHeap);
-    res::ASSettingMgr::instance()->init("Actor/ASSetting.bassetting", mTempHeap);
+    ASSettingMgr::createInstance(mTempHeap);
+    ASSettingMgr::instance()->init("Actor/ASSetting.bassetting", mTempHeap);
     ActorParam::resetDummyResources();
 }
 
 ActorParamMgr::~ActorParamMgr() {
-    res::ASSettingMgr::deleteInstance();
+    ASSettingMgr::deleteInstance();
 }
 
 bool ActorParamMgr::checkPath(const sead::SafeString& path) const {
@@ -189,8 +187,8 @@ ActorParam* ActorParamMgr::getParam(const char* actor_name, ActorParam** out_fre
     return nullptr;
 }
 
-ActorParam* ActorParamMgr::loadParam(const char* actor_name, res::Handle* pack_handle, void* x,
-                                     u32 lane_id) {
+ActorParam* ActorParamMgr::loadParam(const char* actor_name, res::ResourceBinder* pack_handle,
+                                     void* x, u32 lane_id) {
     bool allocated_new = false;
     ActorParam* param = allocParam(actor_name, &allocated_new);
 
@@ -204,15 +202,14 @@ ActorParam* ActorParamMgr::loadParam(const char* actor_name, res::Handle* pack_h
     return param;
 }
 
-void ActorParamMgr::loadFiles(ActorParam* param, sead::Heap* heap, res::Handle* pack_handle,
+void ActorParamMgr::loadFiles(ActorParam* param, sead::Heap* heap, res::ResourceBinder* pack_handle,
                               void* x, u32 lane_id) {
     param->deleteResHandles();
     param->allocResHandles(heap, 0, ActorParam::NumResourceTypes + 1);
     param->mActiveBufferIdx = 0;
 
-    const auto* link =
-        loadFile<res::ActorLink>(param, Type::ActorLink, "Actor/ActorLink", "xml",
-                                 param->getActorName().cstr(), pack_handle, x, lane_id);
+    const auto* link = loadFile<ActorLink>(param, Type::ActorLink, "Actor/ActorLink", "xml",
+                                           param->getActorName().cstr(), pack_handle, x, lane_id);
 
     if (link)
         param->setProfileAndPriority(link->getUserName(User::Profile), link->getPriority().cstr());
@@ -223,21 +220,20 @@ void ActorParamMgr::loadFiles(ActorParam* param, sead::Heap* heap, res::Handle* 
 
     param->mActiveBufferIdx = 0;
 
-    loadFile<res::ModelList>(param, Type::ModelList, "Actor/ModelList", "modellist",
-                             actor_link->getUserName(User::Model), pack_handle, x, lane_id);
+    loadFile<ModelList>(param, Type::ModelList, "Actor/ModelList", "modellist",
+                        actor_link->getUserName(User::Model), pack_handle, x, lane_id);
 
-    loadFile<res::UMii>(param, Type::UMii, "Actor/UMii", "umii",
-                        actor_link->getUserName(User::UMii), pack_handle, x, lane_id);
+    loadFile<UMiiResource>(param, Type::UMii, "Actor/UMii", "umii",
+                           actor_link->getUserName(User::UMii), pack_handle, x, lane_id);
 
-    loadFile<res::ASList>(param, Type::ASList, "Actor/ASList", "aslist",
-                          actor_link->getUserName(res::ActorLink::User::AS), pack_handle, x,
-                          lane_id);
+    loadFile<ASListResource>(param, Type::ASList, "Actor/ASList", "aslist",
+                             actor_link->getUserName(ActorLink::User::AS), pack_handle, x, lane_id);
 
     loadFilesStep2(param, heap, pack_handle, x, lane_id);
 }
 
-bool ActorParamMgr::requestLoadActorPack(res::Handle* handle, const sead::SafeString& actor_name,
-                                         u32 lane_id) {
+bool ActorParamMgr::requestLoadActorPack(res::ResourceBinder* handle,
+                                         const sead::SafeString& actor_name, u32 lane_id) {
     sead::FixedSafeString<128> path;
     res::LoadRequest req;
 
@@ -252,7 +248,7 @@ bool ActorParamMgr::requestLoadActorPack(res::Handle* handle, const sead::SafeSt
     return handle->requestLoad(path, &req);
 }
 
-ActorParam* ActorParamMgr::loadParamAsync(const char* actor_name, res::Handle* pack_handle,
+ActorParam* ActorParamMgr::loadParamAsync(const char* actor_name, res::ResourceBinder* pack_handle,
                                           bool* allocated_new, void* x, u32 lane_id) {
     auto* param = allocParam(actor_name, allocated_new);
     if (!*allocated_new)
@@ -262,8 +258,8 @@ ActorParam* ActorParamMgr::loadParamAsync(const char* actor_name, res::Handle* p
     param->allocResHandles(mTempHeap, 0, ActorParam::NumResourceTypes + 1);
     param->mActiveBufferIdx = 0;
 
-    loadFileAsync<res::ActorLink>(param, Type::ActorLink, "Actor/ActorLink", "xml",
-                                  param->getActorName().cstr(), pack_handle, x, lane_id);
+    loadFileAsync<ActorLink>(param, Type::ActorLink, "Actor/ActorLink", "xml",
+                             param->getActorName().cstr(), pack_handle, x, lane_id);
     return param;
 }
 
@@ -271,7 +267,7 @@ template <typename T>
 bool ActorParamMgr::loadFileAsync(ActorParam* param, ActorParam::ResourceType type,
                                   const sead::SafeString& dir_name,
                                   const sead::SafeString& extension, const sead::SafeString& name,
-                                  res::Handle* pack_handle, void* x, u32 lane_id) {
+                                  res::ResourceBinder* pack_handle, void* x, u32 lane_id) {
     auto* handle = param->allocHandle();
 
     if (name != "Dummy" && !name.isEmpty()) {
@@ -331,7 +327,7 @@ T* ActorParamMgr::handleAsyncFileLoad(ActorParam* param, s32* idx, ActorParam::R
 
 bool ActorParamMgr::finishLoadingActorLink(ActorParam* param, void* x) {
     s32 idx = 0;
-    if (!handleAsyncFileLoad<res::ActorLink>(param, &idx, Type::ActorLink, x))
+    if (!handleAsyncFileLoad<ActorLink>(param, &idx, Type::ActorLink, x))
         return param->_a != 0;
 
     const auto* link = param->getRes().mActorLink;
@@ -342,141 +338,141 @@ bool ActorParamMgr::finishLoadingActorLink(ActorParam* param, void* x) {
     return true;
 }
 
-void ActorParamMgr::loadParamAsyncStep2(ActorParam* param, res::Handle* pack_handle, void* x,
-                                        u32 lane_id) {
+void ActorParamMgr::loadParamAsyncStep2(ActorParam* param, res::ResourceBinder* pack_handle,
+                                        void* x, u32 lane_id) {
     const auto* link = param->getRes().mActorLink;
 
-    loadFileAsync<res::ModelList>(param, Type::ModelList, "Actor/ModelList", "modellist",
-                                  link->getUsers().getModel(), pack_handle, x, lane_id);
+    loadFileAsync<ModelList>(param, Type::ModelList, "Actor/ModelList", "modellist",
+                             link->getUsers().getModel(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::UMii>(param, Type::UMii, "Actor/UMii", "umii", link->getUsers().getUMii(),
-                             pack_handle, x, lane_id);
+    loadFileAsync<UMiiResource>(param, Type::UMii, "Actor/UMii", "umii", link->getUsers().getUMii(),
+                                pack_handle, x, lane_id);
 
-    loadFileAsync<res::ASList>(param, Type::ASList, "Actor/ASList", "aslist",
-                               link->getUsers().getAS(), pack_handle, x, lane_id);
+    loadFileAsync<ASListResource>(param, Type::ASList, "Actor/ASList", "aslist",
+                                  link->getUsers().getAS(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::AttClientList>(param, Type::AttClientList, "Actor/AttClientList", "atcllist",
-                                      link->getUserName(User::Attention), pack_handle, x, lane_id);
+    loadFileAsync<AttClientListResource>(param, Type::AttClientList, "Actor/AttClientList",
+                                         "atcllist", link->getUserName(User::Attention),
+                                         pack_handle, x, lane_id);
 
-    loadFileAsync<res::RagdollConfigList>(param, Type::RagdollConfigList, "Actor/RagdollConfigList",
-                                          "rgconfiglist", link->getUserName(User::RgConfigList),
-                                          pack_handle, x, lane_id);
+    loadFileAsync<RagdollConfigList>(param, Type::RagdollConfigList, "Actor/RagdollConfigList",
+                                     "rgconfiglist", link->getUserName(User::RgConfigList),
+                                     pack_handle, x, lane_id);
 
-    loadFileAsync<res::AIProgram>(param, Type::AIProgram, "Actor/AIProgram", "aiprog",
-                                  link->getUsers().getAIProgram(), pack_handle, x, lane_id);
+    loadFileAsync<AIProgram>(param, Type::AIProgram, "Actor/AIProgram", "aiprog",
+                             link->getUsers().getAIProgram(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::GParamList>(param, Type::GParamList, "Actor/GeneralParamList", "gparamlist",
-                                   link->getUsers().getGParam(), pack_handle, x, lane_id);
+    loadFileAsync<GParamList>(param, Type::GParamList, "Actor/GeneralParamList", "gparamlist",
+                              link->getUsers().getGParam(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Physics>(param, Type::Physics, "Actor/Physics", "physics",
-                                link->getUsers().getPhysics(), pack_handle, x, lane_id);
+    loadFileAsync<PhysicsResource>(param, Type::Physics, "Actor/Physics", "physics",
+                                   link->getUsers().getPhysics(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Chemical>(param, Type::Chemical, "Actor/Chemical", "chemical",
-                                 link->getUsers().getChemical(), pack_handle, x, lane_id);
+    loadFileAsync<Chemical>(param, Type::Chemical, "Actor/Chemical", "chemical",
+                            link->getUsers().getChemical(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::DamageParam>(param, Type::DamageParam, "Actor/DamageParam", "dmgparam",
-                                    link->getUsers().getDamageParam(), pack_handle, x, lane_id);
+    loadFileAsync<DamageParam>(param, Type::DamageParam, "Actor/DamageParam", "dmgparam",
+                               link->getUsers().getDamageParam(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::RagdollBlendWeight>(
-        param, Type::RagdollBlendWeight, "Actor/RagdollBlendWeight", "rgbw",
-        link->getUsers().getRgBlendWeight(), pack_handle, x, lane_id);
+    loadFileAsync<RagdollBlendWeight>(param, Type::RagdollBlendWeight, "Actor/RagdollBlendWeight",
+                                      "rgbw", link->getUsers().getRgBlendWeight(), pack_handle, x,
+                                      lane_id);
 
-    loadFileAsync<res::Awareness>(param, Type::Awareness, "Actor/Awareness", "awareness",
-                                  link->getUsers().getAwareness(), pack_handle, x, lane_id);
+    loadFileAsync<AwarenessResource>(param, Type::Awareness, "Actor/Awareness", "awareness",
+                                     link->getUsers().getAwareness(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Drop>(param, Type::DropTable, "Actor/DropTable", "drop",
-                             link->getUsers().getDropTable(), pack_handle, x, lane_id);
+    loadFileAsync<Drop>(param, Type::DropTable, "Actor/DropTable", "drop",
+                        link->getUsers().getDropTable(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Shop>(param, Type::ShopData, "Actor/ShopData", "shop",
-                             link->getUsers().getShopData(), pack_handle, x, lane_id);
+    loadFileAsync<Shop>(param, Type::ShopData, "Actor/ShopData", "shop",
+                        link->getUsers().getShopData(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Recipe>(param, Type::Recipe, "Actor/Recipe", "recipe",
-                               link->getUsers().getRecipe(), pack_handle, x, lane_id);
+    loadFileAsync<Recipe>(param, Type::Recipe, "Actor/Recipe", "recipe",
+                          link->getUsers().getRecipe(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::Lod>(param, Type::Lod, "Actor/LOD", "lod", link->getUsers().getLOD(),
-                            pack_handle, x, lane_id);
+    loadFileAsync<Lod>(param, Type::Lod, "Actor/LOD", "lod", link->getUsers().getLOD(), pack_handle,
+                       x, lane_id);
 
-    loadFileAsync<res::AISchedule>(param, Type::AISchedule, "Actor/AISchedule", "aischedule",
-                                   link->getUsers().getAISchedule(), pack_handle, x, lane_id);
+    loadFileAsync<AISchedule>(param, Type::AISchedule, "Actor/AISchedule", "aischedule",
+                              link->getUsers().getAISchedule(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::BoneControl>(param, Type::BoneControl, "Actor/BoneControl", "bonectrl",
-                                    link->getUsers().getBoneControl(), pack_handle, x, lane_id);
+    loadFileAsync<BoneControl>(param, Type::BoneControl, "Actor/BoneControl", "bonectrl",
+                               link->getUsers().getBoneControl(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::LifeCondition>(param, Type::LifeCondition, "Actor/LifeCondition",
-                                      "lifecondition", link->getUsers().getLifeCondition(),
-                                      pack_handle, x, lane_id);
+    loadFileAsync<LifeCondition>(param, Type::LifeCondition, "Actor/LifeCondition", "lifecondition",
+                                 link->getUsers().getLifeCondition(), pack_handle, x, lane_id);
 
-    loadFileAsync<res::AnimInfo>(param, Type::AnimationInfo, "Actor/AnimationInfo", "animinfo",
-                                 link->getUsers().getAnimationInfo(), pack_handle, x, lane_id);
+    loadFileAsync<AnimInfo>(param, Type::AnimationInfo, "Actor/AnimationInfo", "animinfo",
+                            link->getUsers().getAnimationInfo(), pack_handle, x, lane_id);
 }
 
 bool ActorParamMgr::finishLoadingStep2(ActorParam* param, void* x) {
     s32 idx = 1;
 
-    if (!handleAsyncFileLoad<res::ModelList>(param, &idx, Type::ModelList, x))
+    if (!handleAsyncFileLoad<ModelList>(param, &idx, Type::ModelList, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::UMii>(param, &idx, Type::UMii, x))
+    if (!handleAsyncFileLoad<UMiiResource>(param, &idx, Type::UMii, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::ASList>(param, &idx, Type::ASList, x))
+    if (!handleAsyncFileLoad<ASListResource>(param, &idx, Type::ASList, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::AttClientList>(param, &idx, Type::AttClientList, x))
+    if (!handleAsyncFileLoad<AttClientListResource>(param, &idx, Type::AttClientList, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::RagdollConfigList>(param, &idx, Type::RagdollConfigList, x))
+    if (!handleAsyncFileLoad<RagdollConfigList>(param, &idx, Type::RagdollConfigList, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::AIProgram>(param, &idx, Type::AIProgram, x))
+    if (!handleAsyncFileLoad<AIProgram>(param, &idx, Type::AIProgram, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::GParamList>(param, &idx, Type::GParamList, x))
+    if (!handleAsyncFileLoad<GParamList>(param, &idx, Type::GParamList, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Physics>(param, &idx, Type::Physics, x))
+    if (!handleAsyncFileLoad<PhysicsResource>(param, &idx, Type::Physics, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Chemical>(param, &idx, Type::Chemical, x))
+    if (!handleAsyncFileLoad<Chemical>(param, &idx, Type::Chemical, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::DamageParam>(param, &idx, Type::DamageParam, x))
+    if (!handleAsyncFileLoad<DamageParam>(param, &idx, Type::DamageParam, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::RagdollBlendWeight>(param, &idx, Type::RagdollBlendWeight, x))
+    if (!handleAsyncFileLoad<RagdollBlendWeight>(param, &idx, Type::RagdollBlendWeight, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Awareness>(param, &idx, Type::Awareness, x))
+    if (!handleAsyncFileLoad<AwarenessResource>(param, &idx, Type::Awareness, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Drop>(param, &idx, Type::DropTable, x))
+    if (!handleAsyncFileLoad<Drop>(param, &idx, Type::DropTable, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Shop>(param, &idx, Type::ShopData, x))
+    if (!handleAsyncFileLoad<Shop>(param, &idx, Type::ShopData, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Recipe>(param, &idx, Type::Recipe, x))
+    if (!handleAsyncFileLoad<Recipe>(param, &idx, Type::Recipe, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::Lod>(param, &idx, Type::Lod, x))
+    if (!handleAsyncFileLoad<Lod>(param, &idx, Type::Lod, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::AISchedule>(param, &idx, Type::AISchedule, x))
+    if (!handleAsyncFileLoad<AISchedule>(param, &idx, Type::AISchedule, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::BoneControl>(param, &idx, Type::BoneControl, x))
+    if (!handleAsyncFileLoad<BoneControl>(param, &idx, Type::BoneControl, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::LifeCondition>(param, &idx, Type::LifeCondition, x))
+    if (!handleAsyncFileLoad<LifeCondition>(param, &idx, Type::LifeCondition, x))
         return false;
 
-    if (!handleAsyncFileLoad<res::AnimInfo>(param, &idx, Type::AnimationInfo, x))
+    if (!handleAsyncFileLoad<AnimInfo>(param, &idx, Type::AnimationInfo, x))
         return false;
 
     return true;
 }
 
-void ActorParamMgr::loadExtraResAsync(ActorParam* param, res::Handle* pack_handle, void* x,
+void ActorParamMgr::loadExtraResAsync(ActorParam* param, res::ResourceBinder* pack_handle, void* x,
                                       u32 lane_id) {
     const auto* aslist = param->getRes().mASList;
     const auto* atcllist = param->getRes().mAttClientList;
@@ -491,23 +487,22 @@ void ActorParamMgr::loadExtraResAsync(ActorParam* param, res::Handle* pack_handl
 
     if (aslist) {
         for (s32 i = 0; i < num_as; ++i) {
-            loadFileAsync<res::AS>(param, Type::AS, "Actor/AS", "as",
-                                   aslist->getASDefines()[i].getFileName(), pack_handle, x,
-                                   lane_id);
+            loadFileAsync<AS>(param, Type::AS, "Actor/AS", "as",
+                              aslist->getASDefines()[i].getFileName(), pack_handle, x, lane_id);
         }
     }
 
     if (atcllist) {
         for (s32 i = 0; i < num_att; ++i) {
-            loadFileAsync<res::AttClient>(param, Type::AttClient, "Actor/AttClient", "atcl",
-                                          atcllist->getClients()[i].getFileName(), pack_handle, x,
-                                          lane_id);
+            loadFileAsync<AttClientResource>(param, Type::AttClient, "Actor/AttClient", "atcl",
+                                             atcllist->getClients()[i].getFileName(), pack_handle,
+                                             x, lane_id);
         }
     }
 
     if (rgconfiglist) {
         for (s32 i = 0; i < num_rg; ++i) {
-            loadFileAsync<res::RagdollConfig>(
+            loadFileAsync<RagdollConfigResource>(
                 param, Type::RagdollConfig, "Actor/RagdollConfig", "rgconfig",
                 rgconfiglist->getImpulseParams()[i].getFileName(), pack_handle, x, lane_id);
         }
@@ -522,18 +517,18 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
         for (s32 i = 0, n = aslist->getASDefines().size(); i < n; ++i) {
             const sead::SafeString file_name = aslist->getASDefines()[i].getFileName();
             if (file_name == "Dummy" || file_name.isEmpty()) {
-                auto* as = sead::DynamicCast<res::AS>(mDummyResources[u32(Type::AS)].getResource());
+                auto* as = sead::DynamicCast<AS>(mDummyResources[u32(Type::AS)].getResource());
                 as->setIndex(u32(Type::AS));
                 aslist->addAS_(i, as);
                 ++idx;
             } else {
-                const res::Handle& handle = param->mHandles[1][idx];
+                const res::ResourceBinder& handle = param->mHandles[1][idx];
                 if (handle.hasParsedResource()) {
                     ++idx;
                     continue;
                 }
 
-                auto* as = handleAsyncFileLoad<res::AS>(param, &idx, Type::AS, x);
+                auto* as = handleAsyncFileLoad<AS>(param, &idx, Type::AS, x);
                 if (!as)
                     return false;
 
@@ -548,20 +543,20 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
         for (s32 i = 0, n = atcllist->getClients().size(); i < n; ++i) {
             const sead::SafeString file_name = atcllist->getClients()[i].getFileName();
             if (file_name == "Dummy" || file_name.isEmpty()) {
-                auto* res = sead::DynamicCast<res::AttClient>(
+                auto* res = sead::DynamicCast<AttClientResource>(
                     mDummyResources[u32(Type::AttClient)].getResource());
                 /// @bug This should be Type::AttClient. Copy paste error?
                 res->setIndex(u32(Type::AS));
                 atcllist->addClient_(i, res);
                 ++idx;
             } else {
-                const res::Handle& handle = param->mHandles[1][idx];
+                const res::ResourceBinder& handle = param->mHandles[1][idx];
                 if (handle.hasParsedResource()) {
                     ++idx;
                     continue;
                 }
 
-                auto* res = handleAsyncFileLoad<res::AttClient>(param, &idx, Type::AttClient, x);
+                auto* res = handleAsyncFileLoad<AttClientResource>(param, &idx, Type::AttClient, x);
                 if (!res)
                     return false;
 
@@ -576,20 +571,20 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
         for (s32 i = 0, n = rgconfiglist->getImpulseParams().size(); i < n; ++i) {
             const sead::SafeString file_name = rgconfiglist->getImpulseParams()[i].getFileName();
             if (file_name == "Dummy" || file_name.isEmpty()) {
-                auto* res = sead::DynamicCast<res::RagdollConfig>(
+                auto* res = sead::DynamicCast<RagdollConfigResource>(
                     mDummyResources[u32(Type::RagdollConfig)].getResource());
                 res->setIndex(u32(Type::RagdollConfig));
                 rgconfiglist->addImpulseParamConfig_(i, res);
                 ++idx;
             } else {
-                const res::Handle& handle = param->mHandles[1][idx];
+                const res::ResourceBinder& handle = param->mHandles[1][idx];
                 if (handle.hasParsedResource()) {
                     ++idx;
                     continue;
                 }
 
                 auto* res =
-                    handleAsyncFileLoad<res::RagdollConfig>(param, &idx, Type::RagdollConfig, x);
+                    handleAsyncFileLoad<RagdollConfigResource>(param, &idx, Type::RagdollConfig, x);
                 if (!res)
                     return false;
 
@@ -624,17 +619,17 @@ void ActorParamMgr::allocExtraResHandles(ActorParam* param, sead::Heap* heap) co
     param->allocResHandles(heap, 1, num_extra_handles);
 }
 
-void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap, res::Handle* pack_handle,
-                                   void* x, u32 lane_id) {
+void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap,
+                                   res::ResourceBinder* pack_handle, void* x, u32 lane_id) {
     const auto* link = param->getRes().mActorLink;
     param->mActiveBufferIdx = 0;
 
-    loadFile<res::AttClientList>(param, Type::AttClientList, "Actor/AttClientList", "atcllist",
-                                 link->getUserName(User::Attention), pack_handle, x, lane_id);
+    loadFile<AttClientListResource>(param, Type::AttClientList, "Actor/AttClientList", "atcllist",
+                                    link->getUserName(User::Attention), pack_handle, x, lane_id);
 
-    loadFile<res::RagdollConfigList>(param, Type::RagdollConfigList, "Actor/RagdollConfigList",
-                                     "rgconfiglist", link->getUserName(User::RgConfigList),
-                                     pack_handle, x, lane_id);
+    loadFile<RagdollConfigList>(param, Type::RagdollConfigList, "Actor/RagdollConfigList",
+                                "rgconfiglist", link->getUserName(User::RgConfigList), pack_handle,
+                                x, lane_id);
 
     // Start loading the extra ActorParam files.
     allocExtraResHandles(param, heap);
@@ -643,8 +638,8 @@ void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap, res::Han
     if (auto* aslist = param->getRes().mASList) {
         for (s32 i = 0; i < aslist->getASDefines().size(); ++i) {
             auto* as =
-                loadFile<res::AS>(param, Type::AS, "Actor/AS", "as",
-                                  aslist->getASDefines()[i].getFileName(), pack_handle, x, lane_id);
+                loadFile<AS>(param, Type::AS, "Actor/AS", "as",
+                             aslist->getASDefines()[i].getFileName(), pack_handle, x, lane_id);
             if (as) {
                 as->setIndex(u32(Type::AS));
                 aslist->addAS_(i, as);
@@ -654,9 +649,9 @@ void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap, res::Han
 
     if (auto* list = param->getRes().mAttClientList) {
         for (s32 i = 0; i < list->getClients().size(); ++i) {
-            auto* client = loadFile<res::AttClient>(param, Type::AttClient, "Actor/AttClient",
-                                                    "atcl", list->getClients()[i].getFileName(),
-                                                    pack_handle, x, lane_id);
+            auto* client = loadFile<AttClientResource>(param, Type::AttClient, "Actor/AttClient",
+                                                       "atcl", list->getClients()[i].getFileName(),
+                                                       pack_handle, x, lane_id);
             if (client) {
                 client->setIndex(u32(Type::AttClient));
                 list->addClient_(i, client);
@@ -666,7 +661,7 @@ void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap, res::Han
 
     if (auto* list = param->getRes().mRagdollConfigList) {
         for (s32 i = 0; i < list->getImpulseParams().size(); ++i) {
-            auto* config = loadFile<res::RagdollConfig>(
+            auto* config = loadFile<RagdollConfigResource>(
                 param, Type::RagdollConfig, "Actor/RagdollConfig", "rgconfig",
                 list->getImpulseParams()[i].getFileName(), pack_handle, x, lane_id);
             if (config) {
@@ -680,51 +675,51 @@ void ActorParamMgr::loadFilesStep2(ActorParam* param, sead::Heap* heap, res::Han
     // Go back to using the main resource handle buffer.
     param->mActiveBufferIdx = 0;
 
-    loadFile<res::AIProgram>(param, Type::AIProgram, "Actor/AIProgram", "aiprog",
-                             link->getUsers().getAIProgram(), pack_handle, x, lane_id);
+    loadFile<AIProgram>(param, Type::AIProgram, "Actor/AIProgram", "aiprog",
+                        link->getUsers().getAIProgram(), pack_handle, x, lane_id);
 
-    loadFile<res::GParamList>(param, Type::GParamList, "Actor/GeneralParamList", "gparamlist",
-                              link->getUsers().getGParam(), pack_handle, x, lane_id);
+    loadFile<GParamList>(param, Type::GParamList, "Actor/GeneralParamList", "gparamlist",
+                         link->getUsers().getGParam(), pack_handle, x, lane_id);
 
-    loadFile<res::Physics>(param, Type::Physics, "Actor/Physics", "physics",
-                           link->getUsers().getPhysics(), pack_handle, x, lane_id);
+    loadFile<PhysicsResource>(param, Type::Physics, "Actor/Physics", "physics",
+                              link->getUsers().getPhysics(), pack_handle, x, lane_id);
 
-    loadFile<res::Chemical>(param, Type::Chemical, "Actor/Chemical", "chemical",
-                            link->getUsers().getChemical(), pack_handle, x, lane_id);
+    loadFile<Chemical>(param, Type::Chemical, "Actor/Chemical", "chemical",
+                       link->getUsers().getChemical(), pack_handle, x, lane_id);
 
-    loadFile<res::DamageParam>(param, Type::DamageParam, "Actor/DamageParam", "dmgparam",
-                               link->getUsers().getDamageParam(), pack_handle, x, lane_id);
+    loadFile<DamageParam>(param, Type::DamageParam, "Actor/DamageParam", "dmgparam",
+                          link->getUsers().getDamageParam(), pack_handle, x, lane_id);
 
-    loadFile<res::RagdollBlendWeight>(param, Type::RagdollBlendWeight, "Actor/RagdollBlendWeight",
-                                      "rgbw", link->getUsers().getRgBlendWeight(), pack_handle, x,
-                                      lane_id);
+    loadFile<RagdollBlendWeight>(param, Type::RagdollBlendWeight, "Actor/RagdollBlendWeight",
+                                 "rgbw", link->getUsers().getRgBlendWeight(), pack_handle, x,
+                                 lane_id);
 
-    loadFile<res::Awareness>(param, Type::Awareness, "Actor/Awareness", "awareness",
-                             link->getUsers().getAwareness(), pack_handle, x, lane_id);
+    loadFile<AwarenessResource>(param, Type::Awareness, "Actor/Awareness", "awareness",
+                                link->getUsers().getAwareness(), pack_handle, x, lane_id);
 
-    loadFile<res::Drop>(param, Type::DropTable, "Actor/DropTable", "drop",
-                        link->getUsers().getDropTable(), pack_handle, x, lane_id);
+    loadFile<Drop>(param, Type::DropTable, "Actor/DropTable", "drop",
+                   link->getUsers().getDropTable(), pack_handle, x, lane_id);
 
-    loadFile<res::Shop>(param, Type::ShopData, "Actor/ShopData", "shop",
-                        link->getUsers().getShopData(), pack_handle, x, lane_id);
+    loadFile<Shop>(param, Type::ShopData, "Actor/ShopData", "shop", link->getUsers().getShopData(),
+                   pack_handle, x, lane_id);
 
-    loadFile<res::Recipe>(param, Type::Recipe, "Actor/Recipe", "recipe",
-                          link->getUsers().getRecipe(), pack_handle, x, lane_id);
+    loadFile<Recipe>(param, Type::Recipe, "Actor/Recipe", "recipe", link->getUsers().getRecipe(),
+                     pack_handle, x, lane_id);
 
-    loadFile<res::Lod>(param, Type::Lod, "Actor/LOD", "lod", link->getUsers().getLOD(), pack_handle,
-                       x, lane_id);
+    loadFile<Lod>(param, Type::Lod, "Actor/LOD", "lod", link->getUsers().getLOD(), pack_handle, x,
+                  lane_id);
 
-    loadFile<res::AISchedule>(param, Type::AISchedule, "Actor/AISchedule", "aischedule",
-                              link->getUsers().getAISchedule(), pack_handle, x, lane_id);
+    loadFile<AISchedule>(param, Type::AISchedule, "Actor/AISchedule", "aischedule",
+                         link->getUsers().getAISchedule(), pack_handle, x, lane_id);
 
-    loadFile<res::BoneControl>(param, Type::BoneControl, "Actor/BoneControl", "bonectrl",
-                               link->getUsers().getBoneControl(), pack_handle, x, lane_id);
+    loadFile<BoneControl>(param, Type::BoneControl, "Actor/BoneControl", "bonectrl",
+                          link->getUsers().getBoneControl(), pack_handle, x, lane_id);
 
-    loadFile<res::LifeCondition>(param, Type::LifeCondition, "Actor/LifeCondition", "lifecondition",
-                                 link->getUsers().getLifeCondition(), pack_handle, x, lane_id);
+    loadFile<LifeCondition>(param, Type::LifeCondition, "Actor/LifeCondition", "lifecondition",
+                            link->getUsers().getLifeCondition(), pack_handle, x, lane_id);
 
-    loadFile<res::AnimInfo>(param, Type::AnimationInfo, "Actor/AnimationInfo", "animinfo",
-                            link->getUsers().getAnimationInfo(), pack_handle, x, lane_id);
+    loadFile<AnimInfo>(param, Type::AnimationInfo, "Actor/AnimationInfo", "animinfo",
+                       link->getUsers().getAnimationInfo(), pack_handle, x, lane_id);
 
     param->_9 = 0;
     param->onLoadFinished(this);
@@ -739,7 +734,7 @@ bool ActorParamMgr::prepareLoadFromActorPack(sead::BufferedSafeString* path, res
                                              void*, const sead::SafeString& dir_name,
                                              const sead::SafeString& extension,
                                              const sead::SafeString& file_name,
-                                             res::Handle* pack_handle, u32 lane_id,
+                                             res::ResourceBinder* pack_handle, u32 lane_id,
                                              const sead::SafeString& requester) {
     path->format("%s/%s.b%s", dir_name.cstr(), file_name.cstr(), extension.cstr());
 
@@ -768,8 +763,8 @@ bool ActorParamMgr::prepareLoadFromActorPack(sead::BufferedSafeString* path, res
     return ret;
 }
 
-res::Archive* ActorParamMgr::loadActorPack(res::Handle* handle, const sead::SafeString& actor_name,
-                                           u32 lane_id) {
+res::Archive* ActorParamMgr::loadActorPack(res::ResourceBinder* handle,
+                                           const sead::SafeString& actor_name, u32 lane_id) {
     sead::FixedSafeString<128> path;
     res::TempResourceLoader::LoadArg arg;
     arg.retry_on_failure = true;
@@ -801,8 +796,8 @@ res::Archive* ActorParamMgr::loadActorPack(res::Handle* handle, const sead::Safe
 
 template <typename T>
 T* ActorParamMgr::loadFile(ActorParam* param, ActorParam::ResourceType type, const char* dir_name_c,
-                           const char* extension_c, const char* name_c, res::Handle* pack_handle,
-                           void* x, u32 lane_id) {
+                           const char* extension_c, const char* name_c,
+                           res::ResourceBinder* pack_handle, void* x, u32 lane_id) {
     const sead::SafeString name = name_c;
     const sead::SafeString extension = extension_c;
     sead::FixedSafeString<128> path;
@@ -914,8 +909,8 @@ void ActorParamMgr::syncData(char* data) {
     }
 }
 
-res::GParamList* ActorParamMgr::getDummyGParamList() const {
-    return static_cast<res::GParamList*>(
+GParamList* ActorParamMgr::getDummyGParamList() const {
+    return static_cast<GParamList*>(
         mDummyResources[u32(ActorParam::ResourceType::GParamList)].getResourceUnchecked());
 }
 

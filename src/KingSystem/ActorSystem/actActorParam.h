@@ -6,9 +6,9 @@
 #include <hostio/seadHostIONode.h>
 #include <prim/seadSafeString.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/ActorSystem/actActorLink.h"
 #include "KingSystem/Framework/frmBaseProcMgrJobLists.h"
-#include "KingSystem/Resource/Actor/resResourceActorLink.h"
-#include "KingSystem/Resource/resHandle.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Utils/Thread/Event.h"
 
 namespace ksys {
@@ -16,33 +16,33 @@ namespace ksys {
 class ParamIO;
 
 namespace res {
-class AIProgram;
-class AISchedule;
-class AnimInfo;
-class ASList;
-class AttClientList;
-class Awareness;
-class BoneControl;
-class Chemical;
-class DamageParam;
-class Drop;
 class EventFlow;
-class GParamList;
-class LifeCondition;
-class Lod;
-class ModelList;
-class Physics;
-class RagdollBlendWeight;
-class RagdollConfig;
-class RagdollConfigList;
-class Recipe;
-class Shop;
-class UMii;
 }  // namespace res
 
 namespace act {
 
 class ActorParamMgr;
+class AIProgram;
+class AISchedule;
+class AnimInfo;
+class ASListResource;
+class AttClientListResource;
+class AwarenessResource;
+class BoneControl;
+class Chemical;
+class DamageParam;
+class Drop;
+class GParamList;
+class LifeCondition;
+class Lod;
+class ModelList;
+class PhysicsResource;
+class RagdollBlendWeight;
+class RagdollConfigResource;
+class RagdollConfigList;
+class Recipe;
+class Shop;
+class UMiiResource;
 
 // FIXME: incomplete
 class ActorParam : public sead::hostio::Node {
@@ -85,31 +85,31 @@ public:
 
     union Resources {
         struct {
-            res::ActorLink* mActorLink;
-            res::ModelList* mModelList;
-            res::ASList* mASList;
-            res::AIProgram* mAIProgram;
-            res::GParamList* mGParamList;
-            res::Physics* mPhysics;
-            res::Chemical* mChemical;
-            res::AttClientList* mAttClientList;
-            res::AISchedule* mAISchedule;
+            ActorLink* mActorLink;
+            ModelList* mModelList;
+            ASListResource* mASList;
+            AIProgram* mAIProgram;
+            GParamList* mGParamList;
+            PhysicsResource* mPhysics;
+            Chemical* mChemical;
+            AttClientListResource* mAttClientList;
+            AISchedule* mAISchedule;
             res::EventFlow* mEventFlow;
-            res::DamageParam* mDamageParam;
-            res::RagdollConfigList* mRagdollConfigList;
-            res::RagdollBlendWeight* mRagdollBlendWeight;
-            res::Awareness* mAwareness;
+            DamageParam* mDamageParam;
+            RagdollConfigList* mRagdollConfigList;
+            RagdollBlendWeight* mRagdollBlendWeight;
+            AwarenessResource* mAwareness;
             void* mResource14;
             void* mResource15;
             void* mResource16;
-            res::Drop* mDropTable;
-            res::Shop* mShopData;
-            res::Recipe* mRecipe;
-            res::Lod* mLod;
-            res::BoneControl* mBoneControl;
-            res::LifeCondition* mLifeCondition;
-            res::UMii* mUMii;
-            res::AnimInfo* mAnimationInfo;
+            Drop* mDropTable;
+            Shop* mShopData;
+            Recipe* mRecipe;
+            Lod* mLod;
+            BoneControl* mBoneControl;
+            LifeCondition* mLifeCondition;
+            UMiiResource* mUMii;
+            AnimInfo* mAnimationInfo;
         };
         sead::SafeArray<ParamIO*, 25> mArray;
     };
@@ -126,7 +126,7 @@ public:
 
     bool isA() const { return _a; }
 
-    bool isDummyParam(res::ActorLink::User user) const;
+    bool isDummyParam(ActorLink::User user) const;
 
     static void resetDummyResources();
 
@@ -148,7 +148,7 @@ private:
     bool isSignalSet() const;
     int updateResource(const char* data, char* data1, char* data2);
 
-    res::Handle* allocHandle();
+    res::ResourceBinder* allocHandle();
     void freeLastHandle();
 
     void setResource(ResourceType type, ParamIO* param_io);
@@ -171,7 +171,7 @@ private:
     frm::CalcPrio mPriority = frm::CalcPrio::AllAfter;
     u32 mActiveBufferIdx = 2;
     Resources mRes;
-    std::array<sead::Buffer<res::Handle>, 2> mHandles;
+    std::array<sead::Buffer<res::ResourceBinder>, 2> mHandles;
     std::array<s32, 2> mNumHandles;
     s32 mRefCount{};
     sead::CriticalSection mCS{nullptr};

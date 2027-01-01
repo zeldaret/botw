@@ -5,8 +5,8 @@
 #include <utility/aglParameterList.h>
 #include <utility/aglParameterObj.h>
 
-namespace ksys::res {
-class Physics;
+namespace ksys::act {
+class PhysicsResource;
 }
 
 namespace ksys::phys {
@@ -25,7 +25,8 @@ struct ParamSet : public agl::utl::ParameterList {
     ParamSet(const ParamSet&) = delete;
     auto operator=(const ParamSet&) = delete;
 
-    bool parse(res::Physics* bphysics, agl::utl::ResParameterArchive archive, sead::Heap* heap);
+    bool parse(act::PhysicsResource* bphysics, agl::utl::ResParameterArchive archive,
+               sead::Heap* heap);
 
     RigidBodySetParam& getRigidBodySet(int idx);
 
@@ -50,7 +51,8 @@ struct ParamSet : public agl::utl::ParameterList {
 
 private:
     void finalize();
-    bool doParse(res::Physics* bphysics, agl::utl::ResParameterArchive archive, sead::Heap* heap);
+    bool doParse(act::PhysicsResource* bphysics, agl::utl::ResParameterArchive archive,
+                 sead::Heap* heap);
 };
 
 }  // namespace ksys::phys

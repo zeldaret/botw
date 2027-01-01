@@ -1,7 +1,7 @@
 #include "KingSystem/Resource/Event/resDemoASLoader.h"
-#include "KingSystem/Resource/Actor/resResourceAS.h"
-#include "KingSystem/Resource/resHandle.h"
+#include "KingSystem/ActorSystem/actAS.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace ksys::res {
@@ -14,7 +14,7 @@ DemoASLoader::~DemoASLoader() {
     mNames.freeBuffer();
 }
 
-void DemoASLoader::load(const al::ByamlIter& iter, bool synchronous, Handle* pack_handle) {
+void DemoASLoader::load(const al::ByamlIter& iter, bool synchronous, ResourceBinder* pack_handle) {
     al::ByamlIter as_list;
     if (!iter.tryGetIterByKey(&as_list, "as"))
         return;
@@ -44,7 +44,7 @@ void DemoASLoader::load(const al::ByamlIter& iter, bool synchronous, Handle* pac
             request.mRequester = "DemoASLoader";
             request.mPackHandle = pack_handle;
             request._22 = true;
-            Handle::Status status = Handle::Status::Unknown;
+            ResourceBinder::Status status = ResourceBinder::Status::Unknown;
             if (synchronous)
                 mHandles[mNumAS].load(path, &request, &status);
             else
@@ -61,8 +61,8 @@ const char* DemoASLoader::getName(int idx) const {
     return mNames[idx].cstr();
 }
 
-AS* DemoASLoader::getAS(int idx) const {
-    return sead::DynamicCast<AS>(mHandles[idx].getResource());
+act::AS* DemoASLoader::getAS(int idx) const {
+    return sead::DynamicCast<act::AS>(mHandles[idx].getResource());
 }
 
 bool DemoASLoader::finishLoad() {

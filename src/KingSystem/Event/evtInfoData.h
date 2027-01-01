@@ -2,8 +2,8 @@
 
 #include <heap/seadDisposer.h>
 #include <prim/seadSafeString.h>
-#include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace ksys::evt {
@@ -25,9 +25,9 @@ public:
     void init(sead::Heap* heap);
 
 private:
-    void doInit(sead::Heap* heap, OverlayArena* arena);
+    void doInit(sead::Heap* heap, res::MemoryMgr* arena);
     al::ByamlIter* mRootIter = nullptr;
-    ksys::res::Handle mHandle;
+    ksys::res::ResourceBinder mHandle;
     InfoDataUnknownType* _80 = nullptr;
 };
 

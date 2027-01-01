@@ -3,8 +3,8 @@
 #include <basis/seadTypes.h>
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
-#include "KingSystem/Resource/resHandle.h"
 #include "KingSystem/Resource/resLoadRequest.h"
+#include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/Resource/resSystem.h"
 #include "KingSystem/Utils/Types.h"
 
@@ -14,12 +14,12 @@ class DirectResource;
 
 namespace ksys::res {
 
-class ArchiveWork;
+class TextureArchiveWork;
 
 class TempResourceLoader {
 public:
     struct InitArg {
-        ArchiveWork* work;
+        TextureArchiveWork* work;
     };
 
     struct LoadArg {
@@ -41,7 +41,7 @@ public:
     sead::DirectResource* getResourceForLoadRequest(Context* context);
     sead::DirectResource* load(LoadArg& arg);
     sead::DirectResource* getResource() const;
-    Handle::Status getHandleStatus() const;
+    ResourceBinder::Status getHandleStatus() const;
     sead::FileDevice* getHandleFileDevice() const;
     u32 getWorkHeapSize() const;
 
@@ -77,8 +77,8 @@ private:
 
     sead::TypedBitFlag<Flag> mFlags;
     sead::DirectResource* mResource{};
-    ArchiveWork* mWork{};
-    Handle mHandle;
+    TextureArchiveWork* mWork{};
+    ResourceBinder mHandle;
     LoadArg mLoadArg;
     sead::FixedSafeString<128> mPath;
 };

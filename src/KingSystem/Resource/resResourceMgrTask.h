@@ -21,10 +21,10 @@
 #include "KingSystem/Resource/resControlTask.h"
 #include "KingSystem/Resource/resCounter.h"
 #include "KingSystem/Resource/resInfoContainer.h"
+#include "KingSystem/Resource/resMemoryMgr.h"
+#include "KingSystem/Resource/resResourceUnit.h"
+#include "KingSystem/Resource/resResourceUnitPool.h"
 #include "KingSystem/Resource/resTempResourceLoader.h"
-#include "KingSystem/Resource/resUnit.h"
-#include "KingSystem/Resource/resUnitPool.h"
-#include "KingSystem/System/OverlayArena.h"
 
 namespace sead {
 class Heap;
@@ -33,8 +33,6 @@ class SZSDecompressor;
 }  // namespace sead
 
 namespace ksys {
-class OverlayArena;
-
 class TaskMgr;
 class TaskPostRunResult;
 class TaskThread;
@@ -42,7 +40,7 @@ class TaskThread;
 
 namespace ksys::res {
 
-class Cache;
+class ResourceMgr;
 class CompactedHeap;
 class ControlTaskData;
 class EntryFactoryBase;
@@ -109,12 +107,12 @@ public:
 
     void prepare() override;
 
-    void insertOverlayArena(OverlayArena* arena);
+    void insertMemoryMgr(MemoryMgr* arena);
 
     TaskThread* makeResourceLoadingThread(sead::Heap* heap, bool use_physics_memory_task_thread);
 
-    void clearAllCaches(OverlayArena* arena);
-    OverlayArena* getTexHandleMgrArena() const;
+    void clearAllCaches(MemoryMgr* arena);
+    MemoryMgr* getTexHandleMgrArena() const;
 
     void requestDefragAllMemoryMgr();
     bool isDefragDone() const;
@@ -143,13 +141,13 @@ public:
 
     bool isFlag4Set() const;
 
-    Handle::Status requestLoad(Handle* handle, const sead::SafeString& path,
-                               const ILoadRequest& request);
+    ResourceBinder::Status requestLoad(ResourceBinder* handle, const sead::SafeString& path,
+                                       const ILoadRequest& request);
     void addSExtensionPrefix(sead::StringBuilder& builder) const;
-    Handle::Status requestLoadForSync(Handle* handle, const sead::SafeString& path,
-                                      const ILoadRequest& request);
-    void requestUnload(Handle* handle);
-    void requestUnloadForSync(Handle* handle);
+    ResourceBinder::Status requestLoadForSync(ResourceBinder* handle, const sead::SafeString& path,
+                                              const ILoadRequest& request);
+    void requestUnload(ResourceBinder* handle);
+    void requestUnloadForSync(ResourceBinder* handle);
 
     void registerUnit(ResourceUnit* unit);
     void deregisterUnit(ResourceUnit* unit);
@@ -189,16 +187,16 @@ public:
         u32 heap_size = 0;
         ResourceUnit* unit = nullptr;
         sead::SafeString path;
-        OverlayArena* arena = nullptr;
-        OverlayArena** out_arena1 = nullptr;
-        OverlayArena** out_arena2 = nullptr;
+        MemoryMgr* arena = nullptr;
+        MemoryMgr** out_arena1 = nullptr;
+        MemoryMgr** out_arena2 = nullptr;
     };
     KSYS_CHECK_SIZE_NX150(MakeHeapArg, 0x38);
     sead::Heap* makeHeapForUnit(const MakeHeapArg& arg);
 
     struct GetUnitArg {
         const ResourceUnit::InitArg* unit_init_arg;
-        OverlayArena* arena;
+        MemoryMgr* arena;
     };
     ResourceUnit* clearCachesAndGetUnit(const GetUnitArg& arg);
 
@@ -228,7 +226,7 @@ public:
     bool returnTrue1();
 
     void clearCacheWithFileExtension(const sead::SafeString& extension);
-    void clearAllCachesSynchronously(OverlayArena* arena);
+    void clearAllCachesSynchronously(MemoryMgr* arena);
 
     bool returnTrue();
 
@@ -256,7 +254,7 @@ public:
 
     void getResourceSizeInfo(ResourceSizeInfo* info, const GetResourceSizeInfoArg& arg);
 
-    void removeOverlayArena(OverlayArena* arena);
+    void removeMemoryMgr(MemoryMgr* arena);
 
     TaskThread* getResourceLoadingThread() const { return mResourceLoadingThread; }
     TaskThread* getResourceControlThread() const { return mResourceControlThread; }
@@ -266,9 +264,9 @@ public:
     ResourceUnitDelegatePair& getUnitInitLoadFn() { return mUnitInitLoadFn; }
     auto& getUnitAdjustHeapFn() { return mUnitAdjustHeapFn; }
 
-    OverlayArena* getArenaForResourceL() { return &mArenaForResourceL; }
+    MemoryMgr* getArenaForResourceL() { return &mArenaForResourceL; }
 
-    void setPack(Handle* pack);
+    void setPack(ResourceBinder* pack);
 
 private:
     enum class Flag {
@@ -327,7 +325,7 @@ private:
     EntryFactoryBase* mEntryFactoryBase = nullptr;
     EntryFactoryBase* mDefaultEntryFactory = nullptr;
 
-    sead::Buffer<Cache*> mCaches;
+    sead::Buffer<ResourceMgr*> mResourceMgrs;
     sead::FixedObjArray<s32, 4> mThreadIds;
     u8* mOffsetReadBuf = nullptr;
     mutable sead::CriticalSection mSzsDecompressorCS;
@@ -364,7 +362,7 @@ private:
 
     sead::FileDevice* mSeadMainFileDevice = nullptr;
     OffsetReadFileDevice* mOffsetReadFileDevice = nullptr;
-    Handle* mPackHandle = nullptr;
+    ResourceBinder* mPackHandle = nullptr;
     sead::ArchiveFileDevice mArchiveFileDev1{nullptr};  // TODO: rename
     sead::ArchiveFileDevice mArchiveFileDev2{nullptr};  // TODO: rename
     sead::ArchiveFileDevice mArchiveFileDev3{nullptr};  // TODO: rename
@@ -374,11 +372,11 @@ private:
     sead::ObjArray<sead::SafeString> mExtensions1;  // TODO: rename
     sead::ObjArray<sead::SafeString> mExtensions2;  // TODO: rename
 
-    sead::OffsetList<OverlayArena> mArenas;
-    mutable sead::CriticalSection mArenasCS;
+    sead::OffsetList<MemoryMgr> mMemoryMgrs;
+    mutable sead::CriticalSection mMemoryMgrsCS;
 
-    OverlayArena mArenaForResourceS;
-    OverlayArena mArenaForResourceL;
+    MemoryMgr mArenaForResourceS;
+    MemoryMgr mArenaForResourceL;
 
     ResourceInfoContainer mResourceInfoContainer;
 

@@ -6,13 +6,99 @@ add_subdirectory(Query)
 target_sources(uking PRIVATE
     AS/ASList.h
     AS/ASList.cpp
+
+    GeneralParamList/actGParamListObject.h
+    GeneralParamList/actGParamListObjectAirWall.h
+    GeneralParamList/actGParamListObjectAnimalFollowOffset.h
+    GeneralParamList/actGParamListObjectAnimalUnit.h
+    GeneralParamList/actGParamListObjectArmor.h
+    GeneralParamList/actGParamListObjectArmorEffect.h
+    GeneralParamList/actGParamListObjectArmorHead.h
+    GeneralParamList/actGParamListObjectArmorUpper.h
+    GeneralParamList/actGParamListObjectArrow.h
+    GeneralParamList/actGParamListObjectAttack.h
+    GeneralParamList/actGParamListObjectAttackInterval.h
+    GeneralParamList/actGParamListObjectAutoGen.h
+    GeneralParamList/actGParamListObjectBeam.h
+    GeneralParamList/actGParamListObjectBindActor.h
+    GeneralParamList/actGParamListObjectBindBone.h
+    GeneralParamList/actGParamListObjectBow.h
+    GeneralParamList/actGParamListObjectBullet.h
+    GeneralParamList/actGParamListObjectCamera.h
+    GeneralParamList/actGParamListObjectChemicalType.h
+    GeneralParamList/actGParamListObjectClothReaction.h
+    GeneralParamList/actGParamListObjectCookSpice.h
+    GeneralParamList/actGParamListObjectCureItem.h
+    GeneralParamList/actGParamListObjectEatTarget.h
+    GeneralParamList/actGParamListObjectEnemy.h
+    GeneralParamList/actGParamListObjectEnemyLevel.h
+    GeneralParamList/actGParamListObjectEnemyRace.h
+    GeneralParamList/actGParamListObjectEnemyShown.h
+    GeneralParamList/actGParamListObjectEvent.h
+    GeneralParamList/actGParamListObjectExtendedEntity.h
+    GeneralParamList/actGParamListObjectFish.h
+    GeneralParamList/actGParamListObjectGelEnemy.h
+    GeneralParamList/actGParamListObjectGeneral.h
+    GeneralParamList/actGParamListObjectGiantArmor.h
+    GeneralParamList/actGParamListObjectGiantArmorSlot.h
+    GeneralParamList/actGParamListObjectGlobal.h
+    GeneralParamList/actGParamListObjectGolem.h
+    GeneralParamList/actGParamListObjectGolemIK.h
+    GeneralParamList/actGParamListObjectGrab.h
+    GeneralParamList/actGParamListObjectGuardian.h
+    GeneralParamList/actGParamListObjectGuardianMini.h
+    GeneralParamList/actGParamListObjectGuardianMiniWeapon.h
+    GeneralParamList/actGParamListObjectHorse.h
+    GeneralParamList/actGParamListObjectHorseCreator.h
+    GeneralParamList/actGParamListObjectHorseObject.h
+    GeneralParamList/actGParamListObjectHorseRider.h
+    GeneralParamList/actGParamListObjectHorseTargetedInfo.h
+    GeneralParamList/actGParamListObjectHorseUnit.h
+    GeneralParamList/actGParamListObjectInsect.h
+    GeneralParamList/actGParamListObjectItem.h
+    GeneralParamList/actGParamListObjectLargeSword.h
+    GeneralParamList/actGParamListObjectLiftable.h
+    GeneralParamList/actGParamListObjectLumberjackTree.h
+    GeneralParamList/actGParamListObjectMasterSword.h
+    GeneralParamList/actGParamListObjectMonsterShop.h
+    GeneralParamList/actGParamListObjectMotorcycle.h
+    GeneralParamList/actGParamListObjectNest.h
+    GeneralParamList/actGParamListObjectNpc.h
+    GeneralParamList/actGParamListObjectNpcEquipment.h
+    GeneralParamList/actGParamListObjectPictureBook.h
+    GeneralParamList/actGParamListObjectPlayer.h
+    GeneralParamList/actGParamListObjectPrey.h
+    GeneralParamList/actGParamListObjectRod.h
+    GeneralParamList/actGParamListObjectRope.h
+    GeneralParamList/actGParamListObjectRupee.h
+    GeneralParamList/actGParamListObjectSandworm.h
+    GeneralParamList/actGParamListObjectSeriesArmor.h
+    GeneralParamList/actGParamListObjectShiekerStone.h
+    GeneralParamList/actGParamListObjectShield.h
+    GeneralParamList/actGParamListObjectSmallSword.h
+    GeneralParamList/actGParamListObjectSpear.h
+    GeneralParamList/actGParamListObjectStalEnemy.h
+    GeneralParamList/actGParamListObjectSwarm.h
+    GeneralParamList/actGParamListObjectSystem.h
+    GeneralParamList/actGParamListObjectTraveler.h
+    GeneralParamList/actGParamListObjectWeaponCommon.h
+    GeneralParamList/actGParamListObjectWeaponOption.h
+    GeneralParamList/actGParamListObjectWeaponThrow.h
+    GeneralParamList/actGParamListObjectWizzrobe.h
+    GeneralParamList/actGParamListObjectWolfLink.h
+    GeneralParamList/actGParamListObjectZora.h
+    GeneralParamList/actGParamListTraits.h
     
     actActor.cpp
     actActor.h
+    actActorCapture.cpp
+    actActorCapture.h
     actActorCreator.cpp
     actActorCreator.h
     actActorEditorNode.cpp
     actActorEditorNode.h
+    actActorLink.cpp
+    actActorLink.h
     actActorLinkConstDataAccess.cpp
     actActorLinkConstDataAccess.h
     actActorParam.cpp
@@ -38,30 +124,86 @@ target_sources(uking PRIVATE
     actAiInlineParam.h
     actAiParam.cpp
     actAiParam.h
+    actAIProgram.cpp
+    actAIProgram.h
     actAiQuery.cpp
     actAiQuery.h
     actAiQuerys.cpp
     actAiQuerys.h
+    actAISchedule.cpp
+    actAISchedule.h
+    actAnimInfo.cpp
+    actAnimInfo.h
+    actAS.cpp
+    actAS.h
+    actASListResource.cpp
+    actASListResource.h
+    actASResource.cpp
+    actASResource.h
+    actASResourceExtension.h
+    actASSetting.cpp
+    actASSetting.h
+    actASSettingMgr.h
+    actAttCheck.cpp
+    actAttCheck.h
+    actAttClientResource.cpp
+    actAttClientResource.h
+    actAttPos.cpp
+    actAttPos.h
+    actAwarenessResource.cpp
+    actAwarenessResource.h
+    actBoneControl.cpp
+    actBoneControl.h
+    actChemical.cpp
+    actChemical.h
     actClusteredRenderer.cpp
     actClusteredRenderer.h
+    actDamageParam.cpp
+    actDamageParam.h
     actDebug.cpp
     actDebug.h
     actDebugFinder.cpp
     actDebugFinder.h
+    actDrop.cpp
+    actDrop.h
+    actGParamList.cpp
+    actGParamList.h
     actIDamageManager.cpp
     actIDamageManager.h
     actInfoCommon.cpp
     actInfoCommon.h
     actInfoData.cpp
     actInfoData.h
+    actLifeCondition.cpp
+    actLifeCondition.h
     actLifeRecoveryInfo.h
+    actLod.cpp
+    actLod.h
     actLodState.cpp
     actLodState.h
     actModelCallback.cpp
     actModelCallback.h
+    actModelList.cpp
+    actModelList.h
+    actModelResourceDivide.cpp
+    actModelResourceDivide.h
     actPhysicsConstraints.cpp
     actPhysicsConstraints.h
+    actPhysicsResource.cpp
+    actPhysicsResource.h
     actPhysicsUserTag.cpp
     actPhysicsUserTag.h
+    actRagdollBlendWeight.cpp
+    actRagdollBlendWeight.h
+    actRagdollConfigList.cpp
+    actRagdollConfigList.h
+    actRagdollConfigResource.cpp
+    actRagdollConfigResource.h
+    actRecipe.cpp
+    actRecipe.h
+    actShop.cpp
+    actShop.h
     actTag.h
+    actUMiiResource.cpp
+    actUMiiResource.h
     )

@@ -27,10 +27,10 @@ target_sources(uking PRIVATE
   gdtCommonFlagsHandleDefs.inc
   NXArgs.cpp
   NXArgs.h
+  OverlayArenaCoordinator.cpp
+  OverlayArenaCoordinator.h
   SiteBossRematchMgr.cpp
   SiteBossRematchMgr.h
-  SystemPauseMgr.cpp
-  SystemPauseMgr.h
 )
 
 # gdtCommonFlags.cpp takes far longer to compile than any other file, so it has to start first.
