@@ -1,12 +1,12 @@
 #include "KingSystem/ActorSystem/actLodState.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
-#include "KingSystem/ActorSystem/actActorUtil.h"
+#include "KingSystem/ActorSystem/actAreaCullingMgr.h"
 #include "KingSystem/ActorSystem/actLod.h"
+#include "KingSystem/ActorSystem/actPreActor.h"
+#include "KingSystem/Game/Util/ActorUtil.h"
 #include "KingSystem/Graphics/gfxOcclusionQueryCylinder.h"
-#include "KingSystem/Map/mapPlacementAreaMgr.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
-#include "KingSystem/Map/mapPreActor.h"
 
 namespace ksys::act {
 
@@ -32,7 +32,7 @@ LodState::LodState(sead::Heap* heap, sead::BitFlag32 flags, Actor* actor,
         mDispDistance = mActor->getMapObject()->getDispDistance();
     }
 
-    const bool is_air_octa_platform = isAirOctaPlatform(mActor->getName());
+    const bool is_air_octa_platform = game::isAirOctaPlatform(mActor->getName());
     if (!mActor->checkFlag(Actor::ActorFlag::_39) || mActor->getProfile().startsWith("Guardian")) {
         if (is_air_octa_platform) {
             mOcclusionQueryCylinder = new (heap) gfx::OcclusionQueryCylinder;
@@ -78,7 +78,7 @@ LodState::LodState(sead::Heap* heap, sead::BitFlag32 flags, Actor* actor,
 
     float dist = 500.0f;
 
-    if (!hasTag(mActor, tags::Door)) {
+    if (!game::hasTag(mActor, tags::Door)) {
         if (mActor->getName() == "SignalFireWood" ||
             mActor->getName() == "DgnObj_EntranceShutter_A_01" ||
             mActor->getName() == "DgnObj_WarpPoint_A_01" ||
@@ -156,10 +156,10 @@ LodState::LodState(sead::Heap* heap, sead::BitFlag32 flags, Actor* actor,
     }
 
     auto* pm = map::PlacementMgr::instance();
-    map::PlacementAreaMgr* ps1 = nullptr;
-    if (pm && pm->mPreActorMgr && (ps1 = pm->mPreActorMgr->mStruct1)) {
-        if (!ps1->mIsOneHitChallengeActive) {
-            if (ps1->mFlags.isOn(map::PlacementAreaMgr::Flag::FinalTrial)) {
+    AreaCullingMgr* area_culling_mgr = nullptr;
+    if (pm && pm->mPreActorMgr && (area_culling_mgr = pm->mPreActorMgr->mAreaCullingMgr)) {
+        if (!area_culling_mgr->mIsOneHitChallengeActive) {
+            if (area_culling_mgr->mFlags.isOn(AreaCullingMgr::Flag::FinalTrial)) {
                 if (actor->getName() == "DgnObj_DLC_IbutsuEx_Candle_A_01" ||
                     actor->getName() == "TBox_Dungeon_Stone" ||
                     actor->getName() == "DgnObj_DLC_SwordLight_A_01") {

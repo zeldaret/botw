@@ -2,12 +2,12 @@
 
 #include <prim/seadBitFlag.h>
 #include <thread/seadAtomic.h>
-#include "KingSystem/ActorSystem/actAiAction.h"
-#include "KingSystem/ActorSystem/actAiAi.h"
-#include "KingSystem/ActorSystem/actAiBehavior.h"
+#include "KingSystem/ActorSystem/actAction.h"
+#include "KingSystem/ActorSystem/actAi.h"
 #include "KingSystem/ActorSystem/actAiParam.h"
-#include "KingSystem/ActorSystem/actAiQuery.h"
-#include "KingSystem/ActorSystem/actAiQuerys.h"
+#include "KingSystem/ActorSystem/actBehavior.h"
+#include "KingSystem/ActorSystem/actQuery.h"
+#include "KingSystem/ActorSystem/actQuerys.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::act::ai {

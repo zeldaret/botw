@@ -1,22 +1,20 @@
-#include "KingSystem/ActorSystem/actAiBehavior.h"
-#include "KingSystem/ActorSystem/AI/aiRootAi.h"
-#include "KingSystem/ActorSystem/Behavior/behaviorDummyBehavior.h"
+#include "KingSystem/ActorSystem/actQuerys.h"
+#include <codec/seadHashCRC32.h>
+#include "KingSystem/ActorSystem/Query/queryDummyQuery.h"
 #include "KingSystem/ActorSystem/actAIProgram.h"
 #include "KingSystem/ActorSystem/actActor.h"
 #include "KingSystem/ActorSystem/actActorParam.h"
+#include "KingSystem/ActorSystem/actQuery.h"
 
 namespace ksys::act::ai {
 
-Behavior::Behavior(const InitArg& arg)
-    : mActor(arg.actor), mDefIdx(static_cast<u16>(arg.def_idx)) {}
+Querys::Querys() = default;
 
-Behaviors::Behaviors() = default;
-
-Behaviors::~Behaviors() {
+Querys::~Querys() {
     finalize();
 }
 
-void Behaviors::finalize() {
+void Querys::finalize() {
     for (s32 i = 0; i < mClasses.size(); ++i) {
         if (mClasses[i]) {
             delete mClasses[i];
@@ -29,33 +27,33 @@ void Behaviors::finalize() {
     mClasses.freeBuffer();
 }
 
-bool Behaviors::init(Actor* actor, sead::Heap* heap) {
+bool Querys::init(Actor* actor, sead::Heap* heap) {
     const auto* aiprog = actor->getParam()->getRes().mAIProgram;
 
-    const auto num_behaviors = aiprog->getBehaviors().size();
-    if (num_behaviors == 0)
+    const auto num_Queries = aiprog->getQueries().size();
+    if (num_Queries == 0)
         return true;
 
-    if (!mClasses.tryAllocBuffer(num_behaviors, heap))
+    if (!mClasses.tryAllocBuffer(num_Queries, heap))
         return false;
     for (s32 i = 0, n = mClasses.size(); i != n; ++i)
         mClasses(i) = nullptr;
     auto it_class = mClasses.begin();
     const auto it_class_end = mClasses.end();
 
-    Behavior::InitArg arg;
+    Query::InitArg arg;
     arg.actor = actor;
     s32 predelete_cb_num = 0;
     s32 update_cb_num = 0;
     for (; it_class != it_class_end; ++it_class) {
         arg.def_idx = it_class.getIndex();
-        const char* name = aiprog->getBehaviors()[it_class.getIndex()].mClassName;
+        const char* name = aiprog->getQueries()[it_class.getIndex()].mClassName;
 
         auto* factory = getFactory(name);
         if (factory)
             *it_class = factory->create_fn(arg, heap);
         else
-            *it_class = new (heap) DummyBehavior(arg);
+            *it_class = new (heap) DummyQuery(arg);
 
         if (!*it_class)
             return false;
@@ -99,7 +97,7 @@ bool Behaviors::init(Actor* actor, sead::Heap* heap) {
     return true;
 }
 
-bool Behaviors::updateForPreDelete() const {
+bool Querys::updateForPreDelete() const {
     bool ok = true;
     for (auto* cb : mUpdateForPreDeleteCbs) {
         if (cb)
@@ -108,17 +106,25 @@ bool Behaviors::updateForPreDelete() const {
     return ok;
 }
 
-void Behaviors::onPreDelete() const {
+void Querys::onPreDelete() const {
     for (auto* cb : mOnPreDeleteCbs) {
         if (cb)
             cb->onPreDelete();
     }
 }
 
-BehaviorFactory* Behaviors::getFactory(const sead::SafeString& name) {
+Query* Querys::getQuery(const sead::SafeString& name) const {
+    for (auto* query : mClasses) {
+        if (name == query->getName())
+            return query;
+    }
+    return nullptr;
+}
+
+QueryFactory* Querys::getFactory(const sead::SafeString& name) {
     const u32 name_hash = sead::HashCRC32::calcStringHash(name);
     const s32 idx = sFactories.binarySearch(
-        name_hash, +[](const BehaviorFactory& factory, const u32& hash) {
+        name_hash, +[](const QueryFactory& factory, const u32& hash) {
             if (factory.hash < hash)
                 return -1;
             if (factory.hash > hash)
@@ -130,8 +136,10 @@ BehaviorFactory* Behaviors::getFactory(const sead::SafeString& name) {
     return sFactories.get(idx);
 }
 
-void Behaviors::setFactories(int count, BehaviorFactory* factories) {
+void Querys::setFactories(int count, QueryFactory* factories) {
     sFactories.setBuffer(count, factories);
 }
+
+sead::Buffer<QueryFactory> Querys::sFactories;
 
 }  // namespace ksys::act::ai

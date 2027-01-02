@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionSwimEnemyAnmBackBlownOff.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace uking::action {
 

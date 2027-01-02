@@ -1,7 +1,7 @@
 #pragma once
 
 #include "KingSystem/ActorSystem/Action/actionRandomMoveAction.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace ksys::game {
 

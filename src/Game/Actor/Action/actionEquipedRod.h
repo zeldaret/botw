@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 #include "KingSystem/Game/Action/actionEquipedAction.h"
 
 namespace uking::action {

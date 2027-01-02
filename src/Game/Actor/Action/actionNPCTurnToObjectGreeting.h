@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionNPCTurnToObject.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace uking::action {
 

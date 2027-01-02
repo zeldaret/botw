@@ -6,14 +6,14 @@
 #include <prim/seadTypedLongBitFlag.h>
 #include <thread/seadAtomic.h>
 #include <thread/seadReadWriteLock.h>
-#include "KingSystem/Map/mapPlacementMap.h"
+#include "KingSystem/ActorSystem/actPlacementMap.h"
 #include "KingSystem/Utils/Types.h"
 
-namespace ksys::map {
+namespace ksys::act {
 
 class PreActor;
 class PlacementMap;
-class PlacementAreaMgr;
+class AreaCullingMgr;
 
 // TODO: rename
 enum class ActorFlag8 {
@@ -108,7 +108,7 @@ class PreActorMgr {
 public:
     u32 getNumStaticPreActors() const;
     PreActor* getStaticPreActor_2(s32 idx) const;
-    bool sub_7100D524B4() const;
+    bool hasPendingPreActorInfo() const;
     void processHandedBackPreActors();
     PreActor* resetGroup(int group_idx);
     int getNumPreActors(int group_idx) const;
@@ -118,7 +118,7 @@ public:
 
     u8 _0[0x28 - 0x0];
     sead::ReadWriteLock mLock;
-    PlacementAreaMgr* mStruct1;
+    AreaCullingMgr* mAreaCullingMgr;
     u8 _e8[0x538 - 0xe8];
     sead::SafeArray<PreActorInfo, 6000> mPreActorInfos;
     u8 _261b38[0x2a8058 - 0x261b38];
@@ -127,4 +127,4 @@ public:
 };
 KSYS_CHECK_SIZE_NX150(PreActorMgr, 0x2A80D0);
 
-}  // namespace ksys::map
+}  // namespace ksys::act

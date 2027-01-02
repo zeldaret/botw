@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Cooking/cookManager.h"
-#include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actAi.h"
 #include "KingSystem/Framework/frmBaseProcLink.h"
 
 namespace uking::ai {

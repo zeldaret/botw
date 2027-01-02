@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actAi.h"
 
 namespace ksys::game {
 

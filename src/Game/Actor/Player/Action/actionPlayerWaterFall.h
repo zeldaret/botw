@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Player/Action/actionPlayerBase.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace uking::action {
 
@@ -21,7 +21,7 @@ protected:
     // static_param at offset 0x20
     const float* mSpeedClimb_s{};
     // dynamic_param at offset 0x28
-    ksys::Rail** mRailPtr_d{};
+    ksys::act::Rail** mRailPtr_d{};
     // dynamic_param at offset 0x30
     sead::Vector3f* mFrontDir_d{};
 };

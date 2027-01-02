@@ -1,4 +1,4 @@
-#include "KingSystem/ActorSystem/actAiQuery.h"
+#include "KingSystem/ActorSystem/actQuery.h"
 #include <evfl/Param.h>
 #include "KingSystem/ActorSystem/AI/aiRootAi.h"
 #include "KingSystem/ActorSystem/actAIProgram.h"

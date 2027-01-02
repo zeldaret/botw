@@ -5,9 +5,9 @@
 #include <prim/seadSafeString.h>
 #include <prim/seadTypedBitFlag.h>
 #include <thread/seadCriticalSection.h>
+#include "KingSystem/ActorSystem/actPreActor.h"
+#include "KingSystem/ActorSystem/actPreActorLink.h"
 #include "KingSystem/Game/Physics/physMaterialMask.h"
-#include "KingSystem/Map/mapPreActor.h"
-#include "KingSystem/Map/mapPreActorLink.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {
@@ -146,7 +146,7 @@ public:
 
 private:
     struct ObjectRef {
-        ksys::map::PreActor* obj;
+        ksys::act::PreActor* obj;
         void* _8;
     };
 

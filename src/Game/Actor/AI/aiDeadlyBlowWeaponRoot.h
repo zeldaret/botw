@@ -1,6 +1,6 @@
 #pragma once
 
-#include "KingSystem/ActorSystem/actAiAi.h"
+#include "KingSystem/ActorSystem/actAi.h"
 #include "KingSystem/Game/AI/aiWeaponRootAI.h"
 
 namespace uking::ai {

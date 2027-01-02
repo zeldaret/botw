@@ -1,4 +1,4 @@
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 #include <codec/seadHashCRC32.h>
 #include "KingSystem/ActorSystem/AI/aiRootAi.h"
 #include "KingSystem/ActorSystem/Action/actionDummyAction.h"

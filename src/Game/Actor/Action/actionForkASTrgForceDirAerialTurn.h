@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Game/Actor/Action/actionForkASTrgAerialTurn.h"
-#include "KingSystem/ActorSystem/actAiAction.h"
+#include "KingSystem/ActorSystem/actAction.h"
 
 namespace uking::action {
 

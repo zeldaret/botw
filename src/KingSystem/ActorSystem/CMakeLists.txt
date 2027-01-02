@@ -89,6 +89,8 @@ target_sources(uking PRIVATE
     GeneralParamList/actGParamListObjectZora.h
     GeneralParamList/actGParamListTraits.h
     
+    actAction.cpp
+    actAction.h
     actActor.cpp
     actActor.h
     actActorCapture.cpp
@@ -105,20 +107,12 @@ target_sources(uking PRIVATE
     actActorParam.h
     actActorParamMgr.cpp
     actActorParamMgr.h
-    actActorSystem.cpp
-    actActorSystem.h
     actActorTemplate.cpp
     actActorTemplate.h
-    actActorUtil.cpp
-    actActorUtil.h
-    actAiAction.cpp
-    actAiAction.h
+    actAi.cpp
+    actAi.h
     actAiActionBase.cpp
     actAiActionBase.h
-    actAiAi.cpp
-    actAiAi.h
-    actAiBehavior.cpp
-    actAiBehavior.h
     actAiClassDef.cpp
     actAiClassDef.h
     actAiInlineParam.h
@@ -126,14 +120,12 @@ target_sources(uking PRIVATE
     actAiParam.h
     actAIProgram.cpp
     actAIProgram.h
-    actAiQuery.cpp
-    actAiQuery.h
-    actAiQuerys.cpp
-    actAiQuerys.h
     actAISchedule.cpp
     actAISchedule.h
     actAnimInfo.cpp
     actAnimInfo.h
+    actAreaCullingMgr.cpp
+    actAreaCullingMgr.h
     actAS.cpp
     actAS.h
     actASListResource.cpp
@@ -152,6 +144,8 @@ target_sources(uking PRIVATE
     actAttPos.h
     actAwarenessResource.cpp
     actAwarenessResource.h
+    actBehavior.cpp
+    actBehavior.h
     actBoneControl.cpp
     actBoneControl.h
     actChemical.cpp
@@ -174,6 +168,8 @@ target_sources(uking PRIVATE
     actInfoCommon.h
     actInfoData.cpp
     actInfoData.h
+    actLazyTraverseList.cpp
+    actLazyTraverseList.h
     actLifeCondition.cpp
     actLifeCondition.h
     actLifeRecoveryInfo.h
@@ -193,16 +189,36 @@ target_sources(uking PRIVATE
     actPhysicsResource.h
     actPhysicsUserTag.cpp
     actPhysicsUserTag.h
+    actPlacementMap.cpp
+    actPlacementMap.h
+    actPlacementMapMgr.cpp
+    actPlacementMapMgr.h
+    actPreActor.cpp
+    actPreActor.h
+    actPreActorLink.cpp
+    actPreActorLink.h
+    actPreActorLinkGroup.cpp
+    actPreActorLinkGroup.h
+    actPreActorMgr.cpp
+    actPreActorMgr.h
+    actQuery.cpp
+    actQuery.h
+    actQuerys.cpp
+    actQuerys.h
     actRagdollBlendWeight.cpp
     actRagdollBlendWeight.h
     actRagdollConfigList.cpp
     actRagdollConfigList.h
     actRagdollConfigResource.cpp
     actRagdollConfigResource.h
+    actRail.cpp
+    actRail.h
     actRecipe.cpp
     actRecipe.h
     actShop.cpp
     actShop.h
+    actSystem.cpp
+    actSystem.h
     actTag.h
     actUMiiResource.cpp
     actUMiiResource.h

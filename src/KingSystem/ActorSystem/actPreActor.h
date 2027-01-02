@@ -4,17 +4,13 @@
 #include <heap/seadHeap.h>
 #include <prim/seadTypedBitFlag.h>
 #include "KingSystem/ActorSystem/actDebug.h"
+#include "KingSystem/ActorSystem/actPreActorMgr.h"
 #include "KingSystem/Framework/frmBaseProcAccessor.h"
+#include "KingSystem/Game/Util/GameUtil.h"
 #include "KingSystem/GameData/gdtFlagHandle.h"
-#include "KingSystem/Map/mapDebug.h"
 #include "KingSystem/Map/mapMubinIter.h"
 #include "KingSystem/Map/mapPlacementMgr.h"
-#include "KingSystem/Map/mapPreActorMgr.h"
 #include "KingSystem/Utils/Types.h"
-
-namespace ksys::act {
-class Actor;
-}  // namespace ksys::act
 
 namespace ksys::frm {
 class BaseProc;
@@ -22,8 +18,9 @@ class BaseProcInitializer;
 class BaseProcCreateTask;
 }  // namespace ksys::frm
 
-namespace ksys::map {
+namespace ksys::act {
 
+class Actor;
 class PreActorLinkData;
 struct PreActorLink;
 struct PreActorLinkArray;
@@ -97,7 +94,7 @@ public:
     PreActor();
     ~PreActor();
 
-    void initData(MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data);
+    void initData(map::MubinIter* iter, u8 idx, u32 actor_data_idx, PreActorInfo* data);
     void free();
 
     void registerBaseProc(frm::BaseProc* proc);
@@ -195,12 +192,12 @@ public:
     void setStaticCompoundActorId(s16 id) { mStaticCompoundActorId = id; }
 
     const PreActorInfo& getPreActorInfo() const {
-        return PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
+        return map::PlacementMgr::instance()->mPreActorMgr->mPreActorInfos[mPreActorInfoIdx];
     }
 
     u8 getNumLinksPointingToMe() const { return mNumLinksPointingToMe; }
 
-    const MubinIter& getMubinIter() const { return mMubinIter; }
+    const map::MubinIter& getMubinIter() const { return mMubinIter; }
     frm::BaseProc* getProc() const { return mProc; }
     PreActorLinkData* getLinkData() const { return mLinkData; }
 
@@ -224,7 +221,7 @@ private:
     void* _10 = nullptr;
     void* _18 = nullptr;
     void* _20 = nullptr;
-    MubinIter mMubinIter;
+    map::MubinIter mMubinIter;
     frm::BaseProc* mProc = nullptr;
     PreActorLinkData* mLinkData = nullptr;
     gdt::FlagHandle mRevivalGameDataFlagHash = gdt::InvalidHandle;
@@ -237,4 +234,4 @@ private:
 };
 KSYS_CHECK_SIZE_NX150(PreActor, 0x70);
 
-}  // namespace ksys::map
+}  // namespace ksys::act
