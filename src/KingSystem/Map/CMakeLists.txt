@@ -4,6 +4,8 @@ target_sources(uking PRIVATE
   mapMubinIter.h
   mapPlacementMgr.cpp
   mapPlacementMgr.h
+  mapPlacementNavi.cpp
+  mapPlacementNavi.h
   mapPlacementTree.cpp
   mapPlacementTree.h
 )
