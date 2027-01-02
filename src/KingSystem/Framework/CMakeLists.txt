@@ -26,6 +26,8 @@ target_sources(uking PRIVATE
   frmBaseProcStageHeapMgr.h
   frmFramework.cpp
   frmFramework.h
+  frmMCMgr.cpp
+  frmMCMgr.h
   frmRootTaskParam.h
   frmWorkerSupportThreadMgr.cpp
   frmWorkerSupportThreadMgr.h
