@@ -173,6 +173,8 @@ target_sources(uking PRIVATE
     actLifeCondition.cpp
     actLifeCondition.h
     actLifeRecoveryInfo.h
+    actLinkTag.cpp
+    actLinkTag.h
     actLod.cpp
     actLod.h
     actLodState.cpp

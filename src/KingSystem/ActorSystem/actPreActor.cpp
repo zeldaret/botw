@@ -565,4 +565,9 @@ void PreActor::setTranslate(const sead::Vector3f& translate) {
     mTranslate = translate;
 }
 
+bool isAreaOrTagProfile(const sead::SafeString name) {
+    return name == "Area" || name.findIndex("AreaManagement") != -1 || name == "ComplexTag" ||
+           name == "SoleTag" || name == "EvenTag" || name == "SpotSgmTag";
+}
+
 }  // namespace ksys::act
