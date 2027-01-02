@@ -52,6 +52,7 @@ public:
     void eraseActor(Actor* actor);
 
     void setBaseProcFactory(IBaseProcFactory* factory) { mBaseProcFactory = factory; }
+    void setPlacementMgrHeap(sead::Heap* heap) { mPlacementMgrHeap = heap; }
     bool get5a() const { return _5a; }
 
     sead::OffsetList<Actor>& getActorList() { return mActorList; }

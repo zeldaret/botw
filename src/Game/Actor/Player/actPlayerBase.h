@@ -14,6 +14,8 @@ public:
 
     // FIXME: name for x
     void setExtraLife(s32 extra_life, f32 x);
+
+    void initResidentActors();
 };
 
 }  // namespace uking::act
