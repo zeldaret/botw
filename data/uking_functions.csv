@@ -46984,7 +46984,7 @@ Address,Quality,Size,Name
 0x000000710073bd0c,U,000040,uking::act::removeFromInventoryIfEquipped
 0x000000710073bd34,U,000032,uking::act::masterSwordBroken
 0x000000710073bd54,U,000412,uking::act::finishCreateActorPickOutFromPorch
-0x000000710073bef0,U,001732,uking::act::dropActorFromPorchCalculateMtx
+0x000000710073bef0,M,001732,_ZN5uking3act30dropActorFromPorchCalculateMtxEPN4sead8Matrix34IfEEPN4ksys3act5ActorE
 0x000000710073c5b4,U,000732,_ZN5uking3act25spawnDroppedInventoryItemEPKcPN4sead4HeapEiNS_14SleepAfterInitEPKNS0_18WeaponModifierInfoENS_16SpawnViaCarryBoxEff
 0x000000710073c890,U,000292,uking::act::createWeaponWithRawLife
 0x000000710073c9b4,U,000600,uking::act::createActorPickOutFromPorch
@@ -51871,8 +51871,8 @@ Address,Quality,Size,Name
 0x000000710084cf74,U,000040,uking::act::isChemicalElementEffectActive
 0x000000710084cf9c,U,000088,uking::act::getRemoteBombParamForUpgradeLevel
 0x000000710084cff4,U,000040,uking::act::PlayerBase::onMaxPositionExceeded
-0x000000710084d01c,U,000076,_ZN5uking3act10PlayerInfo9getPlayerEPN4ksys3act24ActorLinkConstDataAccessE
-0x000000710084d068,U,000032,uking::act::hasPlayerProc
+0x000000710084d01c,O,000076,_ZN5uking3act10PlayerInfo9getPlayerEPN4ksys3act24ActorLinkConstDataAccessE
+0x000000710084d068,O,000032,_ZN5uking3act13hasPlayerProcEv
 0x000000710084d088,U,000168,_ZN5uking3act10PlayerBase17requestAlphaMaybeERKN4ksys3act24ActorLinkConstDataAccessEff
 0x000000710084d130,U,000244,_ZN5uking3act10PlayerBase18getPlayerBaseMaybeERKN4ksys3act24ActorLinkConstDataAccessE
 0x000000710084d224,U,000104,_ZN5uking3act10PlayerBase19setLinkedEnemyMaybeERKN4ksys3act24ActorLinkConstDataAccessEPNS2_3frm8BaseProcE
@@ -80966,9 +80966,9 @@ Address,Quality,Size,Name
 0x0000007100eea8bc,U,000756,ksys::game::setIsGetFlagEx2
 0x0000007100eeabb0,U,000160,ksys::game::checkIsGetForActorLink
 0x0000007100eeac50,U,000152,ksys::game::acquireActorFromRigidBodyUserTag
-0x0000007100eeace8,U,000080,ksys::game::enableRayCastGroundAndTreeLayers
+0x0000007100eeace8,O,000080,_ZN4ksys4game32enableRayCastGroundAndTreeLayersEPNS_4phys7RayCastE
 0x0000007100eead38,U,000068,ksys::game::enableRayCastGroundAndGroundObjectLayers
-0x0000007100eead7c,U,000128,ksys::game::enableRayCastGroundTreeObjectRopeAndNPCLayers
+0x0000007100eead7c,O,000128,_ZN4ksys4game45enableRayCastGroundTreeObjectRopeAndNPCLayersEPNS_4phys7RayCastE
 0x0000007100eeadfc,U,000092,ksys::game::enableRayCastGroundTreeAndNPCLayers
 0x0000007100eeae58,U,000116,ksys::game::enableRayCastEntityGroundObjectAndRopeLayers
 0x0000007100eeaecc,U,000092,ksys::game::enableRayCastEntityGroundAndObjectLayers
@@ -92553,7 +92553,7 @@ Address,Quality,Size,Name
 0x00000071011c7014,O,000012,_ZNK4ksys3act5Actor10getProfileEv
 0x00000071011c7020,U,000264,ksys::act::Actor::setTransformAndHomeMtx
 0x00000071011c7128,U,000592,ksys::act::Actor::initAttentionBoneIndices
-0x00000071011c7378,U,000204,ksys::act::Actor::setMatrix
+0x00000071011c7378,O,000204,_ZN4ksys3act5Actor9setMatrixERKN4sead8Matrix34IfEEPKNS2_7Vector3IfEE
 0x00000071011c7444,U,000092,ksys::act::Actor::setVelocity
 0x00000071011c74a0,U,000308,ksys::act::Actor::syncAnimFrameWithPlacementModel
 0x00000071011c75d4,U,000100,
@@ -93063,7 +93063,7 @@ Address,Quality,Size,Name
 0x00000071011efe58,U,000336,ksys::util::makeRotMtxFromYAxis
 0x00000071011effa8,U,000324,ksys::util::makeRotMtxFromZAxis
 0x00000071011f00ec,U,000372,ksys::util::makeMtx34FromYAxisAndPos
-0x00000071011f0260,U,000360,ksys::util::makeMtx34FromZAxisAndPos
+0x00000071011f0260,O,000360,_ZN4ksys4util17makeMtxFrontUpPosEPN4sead8Matrix34IfEERKNS1_7Vector3IfEES8_S8_
 0x00000071011f03c8,U,001152,ksys::util::rotateMtxTowardsTargetMtxClamped
 0x00000071011f0848,U,000804,ksys::util::calcClosestPointInObb
 0x00000071011f0b6c,U,001052,ksys::util::calcDistanceToObb

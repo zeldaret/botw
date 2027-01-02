@@ -7,6 +7,7 @@
 
 namespace ksys::act {
 class Actor;
+class ActorLinkConstDataAccess;
 }
 
 namespace uking::act {
@@ -59,6 +60,7 @@ public:
     void recoverCondition();                            // requires PlayerBase
 
     PlayerBase* getPlayerUnchecked();
+    static bool getPlayer(ksys::act::ActorLinkConstDataAccess* accessor);
 
     sead::Vector3f& getPlayerPos();
     sead::Vector3f& getPlayerPosForPostCalc();
@@ -119,5 +121,7 @@ private:
     f32 _3a8 = -1;
 };
 KSYS_CHECK_SIZE_NX150(PlayerInfo, 0x3B0);
+
+bool hasPlayerProc();
 
 }  // namespace uking::act
