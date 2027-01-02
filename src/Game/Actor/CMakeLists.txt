@@ -18,6 +18,8 @@ target_sources(uking PRIVATE
   actDamageMgr.h
   actDragon.cpp
   actDragon.h
+  actMessageSender.cpp
+  actMessageSender.h
   actQueryFactories.cpp
   actQueryFactories.h
   actTemporaryCharacterStateChanger.h
