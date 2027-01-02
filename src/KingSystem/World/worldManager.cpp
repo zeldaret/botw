@@ -58,6 +58,24 @@ bool isValidTemp(float temp) {
     return temp < 99999;
 }
 
+bool isDayTime(float time) {
+    // Evaluate both bounds of the time range.
+    return (6_h <= time) & (time <= 18_h);
+}
+
+WeatherType getWeatherTypeForTempExtreme(Manager::TemperatureExtreme extreme) {
+    switch (extreme) {
+    case Manager::TemperatureExtreme::_0:
+        return WeatherType::ThunderRain;
+    case Manager::TemperatureExtreme::Hot:
+        return WeatherType::Bluesky;
+    case Manager::TemperatureExtreme::Cold:
+        return WeatherType::HeavySnow;
+    default:
+        return WeatherType::Bluesky;
+    }
+}
+
 }  // namespace
 
 SEAD_SINGLETON_DISPOSER_IMPL(Manager)
@@ -126,6 +144,66 @@ Climate Manager::getPrevClimate() const {
 
 float Manager::getClimateTransitionProgress() const {
     return mClimateTransitionProgress;
+}
+
+WeatherType Manager::calcWeatherTypeForClimate(Climate climate) const {
+    if (mStageType == game::StageType::OpenWorld && mFieldType == FieldType::AocField &&
+        mScalingMode == ScalingMode::Disabled) {
+        if (mTempExtreme > TemperatureExtreme::None)
+            return getWeatherTypeForTempExtreme(mTempExtreme);
+        if (mWeatherType != WeatherType::Invalid)
+            return mWeatherType;
+        return getWeatherMgr()->getWeather();
+    }
+
+    WeatherType weather = mWeatherType;
+    WeatherType climate_weather = WeatherType::Bluesky;
+
+    if (mStageType == game::StageType::OpenWorld && worldInfoHasBeenLoaded()) {
+        const float time = getTimeMgr()->getTime();
+        if (4_h <= time && time < 8_h)
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot0(climate);
+        else if (8_h <= time && time < 12_h)
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot1(climate);
+        else if (12_h <= time && time < 16_h)
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot2(climate);
+        else if (16_h <= time && time < 20_h)
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot3(climate);
+        else if ((20_h <= time) & (time < 24_h))
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot4(climate);
+        else
+            climate_weather = getWeatherMgr()->getClimateWeatherSlot5(climate);
+
+        if (isDayLockBlueSky(climate) && isDayTime(time))
+            climate_weather = WeatherType::Bluesky;
+        if (isNightLockBlueSky(climate) && !isDayTime(time))
+            climate_weather = WeatherType::Bluesky;
+
+        if (getWeatherMgr()->isGetPlayerStole2()) {
+            if (getEnvMgr()->isWaterRelicRainOn(climate))
+                climate_weather = WeatherType::BlueskyRain;
+
+            const int pattern = mWorldInfo.mClimates[int(climate)].BlueSkyRainPat.ref();
+            if (pattern == 2 && climate_weather == WeatherType::Rain)
+                climate_weather = WeatherType::BlueskyRain;
+            if (pattern == 1) {
+                climate_weather =
+                    getWeatherMgr()->mBlueskyRain ? WeatherType::BlueskyRain : climate_weather;
+            }
+        }
+
+        if (mCurrentClimate == Climate::HyrulePlainClimate &&
+            getEnvMgr()->getConcentrationBM() > 0.0f) {
+            climate_weather = WeatherType::Bluesky;
+        }
+    }
+
+    weather = u8(weather) < NumWeatherTypes ? weather : climate_weather;
+    if (mTempExtreme > TemperatureExtreme::None)
+        weather = getWeatherTypeForTempExtreme(mTempExtreme);
+    if (u8(weather) < NumWeatherTypes || weather == WeatherType::Invalid)
+        return weather;
+    return WeatherType::Bluesky;
 }
 
 bool Manager::isDayLockBlueSky(Climate climate) const {
@@ -907,4 +985,11 @@ void Manager::setIgnitedLevel(int level, float radius, sead::Vector3f center) {
 bool Manager::isTemperatureSet() const {
     return mTempDirectTimer != 0 || mTempDirectDayTimer != 0 || mTempDirectNightTimer != 0;
 }
+
+u8 Manager::getWeatherTypeAtPos(const sead::Vector3f& pos) {
+    const Climate climate = getClimate(pos);
+    const WeatherType weather = calcWeatherTypeForClimate(climate);
+    return u8(weather);
+}
+
 }  // namespace ksys::world

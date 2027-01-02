@@ -188,7 +188,7 @@ public:
     sead::Vector3f getPlayerPos() const { return mPlayerPos; }
     int getTempTimer() const { return mTimer; }
 
-    enum class TemperatureExtreme { None = -1, Hot = 1, Cold = 2 };
+    enum class TemperatureExtreme { None = -1, _0 = 0, Hot = 1, Cold = 2 };
     TemperatureExtreme getTempExtreme() const { return mTempExtreme; }
 
     // TODO: more functions
@@ -221,8 +221,7 @@ public:
     }
     bool worldInfoIsLoaded() const { return mWorldInfoLoadStatus == WorldInfoLoadStatus::Loaded; }
 
-    u8 getWeatherTypeAtPos(const sead::Vector3f& pos);  // TODO implement this : 0x71010F337C -
-                                                        // maybe has a different parameter type
+    u8 getWeatherTypeAtPos(const sead::Vector3f& pos);
 
 private:
     enum class WorldInfoLoadStatus : u8 {
